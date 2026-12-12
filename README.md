@@ -4,10 +4,10 @@ Hands-on AI experiments by a product manager. Each project asks a product questi
 
 ## Projects
 
-| Project | Product question | Learning topics | Status |
-|---|---|---|---|
-| [content-topic-scout](content-topic-scout/) | Can an AI agent do a niche creator's weekly topic research (Indian retirees, personal finance) well enough that they'd make the reels, at a sensible cost, and how would a team *know*? | Building an agent (tool-use loop) · server vs. client tools · structured outputs · tracing · agent memory · human feedback · code-check evals · LLM-as-a-judge · judge calibration · eval-driven iteration · cost optimisation | Done: judge 👍 44% → 78%, cost per run $0.69 → $0.40 |
-| voice-pipeline-vs-duplex | Cascaded voice pipeline (STT → LLM → TTS) vs full-duplex speech models (Moshi): what do you gain and lose, and which fits which product? | Voice AI architectures · real-time latency · turn-taking evals · on-device models · LLM-as-a-judge | In progress (not published yet) |
+| Project | Product question | Status |
+|---|---|---|
+| [content-topic-scout](content-topic-scout/) | Can an AI agent scout weekly reel ideas for a niche creator (Indian retirees, personal finance), and how do you *know* its ideas are good? Agent loop, tracing, memory, code-check evals and an LLM judge calibrated on the creator's ratings. | Done: judge 👍 44% → 78%, cost per run $0.69 → $0.40 |
+| voice-pipeline-vs-duplex | Cascaded voice pipeline (STT → LLM → TTS) vs full-duplex speech models (Moshi): what do you gain and lose, and which fits which product? | In progress (not published yet) |
 
 Also: [tiny-gpt-for-hinglish](https://github.com/anandmohan1989/tiny-gpt-for-hinglish), a small GPT built from scratch and trained on 11M Hinglish tweets (its own repo).
 
