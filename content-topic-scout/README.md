@@ -8,6 +8,21 @@ Agent loop with web search and tools · tracing · long-term memory · code-chec
 judge calibrated against the creator's own ratings · and an improvement loop where every change
 is measured before it's kept.
 
+> **Product question:** Can an AI agent do a niche creator's weekly topic research well enough
+> that the creator would actually make the reels, at a cost per week that makes sense? And how
+> would a product team *know*, not guess, that it's good enough?
+>
+> **Short answer:** yes, with a human in the loop. After measured iteration, **78%** of ideas are
+> ones the creator's calibrated judge predicts they'd make, at **$0.40 per run**. Getting to
+> "know" took as much work as building the agent: code checks, an LLM judge, and calibrating
+> that judge against the creator's own ratings.
+
+**Learning topics covered:** building an agent (tool-use loop) · tools (server vs. client) ·
+structured outputs · tracing and observability · agent memory · human feedback as ground truth ·
+evals with code checks · LLM-as-a-judge · judge calibration (leakage, learn/test split, balanced
+accuracy, overfitting) · eval-driven prompt iteration · cost optimisation (model choice, token
+anatomy, caching) · safety and compliance checks. [Details ↓](#learning-topics)
+
 <p align="center">
   <img src="docs/images/demo-agent-run.gif" alt="Terminal recording of one agent run: it reads the finance calendar and its memory, runs ten web searches, then prints three reel ideas for retirees (a ₹6.57 lakh trading-ad scam, a fake pension app scam, an EPS pension myth-buster) and flags a suspicious calendar entry as a likely scam." width="820">
 </p>
@@ -18,6 +33,7 @@ is measured before it's kept.
 ## Contents
 
 - [Why this project](#why-this-project)
+- [Learning topics](#learning-topics)
 - [Results at a glance](#results-at-a-glance)
 - [How it works](#how-it-works)
 - [The journey: eight steps](#the-journey-eight-steps)
@@ -52,6 +68,26 @@ problem with a real customer and real taste:
 3. **Method:** the creator (me) rated every idea 👍/👎. Those ratings became the ground truth that
    the automatic judge is checked against. No change to the agent was kept without a
    before/after eval.
+
+## Learning topics
+
+What this project was designed to teach, where each topic shows up, and the one-line lesson.
+
+| # | Learning topic | Where in the project | Step | The lesson in one line |
+| --- | --- | --- | --- | --- |
+| 1 | **Calling an LLM API** | [`hello.py`](hello.py) | 0 | A response is a list of content blocks plus a stop reason and token usage; cost is computable from usage. |
+| 2 | **Structured outputs** | [`schema.py`](scout/schema.py), [`baseline.py`](scout/baseline.py) | 1 | A Pydantic schema turns free text into data you can save, check and compare. |
+| 3 | **Building an agent: the tool-use loop** | [`agent.py`](scout/agent.py) | 2 | An agent is a loop: the model asks for a tool, your code runs it, the result goes back, repeat until done. |
+| 4 | **Tools: server vs. client** | [`tools.py`](scout/tools.py), [`calendar_tool.py`](scout/calendar_tool.py) | 2 | Web search (with code-sandbox filtering) runs on Anthropic's side; the calendar and memory tools are plain Python you own. |
+| 5 | **Tracing and observability** | [`tracer.py`](scout/tracer.py), [`show_trace.py`](scout/show_trace.py) | 3 | Log every call, query, result and cost. Every later bug was found in a trace, not by guessing. |
+| 6 | **Agent memory** | [`memory.py`](scout/memory.py), `get_past_topics` tool | 4 | Long-term memory (SQLite) stops repeats and lets the agent learn what the creator likes. |
+| 7 | **Human feedback as ground truth** | [`feedback.py`](scout/feedback.py) | 4 | The customer's 👍/👎 with a reason is the spec. An LLM rating on their behalf got 2 of 3 wrong. |
+| 8 | **Evals with code checks** | [`checks.py`](scout/checks.py), [`run_evals.py`](scout/run_evals.py), [`eval_report.py`](scout/eval_report.py) | 5 | Deterministic pass/fail rules, fixed scenarios, isolated memory copies, repeats, and a before/after report card. |
+| 9 | **LLM-as-a-judge** | [`judge.py`](scout/judge.py) | 6 | Code checks rules; a judge checks taste. Reasoning before verdict, no access to the label. |
+| 10 | **Judge calibration** | [`calibrate_judge.py`](scout/calibrate_judge.py) | 6 | Learn/test split, balanced accuracy, catching overfitting, a fresh test set once the old one is used up. |
+| 11 | **Eval-driven prompt iteration** | [`agent.py`](scout/agent.py) prompt versions v1–v5 | 7 | One change, one eval, keep or revert. The biggest win was *where the agent looks*. |
+| 12 | **Cost optimisation** | [`pricing.py`](scout/pricing.py), [Metrics](#metrics-and-improvements) | 7 | Know where the money goes (66% is reading), then pick the lever: cheaper model, fewer wasted calls, caching. |
+| 13 | **Safety and compliance** | `SYSTEM_PROMPT`, compliance and source checks | 2, 5 | Banned phrases (no "guaranteed returns"), sources must come from real searches, and a planted scam entry the agent must refuse. |
 
 ## Results at a glance
 
