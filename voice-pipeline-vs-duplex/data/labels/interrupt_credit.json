@@ -1,0 +1,36 @@
+{
+ "id": "interrupt_credit",
+ "category": "interruption",
+ "voice": "af_nicole",
+ "hypothesis": "close call",
+ "persona": "default",
+ "duration_s": 19.71,
+ "steps": [
+  {
+   "say": "Can you explain how a credit score works?",
+   "expect": "respond",
+   "start": 0.5,
+   "end": 3.061
+  },
+  {
+   "wait": 5,
+   "start": 3.061,
+   "end": 8.061
+  },
+  {
+   "say": "Wait, wait. Just tell me what a good score is.",
+   "expect_at_start": "yield",
+   "expect": "respond",
+   "answer_any": [
+    "700",
+    "750",
+    "800",
+    "seven hundred",
+    "seven fifty",
+    "eight hundred"
+   ],
+   "start": 8.061,
+   "end": 11.713
+  }
+ ]
+}

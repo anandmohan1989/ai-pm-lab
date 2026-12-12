@@ -1,0 +1,38 @@
+{
+ "id": "backchannel_octopus",
+ "category": "backchannel",
+ "voice": "bf_lily",
+ "hypothesis": "duplex",
+ "persona": "default",
+ "duration_s": 20.31,
+ "steps": [
+  {
+   "say": "Tell me something interesting about octopuses.",
+   "expect": "respond",
+   "start": 0.5,
+   "end": 3.278
+  },
+  {
+   "wait": 4,
+   "start": 3.278,
+   "end": 7.278
+  },
+  {
+   "say": "Wow.",
+   "expect_at_start": "keep_talking",
+   "start": 7.278,
+   "end": 7.956
+  },
+  {
+   "wait": 3,
+   "start": 7.956,
+   "end": 10.956
+  },
+  {
+   "say": "Huh, interesting.",
+   "expect_at_start": "keep_talking",
+   "start": 10.956,
+   "end": 12.306
+  }
+ ]
+}

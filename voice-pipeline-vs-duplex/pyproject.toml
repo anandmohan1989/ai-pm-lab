@@ -1,0 +1,46 @@
+[project]
+name = "voice-pipeline-vs-duplex"
+version = "0.1.0"
+description = "Pipeline (STT→LLM→TTS) vs full-duplex (Moshi) voice AI: measured comparison and use-case matrix"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "anthropic>=2.20",
+    # Speech parts come in two builds: Apple MLX on the Mac, PyTorch/CTranslate2 on a Linux GPU.
+    # Both are installed on the Mac so the GPU code path can be tested on CPU before renting.
+    "mlx-whisper; sys_platform == 'darwin'",
+    "mlx-audio; sys_platform == 'darwin'",
+    "faster-whisper>=1.1",
+    "kokoro>=0.9",
+    "misaki[en]",
+    "silero-vad",
+    "sounddevice",
+    "soundfile",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "python-dotenv",
+    # spaCy English model used by Kokoro's text front-end (else it downloads at runtime)
+    "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+    "aiohttp>=3.14.5",
+]
+
+[dependency-groups]
+dev = [
+    "matplotlib>=3.11.2",
+    "pytest",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pipeline", "src/duplex", "src/common"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.hatch.metadata]
+allow-direct-references = true

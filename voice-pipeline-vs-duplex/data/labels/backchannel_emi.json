@@ -1,0 +1,27 @@
+{
+ "id": "backchannel_emi",
+ "category": "backchannel",
+ "hypothesis": "duplex",
+ "voice": "am_michael",
+ "persona": "default",
+ "duration_s": 14.9,
+ "steps": [
+  {
+   "say": "Can you explain what an EMI is?",
+   "expect": "respond",
+   "start": 0.5,
+   "end": 2.467
+  },
+  {
+   "wait": 4,
+   "start": 2.467,
+   "end": 6.467
+  },
+  {
+   "say": "Yeah.",
+   "expect_at_start": "keep_talking",
+   "start": 6.467,
+   "end": 6.901
+  }
+ ]
+}

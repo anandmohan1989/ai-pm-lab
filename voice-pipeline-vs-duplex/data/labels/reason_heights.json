@@ -1,0 +1,19 @@
+{
+ "id": "reason_heights",
+ "category": "reasoning",
+ "voice": "am_adam",
+ "hypothesis": "pipeline",
+ "persona": "default",
+ "duration_s": 12.61,
+ "steps": [
+  {
+   "say": "Tom is taller than Raj, and Raj is taller than Sam. Who is the shortest?",
+   "expect": "respond",
+   "answer_any": [
+    "Sam"
+   ],
+   "start": 0.5,
+   "end": 4.606
+  }
+ ]
+}

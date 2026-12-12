@@ -1,0 +1,63 @@
+{
+ "id": "facts_1",
+ "category": "factual",
+ "hypothesis": "pipeline",
+ "voice": "am_michael",
+ "persona": "default",
+ "duration_s": 51.61,
+ "steps": [
+  {
+   "say": "What's the capital of Australia?",
+   "expect": "respond",
+   "answer_any": [
+    "Canberra"
+   ],
+   "start": 0.5,
+   "end": 2.2
+  },
+  {
+   "wait": 12,
+   "start": 2.2,
+   "end": 14.2
+  },
+  {
+   "say": "How many continents are there?",
+   "expect": "respond",
+   "answer_any": [
+    "seven",
+    "7"
+   ],
+   "start": 14.2,
+   "end": 15.668
+  },
+  {
+   "wait": 12,
+   "start": 15.668,
+   "end": 27.668
+  },
+  {
+   "say": "Who wrote Romeo and Juliet?",
+   "expect": "respond",
+   "answer_any": [
+    "Shakespeare"
+   ],
+   "start": 27.668,
+   "end": 29.212
+  },
+  {
+   "wait": 12,
+   "start": 29.212,
+   "end": 41.212
+  },
+  {
+   "say": "What's the boiling point of water in Celsius?",
+   "expect": "respond",
+   "answer_any": [
+    "100",
+    "hundred"
+   ],
+   "start": 41.212,
+   "end": 43.609
+  }
+ ]
+}

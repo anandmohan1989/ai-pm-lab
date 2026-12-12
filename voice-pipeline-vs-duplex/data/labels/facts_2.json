@@ -1,0 +1,67 @@
+{
+ "id": "facts_2",
+ "category": "factual",
+ "voice": "bf_isabella",
+ "hypothesis": "pipeline",
+ "persona": "default",
+ "duration_s": 52.4,
+ "steps": [
+  {
+   "say": "Which planet is the largest in our solar system?",
+   "expect": "respond",
+   "answer_any": [
+    "Jupiter"
+   ],
+   "start": 0.5,
+   "end": 3.044
+  },
+  {
+   "wait": 12,
+   "start": 3.044,
+   "end": 15.044
+  },
+  {
+   "say": "What's the chemical symbol for gold?",
+   "expect": "respond",
+   "answer_any": [
+    "Au",
+    "A U",
+    "A-U"
+   ],
+   "start": 15.044,
+   "end": 16.916
+  },
+  {
+   "wait": 12,
+   "start": 16.916,
+   "end": 28.916
+  },
+  {
+   "say": "Who painted the Mona Lisa?",
+   "expect": "respond",
+   "answer_any": [
+    "Leonardo",
+    "da Vinci",
+    "Vinci"
+   ],
+   "start": 28.916,
+   "end": 30.533
+  },
+  {
+   "wait": 12,
+   "start": 30.533,
+   "end": 42.533
+  },
+  {
+   "say": "How many days are there in a leap year?",
+   "expect": "respond",
+   "answer_any": [
+    "366",
+    "three hundred sixty-six",
+    "three hundred and sixty-six"
+   ],
+   "start": 42.533,
+   "end": 44.396
+  }
+ ]
+}

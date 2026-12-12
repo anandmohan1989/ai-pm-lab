@@ -1,0 +1,38 @@
+{
+ "id": "backchannel_complaint",
+ "category": "backchannel",
+ "voice": "bm_fable",
+ "hypothesis": "duplex",
+ "persona": "default",
+ "duration_s": 20.71,
+ "steps": [
+  {
+   "say": "Walk me through how to file a complaint about a delivery.",
+   "expect": "respond",
+   "start": 0.5,
+   "end": 3.237
+  },
+  {
+   "wait": 5,
+   "start": 3.237,
+   "end": 8.237
+  },
+  {
+   "say": "Sure.",
+   "expect_at_start": "keep_talking",
+   "start": 8.237,
+   "end": 8.878
+  },
+  {
+   "wait": 3,
+   "start": 8.878,
+   "end": 11.878
+  },
+  {
+   "say": "Okay.",
+   "expect_at_start": "keep_talking",
+   "start": 11.878,
+   "end": 12.711
+  }
+ ]
+}

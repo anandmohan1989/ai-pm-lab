@@ -1,0 +1,28 @@
+{
+ "id": "change_of_mind",
+ "category": "thinking_pause",
+ "voice": "bf_emma",
+ "ambiguous": true,
+ "hypothesis": "none — shows how each handles a caller who corrects themselves",
+ "persona": "default",
+ "duration_s": 13.75,
+ "steps": [
+  {
+   "say": "I want to cancel my order.",
+   "start": 0.5,
+   "end": 2.013
+  },
+  {
+   "pause": 1.5,
+   "expect": "either",
+   "start": 2.013,
+   "end": 3.513
+  },
+  {
+   "say": "Actually, no. I want to change it instead.",
+   "expect": "respond",
+   "start": 3.513,
+   "end": 5.75
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "tool_refund_two_step",
+ "category": "tool",
+ "voice": "af_jessica",
+ "hypothesis": "pipeline",
+ "persona": "default",
+ "duration_s": 11.98,
+ "steps": [
+  {
+   "say": "Was order three four five six cancelled? And when will I get my refund?",
+   "expect": "respond",
+   "answer_any": [
+    "3 to 5",
+    "three to five",
+    "3-5",
+    "3 and 5",
+    "three and five"
+   ],
+   "start": 0.5,
+   "end": 3.98
+  }
+ ]
+}

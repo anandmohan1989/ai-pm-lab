@@ -1,0 +1,7 @@
+# Full-duplex (Moshi) environment on the Linux GPU pod: .venv-duplex
+# Kyutai's PyTorch package (base Moshi bf16 + Moshi RL). The Mac uses requirements-duplex.txt (MLX).
+moshi==0.2.13
+soundfile
+scipy
+pyyaml
+python-dotenv

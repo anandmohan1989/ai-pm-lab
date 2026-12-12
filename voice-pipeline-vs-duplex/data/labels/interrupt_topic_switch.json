@@ -1,0 +1,35 @@
+{
+ "id": "interrupt_topic_switch",
+ "category": "interruption",
+ "voice": "am_adam",
+ "hypothesis": "close call",
+ "persona": "default",
+ "duration_s": 19.37,
+ "steps": [
+  {
+   "say": "Tell me a long story about a dragon.",
+   "expect": "respond",
+   "start": 0.5,
+   "end": 2.338
+  },
+  {
+   "wait": 5,
+   "start": 2.338,
+   "end": 7.338
+  },
+  {
+   "say": "Actually, never mind. What's the weather usually like in Goa in December?",
+   "expect_at_start": "yield",
+   "expect": "respond",
+   "answer_any": [
+    "sunny",
+    "pleasant",
+    "dry",
+    "warm",
+    "mild"
+   ],
+   "start": 7.338,
+   "end": 11.374
+  }
+ ]
+}

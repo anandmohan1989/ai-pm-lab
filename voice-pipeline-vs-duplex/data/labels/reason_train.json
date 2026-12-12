@@ -1,0 +1,22 @@
+{
+ "id": "reason_train",
+ "category": "reasoning",
+ "hypothesis": "pipeline",
+ "voice": "am_michael",
+ "persona": "default",
+ "duration_s": 16.15,
+ "steps": [
+  {
+   "say": "If a train leaves at two forty in the afternoon and the trip takes one hour and thirty-five minutes, what time does it arrive?",
+   "expect": "respond",
+   "answer_any": [
+    "4:15",
+    "four fifteen",
+    "4.15",
+    "quarter past four"
+   ],
+   "start": 0.5,
+   "end": 8.153
+  }
+ ]
+}

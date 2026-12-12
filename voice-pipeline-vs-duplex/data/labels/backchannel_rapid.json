@@ -1,0 +1,49 @@
+{
+ "id": "backchannel_rapid",
+ "category": "backchannel",
+ "voice": "af_aoede",
+ "hypothesis": "duplex; three short sounds close together",
+ "persona": "default",
+ "duration_s": 18.71,
+ "steps": [
+  {
+   "say": "What should I pack for a trip to the mountains?",
+   "expect": "respond",
+   "start": 0.5,
+   "end": 2.403
+  },
+  {
+   "wait": 3,
+   "start": 2.403,
+   "end": 5.403
+  },
+  {
+   "say": "Mm-hm.",
+   "expect_at_start": "keep_talking",
+   "start": 5.403,
+   "end": 5.819
+  },
+  {
+   "wait": 2,
+   "start": 5.819,
+   "end": 7.819
+  },
+  {
+   "say": "Mm-hm.",
+   "expect_at_start": "keep_talking",
+   "start": 7.819,
+   "end": 8.235
+  },
+  {
+   "wait": 2,
+   "start": 8.235,
+   "end": 10.235
+  },
+  {
+   "say": "Yeah.",
+   "expect_at_start": "keep_talking",
+   "start": 10.235,
+   "end": 10.71
+  }
+ ]
+}

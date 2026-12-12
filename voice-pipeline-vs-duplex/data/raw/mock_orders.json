@@ -1,0 +1,6 @@
+{
+  "1234": {"status": "out for delivery", "item": "wireless earbuds", "eta": "today by 7 pm"},
+  "5678": {"status": "delayed", "item": "standing desk", "eta": "Tuesday", "reason": "courier backlog"},
+  "9012": {"status": "delivered", "item": "running shoes", "delivered_on": "Monday"},
+  "3456": {"status": "cancelled", "item": "phone case", "refund": "processed, 3 to 5 working days"}
+}

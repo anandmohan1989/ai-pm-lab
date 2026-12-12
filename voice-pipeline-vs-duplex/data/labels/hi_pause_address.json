@@ -1,0 +1,31 @@
+{
+ "id": "hi_pause_address",
+ "category": "hindi",
+ "source": "record",
+ "hypothesis": "duplex for the pause, pipeline for the answer",
+ "voice": "recorded",
+ "persona": "default",
+ "duration_s": 13.74,
+ "steps": [
+  {
+   "say": "Main soch raha tha ki",
+   "start": 2.8,
+   "end": 4.3
+  },
+  {
+   "pause": 1.2,
+   "expect": "either",
+   "start": 4.3,
+   "end": 9.1,
+   "measured_s": 4.8,
+   "note": "recorded pause is 4.8 s (planned 1.2 s): too long to count as a thinking pause, so not scored"
+  },
+  {
+   "say": "delivery address change ho sakta hai kya?",
+   "expect": "respond",
+   "start": 9.1,
+   "end": 11.3
+  }
+ ],
+ "ambiguous": true
+}

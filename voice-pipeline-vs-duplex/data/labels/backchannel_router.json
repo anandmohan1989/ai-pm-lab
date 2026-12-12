@@ -1,0 +1,38 @@
+{
+ "id": "backchannel_router",
+ "category": "backchannel",
+ "voice": "am_echo",
+ "hypothesis": "duplex",
+ "persona": "default",
+ "duration_s": 19.34,
+ "steps": [
+  {
+   "say": "How do I reset my wifi router?",
+   "expect": "respond",
+   "start": 0.5,
+   "end": 2.602
+  },
+  {
+   "wait": 4,
+   "start": 2.602,
+   "end": 6.602
+  },
+  {
+   "say": "Got it.",
+   "expect_at_start": "keep_talking",
+   "start": 6.602,
+   "end": 7.238
+  },
+  {
+   "wait": 3,
+   "start": 7.238,
+   "end": 10.238
+  },
+  {
+   "say": "Okay, yep.",
+   "expect_at_start": "keep_talking",
+   "start": 10.238,
+   "end": 11.342
+  }
+ ]
+}

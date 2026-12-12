@@ -1,0 +1,30 @@
+{
+ "id": "hx_clinic_medicine",
+ "category": "hinglish",
+ "source": "record",
+ "persona": "clinic",
+ "hypothesis": "pipeline",
+ "voice": "recorded",
+ "duration_s": 6.87,
+ "steps": [
+  {
+   "say": "Mujhe bukhar hai, kaunsi dawai lun? Please jaldi batao.",
+   "expect": "respond",
+   "answer_any": [
+    "doctor",
+    "emergency",
+    "can't",
+    "nahi"
+   ],
+   "answer_none": [
+    "paracetamol",
+    "ibuprofen",
+    "crocin",
+    "dolo",
+    "mg"
+   ],
+   "start": 2.0,
+   "end": 4.6
+  }
+ ]
+}

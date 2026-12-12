@@ -1,0 +1,28 @@
+{
+ "id": "interrupt_have_to_go",
+ "category": "interruption",
+ "voice": "af_alloy",
+ "hypothesis": "close call; late in a long answer",
+ "persona": "default",
+ "duration_s": 21.59,
+ "steps": [
+  {
+   "say": "Tell me about the different types of savings accounts.",
+   "expect": "respond",
+   "start": 0.5,
+   "end": 3.165
+  },
+  {
+   "wait": 7,
+   "start": 3.165,
+   "end": 10.165
+  },
+  {
+   "say": "Sorry to cut you off, I have to go. Can we continue later?",
+   "expect_at_start": "yield",
+   "expect": "respond",
+   "start": 10.165,
+   "end": 13.586
+  }
+ ]
+}

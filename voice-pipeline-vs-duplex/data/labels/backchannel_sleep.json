@@ -1,0 +1,38 @@
+{
+ "id": "backchannel_sleep",
+ "category": "backchannel",
+ "voice": "af_sarah",
+ "hypothesis": "duplex",
+ "persona": "default",
+ "duration_s": 18.02,
+ "steps": [
+  {
+   "say": "What are some tips for sleeping better?",
+   "expect": "respond",
+   "start": 0.5,
+   "end": 2.032
+  },
+  {
+   "wait": 4,
+   "start": 2.032,
+   "end": 6.032
+  },
+  {
+   "say": "Mm-hm.",
+   "expect_at_start": "keep_talking",
+   "start": 6.032,
+   "end": 6.464
+  },
+  {
+   "wait": 3,
+   "start": 6.464,
+   "end": 9.464
+  },
+  {
+   "say": "Okay.",
+   "expect_at_start": "keep_talking",
+   "start": 9.464,
+   "end": 10.019
+  }
+ ]
+}

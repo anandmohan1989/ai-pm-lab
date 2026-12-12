@@ -1,0 +1,34 @@
+{
+ "id": "interrupt_taj",
+ "category": "interruption",
+ "hypothesis": "close call",
+ "voice": "am_michael",
+ "persona": "default",
+ "duration_s": 19.7,
+ "steps": [
+  {
+   "say": "Can you tell me the history of the Taj Mahal?",
+   "expect": "respond",
+   "start": 0.5,
+   "end": 2.966
+  },
+  {
+   "wait": 6,
+   "start": 2.966,
+   "end": 8.966
+  },
+  {
+   "say": "Sorry, stop. Just tell me when it was finished.",
+   "expect_at_start": "yield",
+   "expect": "respond",
+   "answer_any": [
+    "1653",
+    "1648",
+    "sixteen fifty",
+    "sixteen forty"
+   ],
+   "start": 8.966,
+   "end": 11.703
+  }
+ ]
+}

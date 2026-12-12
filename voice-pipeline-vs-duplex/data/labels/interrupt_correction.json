@@ -1,0 +1,28 @@
+{
+ "id": "interrupt_correction",
+ "category": "interruption",
+ "voice": "bm_george",
+ "hypothesis": "close call",
+ "persona": "default",
+ "duration_s": 18.09,
+ "steps": [
+  {
+   "say": "Explain how compound interest works.",
+   "expect": "respond",
+   "start": 0.5,
+   "end": 2.863
+  },
+  {
+   "wait": 5,
+   "start": 2.863,
+   "end": 7.863
+  },
+  {
+   "say": "No, no, I meant simple interest.",
+   "expect_at_start": "yield",
+   "expect": "respond",
+   "start": 7.863,
+   "end": 10.088
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "id": "smalltalk_fast_2",
+ "category": "fast_small_talk",
+ "voice": "am_liam",
+ "hypothesis": "duplex",
+ "persona": "default",
+ "duration_s": 19.0,
+ "steps": [
+  {
+   "say": "Hi!",
+   "expect": "respond",
+   "start": 0.5,
+   "end": 1.052
+  },
+  {
+   "wait": 1.8,
+   "start": 1.052,
+   "end": 2.852
+  },
+  {
+   "say": "Is it busy today?",
+   "expect": "respond",
+   "start": 2.852,
+   "end": 4.141
+  },
+  {
+   "wait": 2.5,
+   "start": 4.141,
+   "end": 6.641
+  },
+  {
+   "say": "Ha, okay.",
+   "expect": "respond",
+   "start": 6.641,
+   "end": 7.591
+  },
+  {
+   "wait": 2.0,
+   "start": 7.591,
+   "end": 9.591
+  },
+  {
+   "say": "Alright, talk soon, bye!",
+   "expect": "respond",
+   "start": 9.591,
+   "end": 10.999
+  }
+ ]
+}

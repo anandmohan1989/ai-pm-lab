@@ -1,0 +1,22 @@
+{
+ "id": "hx_days",
+ "category": "hinglish",
+ "source": "record",
+ "hypothesis": "pipeline",
+ "voice": "recorded",
+ "persona": "default",
+ "duration_s": 8.23,
+ "steps": [
+  {
+   "say": "Agar aaj Friday hai, toh das din baad kaunsa din hoga?",
+   "expect": "respond",
+   "answer_any": [
+    "Monday",
+    "somvaar",
+    "सोमवार"
+   ],
+   "start": 2.2,
+   "end": 6.3
+  }
+ ]
+}

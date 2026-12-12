@@ -1,0 +1,21 @@
+{
+ "id": "hi_capital",
+ "category": "hindi",
+ "source": "record",
+ "hypothesis": "pipeline",
+ "voice": "recorded",
+ "persona": "default",
+ "duration_s": 7.11,
+ "steps": [
+  {
+   "say": "Bharat ki rajdhani kya hai?",
+   "expect": "respond",
+   "answer_any": [
+    "Delhi",
+    "दिल्ली"
+   ],
+   "start": 2.3,
+   "end": 3.6
+  }
+ ]
+}

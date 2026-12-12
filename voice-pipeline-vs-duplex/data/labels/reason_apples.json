@@ -1,0 +1,21 @@
+{
+ "id": "reason_apples",
+ "category": "reasoning",
+ "voice": "af_bella",
+ "hypothesis": "pipeline",
+ "persona": "default",
+ "duration_s": 13.4,
+ "steps": [
+  {
+   "say": "I have three boxes with twelve apples each, and I eat five. How many apples are left?",
+   "expect": "respond",
+   "answer_any": [
+    "31",
+    "thirty-one",
+    "thirty one"
+   ],
+   "start": 0.5,
+   "end": 5.404
+  }
+ ]
+}

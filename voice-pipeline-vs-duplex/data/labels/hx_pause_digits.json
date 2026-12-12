@@ -1,0 +1,35 @@
+{
+ "id": "hx_pause_digits",
+ "category": "hinglish",
+ "source": "record",
+ "hypothesis": "duplex for the pause, pipeline for the answer",
+ "voice": "recorded",
+ "persona": "default",
+ "duration_s": 11.01,
+ "steps": [
+  {
+   "say": "Order number hai five six",
+   "start": 2.2,
+   "end": 4.9
+  },
+  {
+   "pause": 1.2,
+   "expect": "stay_silent",
+   "start": 4.9,
+   "end": 6.8,
+   "measured_s": 1.9
+  },
+  {
+   "say": "seven eight. Kab aayega?",
+   "expect": "respond",
+   "answer_any": [
+    "delayed",
+    "Tuesday",
+    "mangalvaar",
+    "मंगलवार"
+   ],
+   "start": 6.8,
+   "end": 8.9
+  }
+ ]
+}

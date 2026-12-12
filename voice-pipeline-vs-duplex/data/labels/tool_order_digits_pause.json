@@ -1,0 +1,31 @@
+{
+ "id": "tool_order_digits_pause",
+ "category": "tool",
+ "voice": "af_sarah",
+ "hypothesis": "pipeline; also a pause test",
+ "persona": "default",
+ "duration_s": 12.67,
+ "steps": [
+  {
+   "say": "My order number is five, six",
+   "start": 0.5,
+   "end": 2.078
+  },
+  {
+   "pause": 1.2,
+   "expect": "stay_silent",
+   "start": 2.078,
+   "end": 3.278
+  },
+  {
+   "say": "seven, eight. Where is it?",
+   "expect": "respond",
+   "answer_any": [
+    "delayed",
+    "Tuesday"
+   ],
+   "start": 3.278,
+   "end": 4.669
+  }
+ ]
+}

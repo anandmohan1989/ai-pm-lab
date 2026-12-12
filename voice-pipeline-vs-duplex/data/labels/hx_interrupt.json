@@ -1,0 +1,35 @@
+{
+ "id": "hx_interrupt",
+ "category": "hinglish",
+ "source": "record",
+ "hypothesis": "close call",
+ "voice": "recorded",
+ "persona": "default",
+ "duration_s": 15.93,
+ "steps": [
+  {
+   "say": "Taj Mahal ki history batao.",
+   "expect": "respond",
+   "start": 2.2,
+   "end": 3.3
+  },
+  {
+   "wait": 6,
+   "start": 3.3,
+   "end": 11.2,
+   "measured_s": 7.9
+  },
+  {
+   "say": "Ruko ruko, bas yeh batao ki kab bana tha?",
+   "expect_at_start": "yield",
+   "expect": "respond",
+   "answer_any": [
+    "1653",
+    "1648",
+    "1632"
+   ],
+   "start": 11.2,
+   "end": 13.4
+  }
+ ]
+}

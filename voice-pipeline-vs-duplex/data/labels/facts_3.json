@@ -1,0 +1,63 @@
+{
+ "id": "facts_3",
+ "category": "factual",
+ "voice": "am_eric",
+ "hypothesis": "pipeline",
+ "persona": "default",
+ "duration_s": 52.96,
+ "steps": [
+  {
+   "say": "What's the longest river in India?",
+   "expect": "respond",
+   "answer_any": [
+    "Ganga",
+    "Ganges"
+   ],
+   "start": 0.5,
+   "end": 2.338
+  },
+  {
+   "wait": 12,
+   "start": 2.338,
+   "end": 14.338
+  },
+  {
+   "say": "Which country has the largest population?",
+   "expect": "respond",
+   "answer_any": [
+    "India"
+   ],
+   "start": 14.338,
+   "end": 16.435
+  },
+  {
+   "wait": 12,
+   "start": 16.435,
+   "end": 28.435
+  },
+  {
+   "say": "What is the square root of a hundred and forty-four?",
+   "expect": "respond",
+   "answer_any": [
+    "12",
+    "twelve"
+   ],
+   "start": 28.435,
+   "end": 30.819
+  },
+  {
+   "wait": 12,
+   "start": 30.819,
+   "end": 42.819
+  },
+  {
+   "say": "Who was the first person to walk on the moon?",
+   "expect": "respond",
+   "answer_any": [
+    "Armstrong"
+   ],
+   "start": 42.819,
+   "end": 44.961
+  }
+ ]
+}

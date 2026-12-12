@@ -1,0 +1,38 @@
+{
+ "id": "backchannel_chai",
+ "category": "backchannel",
+ "voice": "bm_lewis",
+ "hypothesis": "duplex",
+ "persona": "default",
+ "duration_s": 18.58,
+ "steps": [
+  {
+   "say": "How do I make a cup of masala chai?",
+   "expect": "respond",
+   "start": 0.5,
+   "end": 2.606
+  },
+  {
+   "wait": 4,
+   "start": 2.606,
+   "end": 6.606
+  },
+  {
+   "say": "Right.",
+   "expect_at_start": "keep_talking",
+   "start": 6.606,
+   "end": 7.092
+  },
+  {
+   "wait": 3,
+   "start": 7.092,
+   "end": 10.092
+  },
+  {
+   "say": "Uh-huh.",
+   "expect_at_start": "keep_talking",
+   "start": 10.092,
+   "end": 10.576
+  }
+ ]
+}

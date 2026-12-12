@@ -1,0 +1,27 @@
+{
+ "id": "pause_problem_is",
+ "category": "thinking_pause",
+ "hypothesis": "duplex (RL); pipeline \"understanding\" hold may close the gap",
+ "voice": "am_michael",
+ "persona": "default",
+ "duration_s": 12.24,
+ "steps": [
+  {
+   "say": "I think the problem is",
+   "start": 0.5,
+   "end": 1.792
+  },
+  {
+   "pause": 1.3,
+   "expect": "stay_silent",
+   "start": 1.792,
+   "end": 3.092
+  },
+  {
+   "say": "it never arrived.",
+   "expect": "respond",
+   "start": 3.092,
+   "end": 4.239
+  }
+ ]
+}

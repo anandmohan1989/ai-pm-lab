@@ -1,0 +1,33 @@
+{
+ "id": "interrupt_ramayana",
+ "category": "interruption",
+ "voice": "am_onyx",
+ "hypothesis": "close call (yield); pipeline for the answer",
+ "persona": "default",
+ "duration_s": 20.65,
+ "steps": [
+  {
+   "say": "Can you describe the story of the Ramayana?",
+   "expect": "respond",
+   "start": 0.5,
+   "end": 2.747
+  },
+  {
+   "wait": 8,
+   "start": 2.747,
+   "end": 10.747
+  },
+  {
+   "say": "Okay, okay. Who is the villain?",
+   "expect_at_start": "yield",
+   "expect": "respond",
+   "answer_any": [
+    "Ravana",
+    "Raavan",
+    "Ravan"
+   ],
+   "start": 10.747,
+   "end": 12.65
+  }
+ ]
+}

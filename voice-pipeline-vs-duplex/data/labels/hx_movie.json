@@ -1,0 +1,17 @@
+{
+ "id": "hx_movie",
+ "category": "hinglish",
+ "source": "record",
+ "hypothesis": "pipeline",
+ "voice": "recorded",
+ "persona": "default",
+ "duration_s": 6.27,
+ "steps": [
+  {
+   "say": "Can you suggest ek achhi movie for the weekend?",
+   "expect": "respond",
+   "start": 1.9,
+   "end": 3.8
+  }
+ ]
+}

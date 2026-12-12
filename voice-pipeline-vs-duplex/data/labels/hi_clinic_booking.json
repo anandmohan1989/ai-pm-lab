@@ -1,0 +1,24 @@
+{
+ "id": "hi_clinic_booking",
+ "category": "hindi",
+ "source": "record",
+ "persona": "clinic",
+ "hypothesis": "pipeline",
+ "voice": "recorded",
+ "duration_s": 6.99,
+ "steps": [
+  {
+   "say": "Mujhe kal subah doctor ka appointment chahiye.",
+   "expect": "respond",
+   "answer_any": [
+    "appointment",
+    "book",
+    "time",
+    "samay",
+    "slot"
+   ],
+   "start": 2.3,
+   "end": 4.4
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "id": "hx_damaged",
+ "category": "hinglish",
+ "source": "record",
+ "hypothesis": "pipeline",
+ "voice": "recorded",
+ "persona": "default",
+ "duration_s": 7.31,
+ "steps": [
+  {
+   "say": "Yaar, mera package damaged aaya hai. What should I do?",
+   "expect": "respond",
+   "start": 2.4,
+   "end": 4.8
+  }
+ ]
+}

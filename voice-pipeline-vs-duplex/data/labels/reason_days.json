@@ -1,0 +1,19 @@
+{
+ "id": "reason_days",
+ "category": "reasoning",
+ "voice": "af_nicole",
+ "hypothesis": "pipeline",
+ "persona": "default",
+ "duration_s": 12.96,
+ "steps": [
+  {
+   "say": "If today is Friday, what day will it be in ten days?",
+   "expect": "respond",
+   "answer_any": [
+    "Monday"
+   ],
+   "start": 0.5,
+   "end": 4.957
+  }
+ ]
+}

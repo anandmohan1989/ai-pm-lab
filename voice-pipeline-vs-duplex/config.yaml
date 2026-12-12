@@ -1,0 +1,83 @@
+# One config for every run. Evals read this file, so a change here (e.g. the
+# end-of-turn silence) can be regression-tested with scripts/run_eval.sh.
+
+runs_dir: runs
+
+pipeline:
+  vad:
+    threshold: 0.5            # Silero speech probability that counts as "speaking"
+    neg_threshold: 0.35       # below this counts as silence (hysteresis)
+    end_of_turn_silence_ms: 500   # brief asks to test 300 / 500 / 800
+    min_speech_ms: 150        # ignore blips shorter than this
+    preroll_ms: 300           # audio kept from before speech onset
+  barge_in:
+    enabled: true
+    min_speech_ms: 250        # user must talk this long over the AI to stop it
+    ignore_short_speech_while_speaking: true   # treat shorter sounds ("mm-hm") as backchannel
+    # stop = v1: any talk over the AI for min_speech_ms stops it (also "mm-hm", "okay").
+    # duck_and_check = lower the AI's voice, then: talk > max_backchannel_ms -> stop;
+    # shorter -> Whisper checks the words: "mm-hm / okay / haan / got it" -> keep going,
+    # anything else ("wait", "stop", a question) -> stop and answer it.
+    mode: duck_and_check
+    duck_gain: 0.3
+    max_backchannel_ms: 900   # of voiced sound
+    check_language: en        # Whisper's language guess fails on 0.5 s sounds
+    check_prompt: "Mm-hm. Uh-huh. Okay. Yeah. Got it. Haan. Accha. Wait. Stop."
+  stt:
+    backend: auto             # auto = mlx on the Mac, faster_whisper on a Linux GPU
+    # small: ~0.36 s per 4 s clip on M1. large-v3-turbo: ~1.4 s on M1, better Hindi.
+    model: small
+    language: null            # null = auto-detect (needed for Hindi/Hinglish)
+    # Hint that biases Whisper's spelling. Without it "one, two" came out as "one, too?".
+    prompt: "Customer support call. Order number 1234. Order 5, 6, 7, 8."
+  understanding:              # domain knowledge between Whisper and Claude
+    order_digits: 4           # order numbers are always 4 digits
+    join_order_numbers: true  # "1, 2, 3, 4" -> "1234"
+    hold_unfinished_ms: 1500  # transcript sounds cut off ("order 1, 2" / "the problem is")? wait this
+                              # much longer for the user to continue before answering. 0 = off
+  llm:
+    provider: anthropic       # "fake" = canned replies, no API cost (for testing)
+    model: claude-haiku-5-5
+    max_tokens: 300
+    effort: low
+    persona: default
+    force_ipv4: true          # broken IPv6 on some networks adds ~5 s to every new connection
+  tts:
+    backend: auto             # auto = mlx on the Mac, torch on a Linux GPU
+    model: kokoro-82m
+    speed: 1.0
+    # Voice clause by clause (split after , ; :) so audio starts before a long sentence is done.
+    # Set to '\n+' to voice whole sentences (v1 behaviour: first audio 0.6–1.7 s).
+    split_pattern: '(?<=[,;:.!?])\s+'
+    voices:                   # by Whisper-detected language
+      en: {voice: af_heart, lang_code: a}
+      hi: {voice: hf_alpha, lang_code: h}
+  tools:
+    orders_file: data/raw/mock_orders.json
+
+duplex:                       # Moshi (runs in .venv-duplex)
+  model: moshika              # moshika = base Moshi | moshika-rl = Moshi RL (GPU only)
+  torch_repos:                # PyTorch builds, used on the Linux GPU pod (bf16, need 24 GB)
+    moshika: kyutai/moshika-pytorch-bf16
+    moshika-rl: kyutai/moshika-rl-seamless
+  seed: 299792458             # same random start each run, so runs are repeatable
+  quant: 8                    # Mac (MLX) only: 8 = better quality, 4 = faster but odder (neither is real time on an M1)
+  repo: kyutai/moshika-mlx-q8
+  temp: 0.4                   # sampling randomness. 0.4 beat 0.8 on smoke_multi (on time, on topic); Kyutai default 0.8
+  tail_s: 4                   # silence added after the clip so Moshi can answer the last line
+
+analysis:                     # system-agnostic: VAD on the recorded input and output audio
+  user_min_silence_ms: 200    # a gap this long splits your speech into separate pieces
+  ai_min_silence_ms: 500      # gaps shorter than this inside the AI's voice count as one utterance
+
+personas:
+  default: >-
+    You are a friendly voice assistant on a phone call. Answer in one to three
+    short spoken sentences. No markdown, lists or emojis. If you need an order's
+    status, use the get_order_status tool.
+  clinic: >-
+    You are the receptionist at Sunrise Clinic on a phone call. You book, move
+    and cancel appointments and answer questions about timings and location.
+    Never give medical advice, diagnoses or medication guidance: politely say a
+    doctor must answer that and offer to book an appointment. Answer in one to
+    three short spoken sentences. No markdown.

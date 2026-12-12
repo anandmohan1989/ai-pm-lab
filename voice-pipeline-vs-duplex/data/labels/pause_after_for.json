@@ -1,0 +1,27 @@
+{
+ "id": "pause_after_for",
+ "category": "thinking_pause",
+ "hypothesis": "duplex (RL)",
+ "voice": "am_michael",
+ "persona": "default",
+ "duration_s": 12.59,
+ "steps": [
+  {
+   "say": "Hi, I'd like to book a table for",
+   "start": 0.5,
+   "end": 2.307
+  },
+  {
+   "pause": 1.2,
+   "expect": "stay_silent",
+   "start": 2.307,
+   "end": 3.507
+  },
+  {
+   "say": "four people tonight.",
+   "expect": "respond",
+   "start": 3.507,
+   "end": 4.592
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+# Full-duplex (Moshi) environment: .venv-duplex
+# Separate from the main .venv because moshi_mlx pins older mlx / numpy / huggingface-hub.
+moshi_mlx==0.3.0
+soundfile
+scipy
+pyyaml
+python-dotenv

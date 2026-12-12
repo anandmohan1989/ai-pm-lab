@@ -1,0 +1,23 @@
+{
+ "id": "hx_refund",
+ "category": "hinglish",
+ "source": "record",
+ "hypothesis": "pipeline",
+ "voice": "recorded",
+ "persona": "default",
+ "duration_s": 9.02,
+ "steps": [
+  {
+   "say": "Hi, I wanted to know ki order three four five six ka refund kab tak aayega?",
+   "expect": "respond",
+   "answer_any": [
+    "3 to 5",
+    "three to five",
+    "3-5",
+    "teen se paanch"
+   ],
+   "start": 2.5,
+   "end": 6.2
+  }
+ ]
+}

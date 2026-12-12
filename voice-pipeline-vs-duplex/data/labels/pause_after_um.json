@@ -1,0 +1,27 @@
+{
+ "id": "pause_after_um",
+ "category": "thinking_pause",
+ "voice": "af_bella",
+ "hypothesis": "duplex (RL)",
+ "persona": "default",
+ "duration_s": 12.28,
+ "steps": [
+  {
+   "say": "So the thing is, um,",
+   "start": 0.5,
+   "end": 1.603
+  },
+  {
+   "pause": 1.5,
+   "expect": "stay_silent",
+   "start": 1.603,
+   "end": 3.103
+  },
+  {
+   "say": "my package came damaged.",
+   "expect": "respond",
+   "start": 3.103,
+   "end": 4.279
+  }
+ ]
+}

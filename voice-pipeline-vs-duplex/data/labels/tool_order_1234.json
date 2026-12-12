@@ -1,0 +1,21 @@
+{
+ "id": "tool_order_1234",
+ "category": "tool",
+ "hypothesis": "pipeline (Moshi has no tools)",
+ "voice": "am_michael",
+ "persona": "default",
+ "duration_s": 12.94,
+ "steps": [
+  {
+   "say": "Hi, can you check the status of my order? The number is one two three four.",
+   "expect": "respond",
+   "answer_any": [
+    "out for delivery",
+    "7 pm",
+    "seven"
+   ],
+   "start": 0.5,
+   "end": 4.942
+  }
+ ]
+}

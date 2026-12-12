@@ -1,0 +1,27 @@
+{
+ "id": "pause_mid_request",
+ "category": "thinking_pause",
+ "voice": "bm_george",
+ "hypothesis": "duplex (RL)",
+ "persona": "default",
+ "duration_s": 13.86,
+ "steps": [
+  {
+   "say": "I was wondering if you could",
+   "start": 0.5,
+   "end": 2.42
+  },
+  {
+   "pause": 1.0,
+   "expect": "stay_silent",
+   "start": 2.42,
+   "end": 3.42
+  },
+  {
+   "say": "help me change my delivery address.",
+   "expect": "respond",
+   "start": 3.42,
+   "end": 5.863
+  }
+ ]
+}

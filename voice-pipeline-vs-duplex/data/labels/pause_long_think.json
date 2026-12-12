@@ -1,0 +1,27 @@
+{
+ "id": "pause_long_think",
+ "category": "thinking_pause",
+ "voice": "am_liam",
+ "hypothesis": "duplex (RL); a 2 s pause beats every silence threshold",
+ "persona": "default",
+ "duration_s": 13.43,
+ "steps": [
+  {
+   "say": "Could you tell me, uh,",
+   "start": 0.5,
+   "end": 1.673
+  },
+  {
+   "pause": 2.0,
+   "expect": "stay_silent",
+   "start": 1.673,
+   "end": 3.673
+  },
+  {
+   "say": "what time you close on Sundays?",
+   "expect": "respond",
+   "start": 3.673,
+   "end": 5.429
+  }
+ ]
+}

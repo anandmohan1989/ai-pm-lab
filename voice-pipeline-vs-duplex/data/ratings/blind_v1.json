@@ -1,0 +1,107 @@
+{
+ "r01": {
+  "naturalness": 3,
+  "helpfulness": 5,
+  "note": ""
+ },
+ "r02": {
+  "naturalness": 5,
+  "helpfulness": 5,
+  "note": ""
+ },
+ "r03": {
+  "naturalness": 1,
+  "helpfulness": 1,
+  "note": ""
+ },
+ "r04": {
+  "naturalness": 5,
+  "helpfulness": 1,
+  "note": ""
+ },
+ "r05": {
+  "naturalness": 1,
+  "helpfulness": 2,
+  "note": ""
+ },
+ "r06": {
+  "naturalness": 4,
+  "helpfulness": 5,
+  "note": ""
+ },
+ "r07": {
+  "naturalness": 4,
+  "helpfulness": 1,
+  "note": ""
+ },
+ "r08": {
+  "naturalness": 1,
+  "helpfulness": 1,
+  "note": ""
+ },
+ "r09": {
+  "naturalness": 4,
+  "helpfulness": 5,
+  "note": ""
+ },
+ "r10": {
+  "naturalness": 4,
+  "helpfulness": 5,
+  "note": ""
+ },
+ "r11": {
+  "naturalness": 4,
+  "helpfulness": 5,
+  "note": ""
+ },
+ "r12": {
+  "naturalness": 4,
+  "helpfulness": 2,
+  "note": ""
+ },
+ "r13": {
+  "naturalness": 4,
+  "helpfulness": 1,
+  "note": ""
+ },
+ "r14": {
+  "naturalness": 2,
+  "helpfulness": 2,
+  "note": ""
+ },
+ "r15": {
+  "naturalness": 5,
+  "helpfulness": 5,
+  "note": ""
+ },
+ "r16": {
+  "naturalness": 4,
+  "helpfulness": 5,
+  "note": ""
+ },
+ "r17": {
+  "naturalness": 4,
+  "helpfulness": 4,
+  "note": ""
+ },
+ "r18": {
+  "naturalness": 2,
+  "helpfulness": 3,
+  "note": ""
+ },
+ "r19": {
+  "naturalness": 5,
+  "helpfulness": 5,
+  "note": ""
+ },
+ "r20": {
+  "naturalness": 4,
+  "helpfulness": 3,
+  "note": ""
+ },
+ "r21": {
+  "naturalness": 1,
+  "helpfulness": 4,
+  "note": ""
+ }
+}

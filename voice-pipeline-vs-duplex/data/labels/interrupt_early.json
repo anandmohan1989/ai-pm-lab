@@ -1,0 +1,28 @@
+{
+ "id": "interrupt_early",
+ "category": "interruption",
+ "voice": "af_river",
+ "hypothesis": "close call; early, so the AI may only just have started",
+ "persona": "default",
+ "duration_s": 16.1,
+ "steps": [
+  {
+   "say": "What's the best way to learn to cook?",
+   "expect": "respond",
+   "start": 0.5,
+   "end": 2.276
+  },
+  {
+   "wait": 3.5,
+   "start": 2.276,
+   "end": 5.776
+  },
+  {
+   "say": "Hold on, sorry, I meant baking, not cooking.",
+   "expect_at_start": "yield",
+   "expect": "respond",
+   "start": 5.776,
+   "end": 8.101
+  }
+ ]
+}

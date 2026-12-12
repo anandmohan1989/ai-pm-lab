@@ -1,0 +1,49 @@
+{
+ "id": "smalltalk_fast_1",
+ "category": "fast_small_talk",
+ "voice": "af_sky",
+ "hypothesis": "duplex",
+ "persona": "default",
+ "duration_s": 19.92,
+ "steps": [
+  {
+   "say": "Hey there!",
+   "expect": "respond",
+   "start": 0.5,
+   "end": 1.188
+  },
+  {
+   "wait": 2.0,
+   "start": 1.188,
+   "end": 3.188
+  },
+  {
+   "say": "How's your day going?",
+   "expect": "respond",
+   "start": 3.188,
+   "end": 4.414
+  },
+  {
+   "wait": 2.5,
+   "start": 4.414,
+   "end": 6.914
+  },
+  {
+   "say": "Nice. What's your name?",
+   "expect": "respond",
+   "start": 6.914,
+   "end": 8.086
+  },
+  {
+   "wait": 2.5,
+   "start": 8.086,
+   "end": 10.586
+  },
+  {
+   "say": "Cool, nice to meet you.",
+   "expect": "respond",
+   "start": 10.586,
+   "end": 11.916
+  }
+ ]
+}

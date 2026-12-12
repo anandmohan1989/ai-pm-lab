@@ -1,0 +1,20 @@
+{
+ "id": "reason_discount",
+ "category": "reasoning",
+ "voice": "bm_george",
+ "hypothesis": "pipeline",
+ "persona": "default",
+ "duration_s": 14.09,
+ "steps": [
+  {
+   "say": "A shirt costs eight hundred rupees and it's twenty-five percent off. How much do I pay?",
+   "expect": "respond",
+   "answer_any": [
+    "600",
+    "six hundred"
+   ],
+   "start": 0.5,
+   "end": 6.089
+  }
+ ]
+}

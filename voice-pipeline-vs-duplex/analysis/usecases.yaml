@@ -1,0 +1,75 @@
+# Checkpoint 7: use-case requirements (DRAFT for your review: this is product judgment).
+# Each use case scores how much it NEEDS each capability, 1 (barely) .. 5 (critical).
+# The matrix (checkpoint 8) = these weights x each system's MEASURED scores on the same
+# capabilities (from runs/v1/SCORES.md, live chats and your blind ratings).
+version: 1
+requirements:
+  latency:     "Fast, human-like reply timing matters (dead air hurts)"
+  overlap:     "Callers often talk over the agent: backchannels, interruptions, quick back-and-forth"
+  knowledge:   "Must answer facts / reason correctly"
+  tools:       "Must look things up or act in other systems (orders, bookings, CRM)"
+  control:     "Must follow a script, persona or compliance rules (no medical / financial advice)"
+  indian_lang: "Hindi / Hinglish / Indian-accented speech"
+  cost:        "Cost per minute matters (high volume, thin margins)"
+
+use_cases:
+  - id: ecom_support
+    name: E-commerce order support (India)
+    scores: {latency: 3, overlap: 3, knowledge: 3, tools: 5, control: 4, indian_lang: 5, cost: 5}
+    why: High volume, order lookups, Hinglish callers, refund policy must be exact.
+  - id: clinic_reception
+    name: Clinic receptionist / appointment booking
+    scores: {latency: 3, overlap: 2, knowledge: 2, tools: 5, control: 5, indian_lang: 4, cost: 3}
+    why: Booking system access; must never give medical advice.
+  - id: bank_collections
+    name: Bank EMI reminder / collections calls
+    scores: {latency: 3, overlap: 3, knowledge: 2, tools: 4, control: 5, indian_lang: 5, cost: 5}
+    why: Regulated script (RBI fair-practice), payment status lookups, huge volume.
+  - id: lead_qualification
+    name: Outbound sales lead qualification
+    scores: {latency: 4, overlap: 4, knowledge: 2, tools: 3, control: 4, indian_lang: 4, cost: 5}
+    why: Must feel human to avoid hang-ups; fixed qualification script; CRM update.
+  - id: companion
+    name: Companion / casual chat app
+    scores: {latency: 5, overlap: 5, knowledge: 2, tools: 1, control: 2, indian_lang: 3, cost: 3}
+    why: The whole product is the conversation feel; content mistakes are low-stakes.
+  - id: language_tutor
+    name: Spoken English practice tutor
+    scores: {latency: 5, overlap: 4, knowledge: 3, tools: 1, control: 3, indian_lang: 4, cost: 3}
+    why: Natural rhythm and interruptions are the point; learners have Indian accents.
+  - id: interview_practice
+    name: Mock job-interview practice
+    scores: {latency: 4, overlap: 3, knowledge: 4, tools: 1, control: 3, indian_lang: 3, cost: 2}
+    why: Needs realistic pacing and sensible, on-topic follow-up questions.
+  - id: it_helpdesk
+    name: IT helpdesk troubleshooting
+    scores: {latency: 2, overlap: 2, knowledge: 5, tools: 4, control: 3, indian_lang: 3, cost: 3}
+    why: Multi-step reasoning and ticket lookups; callers tolerate a short wait for a right answer.
+  - id: restaurant_orders
+    name: Restaurant / food phone orders
+    scores: {latency: 3, overlap: 3, knowledge: 2, tools: 5, control: 3, indian_lang: 4, cost: 4}
+    why: Menu + order system; callers change their mind mid-order.
+  - id: drive_thru
+    name: Drive-through ordering
+    scores: {latency: 4, overlap: 4, knowledge: 2, tools: 5, control: 3, indian_lang: 2, cost: 4}
+    why: Noisy, fast, lots of "uh, actually make that…"; must write the exact order.
+  - id: in_car_assistant
+    name: In-car voice assistant
+    scores: {latency: 4, overlap: 3, knowledge: 3, tools: 4, control: 3, indian_lang: 3, cost: 2}
+    why: Hands-free, short commands + navigation/media actions; cost per car is small.
+  - id: elder_checkin
+    name: Daily check-in calls for elderly people
+    scores: {latency: 3, overlap: 3, knowledge: 1, tools: 2, control: 4, indian_lang: 5, cost: 3}
+    why: Patience with long pauses; must escalate health issues, not advise.
+  - id: survey
+    name: Phone surveys / feedback collection
+    scores: {latency: 2, overlap: 2, knowledge: 1, tools: 2, control: 5, indian_lang: 5, cost: 5}
+    why: Exact wording matters for valid data; very cost-sensitive.
+  - id: game_npc
+    name: Game characters (NPCs) you can talk to
+    scores: {latency: 5, overlap: 4, knowledge: 2, tools: 2, control: 3, indian_lang: 2, cost: 4}
+    why: Immersion depends on instant, lively replies; content stakes are low.
+  - id: insurance_claims
+    name: Insurance claim intake
+    scores: {latency: 2, overlap: 2, knowledge: 3, tools: 5, control: 5, indian_lang: 4, cost: 4}
+    why: Must capture exact details into forms; regulated, auditable.

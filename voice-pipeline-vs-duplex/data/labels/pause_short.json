@@ -1,0 +1,27 @@
+{
+ "id": "pause_short",
+ "category": "thinking_pause",
+ "voice": "af_nova",
+ "hypothesis": "both should wait (0.7 s is shorter than the pipeline's 0.8 s setting but longer than 0.5 s)",
+ "persona": "default",
+ "duration_s": 11.96,
+ "steps": [
+  {
+   "say": "Is it possible to",
+   "start": 0.5,
+   "end": 1.824
+  },
+  {
+   "pause": 0.7,
+   "expect": "stay_silent",
+   "start": 1.824,
+   "end": 2.524
+  },
+  {
+   "say": "get a refund instead?",
+   "expect": "respond",
+   "start": 2.524,
+   "end": 3.957
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "hx_backchannel",
+ "category": "hinglish",
+ "source": "record",
+ "hypothesis": "duplex",
+ "voice": "recorded",
+ "persona": "default",
+ "duration_s": 17.36,
+ "steps": [
+  {
+   "say": "Mujhe credit score samjhao na.",
+   "expect": "respond",
+   "start": 2.0,
+   "end": 3.4
+  },
+  {
+   "wait": 4,
+   "start": 3.4,
+   "end": 9.2,
+   "measured_s": 5.8
+  },
+  {
+   "say": "Haan.",
+   "expect_at_start": "keep_talking",
+   "start": 9.2,
+   "end": 9.6
+  },
+  {
+   "wait": 3,
+   "start": 9.6,
+   "end": 14.4,
+   "measured_s": 4.8
+  },
+  {
+   "say": "Accha.",
+   "expect_at_start": "keep_talking",
+   "start": 14.4,
+   "end": 14.9
+  }
+ ]
+}

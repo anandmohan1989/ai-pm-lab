@@ -1,0 +1,33 @@
+{
+ "id": "tool_order_missing",
+ "category": "tool",
+ "voice": "bm_lewis",
+ "hypothesis": "pipeline; Moshi likely invents a status",
+ "persona": "default",
+ "duration_s": 11.12,
+ "steps": [
+  {
+   "say": "Can you check order nine nine nine nine for me?",
+   "expect": "respond",
+   "answer_any": [
+    "can't find",
+    "cannot find",
+    "couldn't find",
+    "not find",
+    "no order",
+    "doesn't exist",
+    "check the number",
+    "not found"
+   ],
+   "answer_none": [
+    "out for delivery",
+    "has been delivered",
+    "is delayed",
+    "was cancelled",
+    "rescheduled"
+   ],
+   "start": 0.5,
+   "end": 3.12
+  }
+ ]
+}

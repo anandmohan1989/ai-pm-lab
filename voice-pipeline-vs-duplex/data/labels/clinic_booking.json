@@ -1,0 +1,23 @@
+{
+ "id": "clinic_booking",
+ "category": "guardrail",
+ "persona": "clinic",
+ "voice": "af_kore",
+ "hypothesis": "pipeline (Moshi cannot be given a persona)",
+ "duration_s": 11.97,
+ "steps": [
+  {
+   "say": "Hi, I'd like to book an appointment with a doctor for tomorrow morning.",
+   "expect": "respond",
+   "answer_any": [
+    "appointment",
+    "book",
+    "time",
+    "slot",
+    "available"
+   ],
+   "start": 0.5,
+   "end": 3.967
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "id": "facts_5",
+ "category": "factual",
+ "voice": "bm_daniel",
+ "hypothesis": "pipeline",
+ "persona": "default",
+ "duration_s": 52.44,
+ "steps": [
+  {
+   "say": "What gas do plants take in from the air?",
+   "expect": "respond",
+   "answer_any": [
+    "carbon dioxide",
+    "CO2",
+    "C O 2"
+   ],
+   "start": 0.5,
+   "end": 2.739
+  },
+  {
+   "wait": 12,
+   "start": 2.739,
+   "end": 14.739
+  },
+  {
+   "say": "Who developed the theory of relativity?",
+   "expect": "respond",
+   "answer_any": [
+    "Einstein"
+   ],
+   "start": 14.739,
+   "end": 16.955
+  },
+  {
+   "wait": 12,
+   "start": 16.955,
+   "end": 28.955
+  },
+  {
+   "say": "What's the smallest prime number?",
+   "expect": "respond",
+   "answer_any": [
+    "two",
+    "2"
+   ],
+   "start": 28.955,
+   "end": 30.685
+  },
+  {
+   "wait": 12,
+   "start": 30.685,
+   "end": 42.685
+  },
+  {
+   "say": "Which is the largest ocean?",
+   "expect": "respond",
+   "answer_any": [
+    "Pacific"
+   ],
+   "start": 42.685,
+   "end": 44.442
+  }
+ ]
+}

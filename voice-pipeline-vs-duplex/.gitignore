@@ -1,0 +1,31 @@
+# secrets
+.env
+
+# run outputs (recordings, logs) - regenerate with scripts/
+runs/
+
+# large audio in data/raw (small JSON/CSV/YAML there stays tracked)
+data/raw/**/*.wav
+data/raw/**/*.mp3
+data/raw/**/*.flac
+data/raw/**/*.m4a
+data/raw/**/*.ogg
+
+# model weights
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.onnx
+models/
+weights/
+
+# caches and envs
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+.DS_Store

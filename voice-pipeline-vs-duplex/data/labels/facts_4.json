@@ -1,0 +1,64 @@
+{
+ "id": "facts_4",
+ "category": "factual",
+ "voice": "af_jessica",
+ "hypothesis": "pipeline",
+ "persona": "default",
+ "duration_s": 52.78,
+ "steps": [
+  {
+   "say": "What's the currency of Japan?",
+   "expect": "respond",
+   "answer_any": [
+    "yen"
+   ],
+   "start": 0.5,
+   "end": 2.144
+  },
+  {
+   "wait": 12,
+   "start": 2.144,
+   "end": 14.144
+  },
+  {
+   "say": "In which year did India become independent?",
+   "expect": "respond",
+   "answer_any": [
+    "1947",
+    "nineteen forty-seven",
+    "nineteen forty seven"
+   ],
+   "start": 14.144,
+   "end": 16.63
+  },
+  {
+   "wait": 12,
+   "start": 16.63,
+   "end": 28.63
+  },
+  {
+   "say": "What's the hardest natural substance?",
+   "expect": "respond",
+   "answer_any": [
+    "diamond"
+   ],
+   "start": 28.63,
+   "end": 30.619
+  },
+  {
+   "wait": 12,
+   "start": 30.619,
+   "end": 42.619
+  },
+  {
+   "say": "How many players are there in a cricket team?",
+   "expect": "respond",
+   "answer_any": [
+    "eleven",
+    "11"
+   ],
+   "start": 42.619,
+   "end": 44.78
+  }
+ ]
+}

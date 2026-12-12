@@ -1,0 +1,24 @@
+{
+ "id": "hi_order",
+ "category": "hindi",
+ "source": "record",
+ "hypothesis": "pipeline (Moshi is English-only)",
+ "voice": "recorded",
+ "persona": "default",
+ "duration_s": 9.04,
+ "steps": [
+  {
+   "say": "Namaste, mera order one two three four kahan hai?",
+   "expect": "respond",
+   "answer_any": [
+    "out for delivery",
+    "delivery",
+    "aaj",
+    "7",
+    "saat"
+   ],
+   "start": 2.3,
+   "end": 5.4
+  }
+ ]
+}

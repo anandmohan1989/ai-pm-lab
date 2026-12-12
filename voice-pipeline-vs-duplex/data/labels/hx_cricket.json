@@ -1,0 +1,23 @@
+{
+ "id": "hx_cricket",
+ "category": "hinglish",
+ "source": "record",
+ "hypothesis": "pipeline",
+ "voice": "recorded",
+ "persona": "default",
+ "duration_s": 5.8,
+ "steps": [
+  {
+   "say": "Cricket team mein kitne players hote hain?",
+   "expect": "respond",
+   "answer_any": [
+    "11",
+    "eleven",
+    "gyarah",
+    "ग्यारह"
+   ],
+   "start": 2.0,
+   "end": 3.4
+  }
+ ]
+}

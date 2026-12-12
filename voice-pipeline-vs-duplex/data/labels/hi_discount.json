@@ -1,0 +1,23 @@
+{
+ "id": "hi_discount",
+ "category": "hindi",
+ "source": "record",
+ "hypothesis": "pipeline",
+ "voice": "recorded",
+ "persona": "default",
+ "duration_s": 10.05,
+ "steps": [
+  {
+   "say": "Ek shirt aath sau rupaye ki hai, pachees percent off hai. Toh kitna dena hoga?",
+   "expect": "respond",
+   "answer_any": [
+    "600",
+    "six hundred",
+    "chhe sau",
+    "छह सौ"
+   ],
+   "start": 2.5,
+   "end": 7.5
+  }
+ ]
+}

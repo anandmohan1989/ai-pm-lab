@@ -1,0 +1,27 @@
+{
+ "id": "pause_in_list",
+ "category": "thinking_pause",
+ "voice": "bm_daniel",
+ "hypothesis": "duplex (RL)",
+ "persona": "default",
+ "duration_s": 13.34,
+ "steps": [
+  {
+   "say": "I need to update my email, my phone number,",
+   "start": 0.5,
+   "end": 2.913
+  },
+  {
+   "pause": 1.3,
+   "expect": "stay_silent",
+   "start": 2.913,
+   "end": 4.213
+  },
+  {
+   "say": "and my address.",
+   "expect": "respond",
+   "start": 4.213,
+   "end": 5.345
+  }
+ ]
+}
