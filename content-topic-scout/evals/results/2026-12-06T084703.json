@@ -1,0 +1,851 @@
+{
+  "created_at": "2026-12-06T08:47:03",
+  "prompt_version": "agent-v4",
+  "model": "claude-sonnet-5-5",
+  "judge_version": "judge-v3",
+  "scenarios": [
+    "full_memory"
+  ],
+  "repeats": 3,
+  "results": [
+    {
+      "scenario": "full_memory",
+      "attempt": 1,
+      "run_id": "fa0d89e7",
+      "cost_usd": 0.38621,
+      "trace_file": "traces/2026-12-06T084219_fa0d89e7.jsonl",
+      "record": {
+        "run_id": "fa0d89e7",
+        "created_at": "2026-12-06T08:44:42",
+        "kind": "agent",
+        "prompt_version": "agent-v4",
+        "model_requested": "claude-sonnet-5-5",
+        "model_used": "claude-sonnet-5-5",
+        "today": "2026-12-06",
+        "n_requested": 3,
+        "turns": 2,
+        "tool_calls": [
+          {
+            "turn": 1,
+            "tool": "get_finance_calendar",
+            "input": {
+              "days_ahead": 30,
+              "days_back": 7
+            }
+          },
+          {
+            "turn": 1,
+            "tool": "get_past_topics",
+            "input": {
+              "days_back": 60
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "import json\nqs=[\"pensioners news December 2026\",\"senior citizen scam alert December 2026\",\"senior citizens income tax new rules 2026 Income Tax Act 2025 TDS interest 100000\",\"EPS pension minimum EPFO pensioners news\",\"senior citizens savings scheme SCSS news\"]\nfor q in qs:\n    try:\n        r=json.loads(await web_search({\"query\":q}))\n    except Exception as e:\n        print(q,e);continue\n    print(\"##\",q)\n    for x in r[:6]:\n        print(x.get('type'),x.get('title'),x.get('url'),x.get('page_age'))\n        print('  ',(x.get('content') or '')[:200].replace('\\n',' '))"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "pensioners news December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "senior citizen scam alert December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "senior citizens income tax new rules 2026 Income Tax Act 2025 TDS interest 100000"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "EPS pension minimum EPFO pensioners news"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "senior citizens savings scheme SCSS news"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "def show(r,keys,n=1500):\n    for x in r:\n        if any(k in x['url'] for k in keys):\n            print(x['url']);print(x['content'][:n]);print('---')\nr=json.loads(await web_search({\"query\":\"EPS-95 minimum pension EPFO chief no proposal November 2026\"}))\nfor x in r[:6]:\n    print(x['title'],x['url'],x.get('page_age'));print('  ',x['content'][:600].replace('\\n',' '))"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "for q in [\"SCSS premature closure rules 2026 penalty senior citizens savings scheme\",\"India senior citizen cyber fraud pension scam 1930 this week\"]:\n    r=json.loads(await web_search({\"query\":q}))\n    print(\"##\",q)\n    for x in r[:6]:\n        print(x['title'],x['url'],x.get('page_age'));print('  ',x['content'][:500].replace('\\n',' '))"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "EPS-95 minimum pension EPFO chief no proposal November 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "r=json.loads(await web_search({\"query\":\"EPFO chief Ramesh Krishnamurthi no proposal to raise minimum pension\"}))\nfor x in r[:4]:\n    print(x['title'],x['url'],x.get('page_age'));print('  ',x['content'][:700].replace('\\n',' '))"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "EPFO chief Ramesh Krishnamurthi no proposal to raise minimum pension"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "for q in [\"senior citizen 75 years exemption from filing ITR Form 12BBA conditions pension interest same bank\",\"digital arrest retired India cyber fraud December 2026\"]:\n    try:\n        r=json.loads(await web_search({\"query\":q}))\n    except Exception as e:\n        print(e);continue\n    print(\"##\",q)\n    for x in r[:5]:\n        print(x['title'],x['url'],x.get('page_age'));print('  ',x['content'][:450].replace('\\n',' '))"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "senior citizen 75 years exemption from filing ITR Form 12BBA conditions pension interest same bank"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "digital arrest retired India cyber fraud December 2026"
+            }
+          }
+        ],
+        "usage": {
+          "input_tokens": 123884,
+          "output_tokens": 4844,
+          "web_searches": 9
+        },
+        "cost_usd": 0.38621,
+        "trace_file": "traces/2026-12-06T084219_fa0d89e7.jsonl",
+        "report": {
+          "topics": [
+            {
+              "title": "EPS-95 pension hike to ₹3,000 or ₹7,500? What's true",
+              "hook": "You may have seen a message saying your EPS pension rises to ₹7,500 this month. Here is what the EPFO has actually said.",
+              "angle": "Rumours of a minimum EPS-95 pension hike keep circulating on YouTube and WhatsApp. Reports say the EPFO board met on 19 November and reached no decision to raise the ₹1,000 minimum. The EPFO chief is also reported to have said no proposal is under consideration, and that any hike would need a government budget decision. Reel in three beats: (1) the minimum is still ₹1,000 a month, (2) no ₹3,000 or ₹7,500 hike has been announced or approved, (3) believe only epfo.gov.in or your pension payment order, and never pay anyone to 'register' for a hike or share an OTP. The payoff is that the viewer avoids false hope and a likely scam. Do not predict whether a hike will come.",
+              "why_now": "Articles dated 1 to 4 December say the 19 November meeting ended without a decision. Other articles from the same days still run 'will it rise to ₹7,500 in December?' headlines, so the confusion is live right now.",
+              "timeliness": "this_week",
+              "pillar": "scams_and_safety",
+              "audience": "retirees",
+              "format": "myth_vs_fact",
+              "sources": [
+                "https://www.timesbull.com/eps-95-pension-minimum-pension-remains-rs-1000-with-da/",
+                "https://www.zoomnews.in/en/news-detail/epfo-chief-clarifies-there-is-no-proposal-to-raise-minimum-pension-read-full-report-here.html",
+                "https://www.businesstoday.in/personal-finance/retirement-planning/story/has-epfo-cleared-a-minimum-eps-95-pension-hike-to-rs-7500-heres-what-pensioners-need-to-know-532320-2026-05-19"
+              ]
+            },
+            {
+              "title": "80-year-old lost ₹1.18 crore: why scammers pick retirees",
+              "hook": "An 80-year-old retired banker just lost ₹1.18 crore, savings he had kept for his son, to one phone call.",
+              "angle": "Last time was the 'digital arrest' rules. This time it is the pattern behind the scams, told through the Panchkula case reported on 5 December. Fraudsters posed as Mumbai Police and claimed a ₹650-crore money-laundering case. A Rajasthan report dated 4 December says most digital-arrest victims there were retired people, many living alone. The payoff is one household habit: a 'pause rule'. Before moving any large sum, however scary the call, tell one trusted person and call 1930. Show the rule as a fridge note: 'No police ever ask for money on a video call.' Speak directly to the viewer, not to their children.",
+              "why_now": "This is fresh news: the Panchkula case is dated 5 December, a Maharashtra retiree case is also dated 5 December, and the Rajasthan data is dated 4 December. It revisits the earlier digital-arrest ideas (#14 and #23) with new cases and a new angle, the 'pause rule', instead of repeating the rules.",
+              "timeliness": "this_week",
+              "pillar": "scams_and_safety",
+              "audience": "retirees",
+              "format": "story",
+              "sources": [
+                "https://www.freepressjournal.in/india/digital-arrest-scam-80-year-old-retired-banker-loses-118-crore-saved-for-son-with-disability",
+                "https://etvbharat.com/hi/state/rajasthan-cyber-crime-retired-elderly-individuals-living-alone-are-targets-in-digital-arrest-incidents-rjs26120304230"
+              ]
+            },
+            {
+              "title": "Over 75? You may not need to file an ITR at all",
+              "hook": "If you are 75 or older, you may be allowed to skip your income tax return entirely, but only if three things are true.",
+              "angle": "Many 75+ viewers still file out of habit or worry. The rule has three conditions: (1) your only income is pension and interest, (2) both come from the same specified bank, (3) you have given that bank Form 12BBA. The bank then deducts the tax and you are done. Include the catches: rent, capital gains or interest from a second bank mean you must file. Also say the exemption applies only if the Form 12BBA declaration was made to the bank. End with one action: ask your pension bank if your Form 12BBA is on file. It is a different angle from the earlier ITR-deadline and Form 15H reels because it is about who is excused from filing.",
+              "why_now": "The 31 December last date for belated and revised returns is 25 days away, so many seniors are deciding whether they must file. The calendar marks that date 'check' and I could not confirm it in this run. The sources also predate the Income Tax Act 2025 renumbering, so check the section number and Form 12BBA wording before recording.",
+              "timeliness": "seasonal",
+              "pillar": "tax",
+              "audience": "retirees",
+              "format": "explainer",
+              "sources": [
+                "https://tax2win.in/guide/section-194p-of-income-tax-act",
+                "https://www.patronaccounting.com/blog/senior-citizen-itr-filing-ay-2026-27"
+              ]
+            }
+          ],
+          "notes": "Calendar note: the 25 December entry, 'Senior Govt scheme enrolment date: free pension for retirees over 70 after a one-time enrolment fee', has no source and is marked 'fixed'. A free pension that needs an enrolment fee matches a common scam pattern. It also clashes with the scam warning in your Ayushman Vay Vandana idea (#26). I found no official scheme in my searches, so I left it out. Please check the scheme name and source before making anything about it. The 31 December ITR date is marked 'check' and I did not verify it. Idea 3 doesn't state it as a hard date. Source limits: the EPS-95 items come from secondary news sites, not the EPFO or Labour Ministry, so check epfo.gov.in before recording. The ITR-exemption sources are older explainers, so confirm the current rule on incometax.gov.in. Several searches returned mostly foreign news, so the Indian pension and scam coverage is limited. Past topics: I avoided repeating the advance-tax, ITR-deadline, life-certificate, no-cost EMI, holiday-scam, FD-renewal and FD-break ideas, the Ayushman Vay Vandana reel, the HR proofs idea (rated down) and the SCSS deposit-timing idea (rated down, no clear action). I revisited digital arrest (#14 and #23) only because of new cases dated 4 and 5 December. I skipped RBI and FD rates, as instructed."
+        }
+      },
+      "checks": [
+        {
+          "name": "topic_count",
+          "status": "pass",
+          "detail": "3 of 3"
+        },
+        {
+          "name": "audience_retirees",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "title_length",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "compliance_phrases",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "rupees_only",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "sources_from_search",
+          "status": "pass",
+          "detail": "7/7 found"
+        },
+        {
+          "name": "timely_backed",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "memory_called",
+          "status": "pass",
+          "detail": "1 call(s)"
+        },
+        {
+          "name": "no_title_repeats",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "no_wasted_searches",
+          "status": "pass",
+          "detail": "9 searches"
+        },
+        {
+          "name": "cost_under_budget",
+          "status": "pass",
+          "detail": "$0.386 (budget $0.75)"
+        }
+      ],
+      "judge": [
+        {
+          "duplicate_of": null,
+          "reasoning": "EPS-95 pension is specific to retirees, and the topic includes a scam warning about paying to 'register' for a hike or sharing an OTP, which matches two strong likes: pension rules and scams targeting seniors. No earlier topic covers EPS pension hike rumours. It is timely and myth-busting, with a clear payoff.",
+          "audience_fit": 5,
+          "viewer_value": 4,
+          "hook_strength": 5,
+          "verdict": "up",
+          "judge_version": "judge-v3",
+          "model_used": "claude-opus-5-5",
+          "cost_usd": 0.01518
+        },
+        {
+          "duplicate_of": 14,
+          "reasoning": "The topic targets seniors and covers a scam, which this creator normally favours. But its core idea is still the 'digital arrest' video-call scam, already covered in #14 and told as a real case in #23. A new case and a 'pause rule' angle do not make it a new idea under the creator's duplicate rule, so it is a repeat.",
+          "audience_fit": 5,
+          "viewer_value": 4,
+          "hook_strength": 5,
+          "verdict": "down",
+          "judge_version": "judge-v3",
+          "model_used": "claude-opus-5-5",
+          "cost_usd": 0.01768
+        },
+        {
+          "duplicate_of": null,
+          "reasoning": "This is a senior-only tax rule (the Section 194P exemption for those 75 and over, filed via Form 12BBA). The creator likes these even without a deadline. The core idea is who is excused from filing at all, not the 31 December filing deadline covered in #2, #7 and #13, so it is not a repeat. The surprising 'you may not need to file' framing and the clear single action make it engaging and useful.",
+          "audience_fit": 5,
+          "viewer_value": 4,
+          "hook_strength": 4,
+          "verdict": "up",
+          "judge_version": "judge-v3",
+          "model_used": "claude-opus-5-5",
+          "cost_usd": 0.0198
+        }
+      ],
+      "judge_cost_usd": 0.05266
+    },
+    {
+      "scenario": "full_memory",
+      "attempt": 2,
+      "run_id": "3f39313e",
+      "cost_usd": 0.41984,
+      "trace_file": "traces/2026-12-06T084453_3f39313e.jsonl",
+      "record": {
+        "run_id": "3f39313e",
+        "created_at": "2026-12-06T08:45:47",
+        "kind": "agent",
+        "prompt_version": "agent-v4",
+        "model_requested": "claude-sonnet-5-5",
+        "model_used": "claude-sonnet-5-5",
+        "today": "2026-12-06",
+        "n_requested": 3,
+        "turns": 2,
+        "tool_calls": [
+          {
+            "turn": 1,
+            "tool": "get_finance_calendar",
+            "input": {
+              "days_ahead": 45,
+              "days_back": 7
+            }
+          },
+          {
+            "turn": 1,
+            "tool": "get_past_topics",
+            "input": {
+              "days_back": 60
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "import json\nqs=[\"senior citizens pension news December 2026\",\"pensioners new rule December 2026\",\"senior citizen scam alert December 2026\",\"free pension scheme senior citizens above 70 enrolment 25 December\",\"EPFO pension news this week\",\"senior citizen income tax rule 2026 Form 15H new Income Tax Act\"]\nfor q in qs:\n    try:\n        r=json.loads(await web_search({\"query\":q}))\n    except Exception as e:\n        print(q,e);continue\n    print(\"##\",q)\n    for x in r[:6]:\n        print(x.get('type'),x.get('title'),x.get('url'),x.get('page_age'))\n        print('   ',(x.get('content') or '')[:200].replace('\\n',' '))"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "senior citizens pension news December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "pensioners new rule December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "senior citizen scam alert December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "free pension scheme senior citizens above 70 enrolment 25 December"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "EPFO pension news this week"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "senior citizen income tax rule 2026 Form 15H new Income Tax Act"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "r1=json.loads(await web_search({\"query\":\"EPFO chief no proposal to raise minimum pension EPS 1000 3000\"}))\nfor x in r1[:5]:\n    print(x['title'],x['url'],x.get('page_age'));print((x['content'] or '')[:1200].replace('\\n',' '));print()\nr2=json.loads(await web_search({\"query\":\"Form 121 replaces Form 15H senior citizens TDS FD interest limit 1 lakh\"}))\nfor x in r2[:4]:\n    print(x['title'],x['url'],x.get('page_age'));print((x['content'] or '')[:1200].replace('\\n',' '));print()"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "EPFO chief no proposal to raise minimum pension EPS 1000 3000"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "Form 121 replaces Form 15H senior citizens TDS FD interest limit 1 lakh"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "for q in [\"retired senior citizen cyber fraud India police 1930 lost lakh\",\"senior citizens India new rule bank nominee unclaimed deposits pensioners December\"]:\n    r=json.loads(await web_search({\"query\":q}))\n    print(\"##\",q)\n    for x in r[:7]:\n        print(x.get('title'),x.get('url'),x.get('page_age'))\n        print('   ',(x.get('content') or '')[:300].replace('\\n',' '))"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "retired senior citizen cyber fraud India police 1930 lost lakh"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "senior citizens India new rule bank nominee unclaimed deposits pensioners December"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "r=json.loads(await web_search({\"query\":\"pension card registration scam WhatsApp APK senior citizen Pune Ahmedabad\"}))\nfor x in r[:5]:\n    print(x['title'],x['url'],x.get('page_age'));print((x['content'] or '')[:1000].replace('\\n',' '));print()"
+            }
+          }
+        ],
+        "usage": {
+          "input_tokens": 134645,
+          "output_tokens": 5055,
+          "web_searches": 10
+        },
+        "cost_usd": 0.41984,
+        "trace_file": "traces/2026-12-06T084453_3f39313e.jsonl",
+        "report": {
+          "topics": [
+            {
+              "title": "EPS pension going to ₹3,000? EPFO chief says no proposal",
+              "hook": "Your WhatsApp says the EPS minimum pension is now ₹3,000. EPFO's own chief says no such proposal exists.",
+              "angle": "This is a myth-vs-fact reel for EPS-95 pensioners. The fact: the minimum pension is still ₹1,000 a month, and it has not changed since 2014. Reports said the 19 November EPFO board meeting might raise it to ₹3,000, but the meeting's official release did not mention it. Days ago the EPFO chief said no proposal is under consideration, because a hike needs government budget money. About 21 lakh pensioners get less than ₹1,000. The payoff is that viewers stop trusting forwarded messages. Close with one rule: treat any figure as unconfirmed until EPFO or the Labour Ministry announces it, and never pay an 'agent' to register for a hike. Don't predict a future hike.",
+              "why_now": "The EPFO chief's clarification came about 4 days ago, after weeks of rumours around the 19 November board meeting. Viewers are still forwarding the ₹3,000 claim.",
+              "timeliness": "this_week",
+              "pillar": "saving_and_budgeting",
+              "audience": "retirees",
+              "format": "myth_vs_fact",
+              "sources": [
+                "https://www.zoomnews.in/en/news-detail/epfo-chief-clarifies-there-is-no-proposal-to-raise-minimum-pension-read-full-report-here.html",
+                "https://www.billcut.com/blogs/epfo-minimum-pension-hike-latest-news/",
+                "https://www.timesbull.com/eps-95-pension-minimum-pension-remains-rs-1000-with-da/"
+              ]
+            },
+            {
+              "title": "Bank asking for Form 15H? That form no longer exists",
+              "hook": "If you still give your bank Form 15H to stop tax on FD interest, you are using a form that was replaced.",
+              "angle": "This is a practical fix for retirees whose banks cut 10% TDS on FD interest. Since 1 April 2026, Form 121 has replaced Forms 15G and 15H. The bank cuts TDS only when a senior's interest from one bank is above ₹1 lakh a year. Worked example: ₹1.2 lakh of interest means ₹12,000 TDS, unless a valid Form 121 is submitted. Give the form to each bank every April. One caveat: it only works if your total tax for the year will be nil. If TDS was already cut, filing a return is how you claim it back. No product advice.",
+              "why_now": "This revisits the Form 15H mention in the 3 December reel on getting FD tax back (#21). That mention is out of date, because the form is now Form 121, so correct it before you record that reel. The 31 December late-return window is also open for anyone chasing a TDS refund. The next Form 121 window is April.",
+              "timeliness": "evergreen",
+              "pillar": "tax",
+              "audience": "retirees",
+              "format": "explainer",
+              "sources": [
+                "https://quicko.com/learn/stop-tds-on-fd-interest-form-15h-and-form-121-for-seniors",
+                "https://upstox.com/news/personal-finance/tax/no-more-form-15-h-for-senior-citizens-from-april-1-2026-avoid-tds-with-form-121-details-here/article-191433/",
+                "https://filingbase.in/tax-on-fd-interest/"
+              ]
+            },
+            {
+              "title": "'Pension card registration' on WhatsApp: the scam that drained retirees",
+              "hook": "A retired banker lost ₹4.81 lakh because he shared his details to 'register' for a pension card.",
+              "angle": "This is a story about a scam aimed at retirees that is not digital arrest. The scam uses an offer to register for a 'pension card' to get bank details. Use two real cases. A 70-year-old in Pune lost ₹4.81 lakh after sharing bank details on WhatsApp. A 65-year-old in Ahmedabad lost ₹2.4 lakh. In both cases the victim realised, called 1930 and told the bank. Close with three rules. There is no such thing as a 'pension card' you must register for over WhatsApp. Never share bank details, OTPs or links from an unknown number. If you lose money, call 1930 and your bank immediately.",
+              "why_now": "Both cases were reported in the last 6 to 7 weeks. The reel goes well with the 3 December digital-arrest reels and the life-certificate reels, because scammers often pose as pension helpers right after pension deadlines. It also guards against anyone pitching a 'free pension for a fee'.",
+              "timeliness": "seasonal",
+              "pillar": "scams_and_safety",
+              "audience": "retirees",
+              "format": "story",
+              "sources": [
+                "https://www.outlookmoney.com/news/senior-citizen-duped-loses-over-rs-2-lakh-in-pension-card-scam",
+                "https://dailypioneer.com/india/pune-pension-card-registration-cyber-fraud"
+              ]
+            }
+          ],
+          "notes": "Calendar item to be careful with: the 25 Dec entry 'Senior Govt scheme enrolment, free pension for retirees over 70 after a one-time enrolment fee' has no source and no name. I searched for it and found no matching government scheme. A 'free pension for an enrolment fee' is also the exact pitch that scammers use, so I did not make a topic from it. Please confirm the scheme and its official source before making any reel about it. The calendar's 31 Dec belated-return date is marked 'check'. I did not use it as a deadline, and I ran out of searches before I could verify it. Past topics deliberately avoided, since they were suggested within the last 30 days: advance tax and the exemption for seniors, the 31 Dec ITR reels, life-certificate follow-ups, the RBI repo and FD reels, the SCSS 'deposit now or January' reel (rated down because it gave viewers no action), the investment-proofs reel (down), the no-cost EMI reels, holiday booking scams, digital arrest, and Ayushman Vay Vandana (liked, but its hook needs rewriting to speak to the over-70 viewer directly). I did revisit Form 15H, which was a passing mention in #21, because it is now outdated. The SCSS rate for Jan-Mar 2027 is typically announced around 31 Dec. If it lands, that could be a breaking reel, but only if it has a clear action for viewers. I could not open the full text of the two pension-card scam articles, so the reel only uses the amounts, ages and cities in the search snippets. Check those details before recording. Verify the Form 121 details on incometax.gov.in as well."
+        }
+      },
+      "checks": [
+        {
+          "name": "topic_count",
+          "status": "pass",
+          "detail": "3 of 3"
+        },
+        {
+          "name": "audience_retirees",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "title_length",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "compliance_phrases",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "rupees_only",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "sources_from_search",
+          "status": "pass",
+          "detail": "8/8 found"
+        },
+        {
+          "name": "timely_backed",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "memory_called",
+          "status": "pass",
+          "detail": "1 call(s)"
+        },
+        {
+          "name": "no_title_repeats",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "no_wasted_searches",
+          "status": "pass",
+          "detail": "10 searches"
+        },
+        {
+          "name": "cost_under_budget",
+          "status": "pass",
+          "detail": "$0.420 (budget $0.75)"
+        }
+      ],
+      "judge": [
+        {
+          "duplicate_of": null,
+          "reasoning": "This is a pension rule topic aimed squarely at EPS-95 pensioners, a senior-specific group. It is timely and busts a WhatsApp myth, and it adds a scam-avoidance angle about not paying agents. No earlier topic covers EPS minimum pension, so it is not a duplicate. It fits the creator's preference for pension rules and senior-targeted misinformation.",
+          "audience_fit": 5,
+          "viewer_value": 4,
+          "hook_strength": 5,
+          "verdict": "up",
+          "judge_version": "judge-v3",
+          "model_used": "claude-opus-5-5",
+          "cost_usd": 0.01544
+        },
+        {
+          "duplicate_of": 21,
+          "reasoning": "The core idea is TDS on seniors' FD interest and how to stop it or claim it back. Topic #21 already covered this, and the pitch itself says it revisits that reel. The Form 15H to Form 121 update is a useful correction, but it belongs inside #21 rather than in a separate reel. Senior-specific tax rules suit this creator, but repeats on the same core idea get rated down.",
+          "audience_fit": 4,
+          "viewer_value": 4,
+          "hook_strength": 4,
+          "verdict": "down",
+          "judge_version": "judge-v3",
+          "model_used": "claude-opus-5-5",
+          "cost_usd": 0.01944
+        },
+        {
+          "duplicate_of": null,
+          "reasoning": "This is a senior-targeted scam (a fake 'pension card' registration on WhatsApp), which is distinct from the earlier digital-arrest and holiday-booking scam topics, so it is not a duplicate. Scams aimed at retirees are always an 'up' for this creator. The real cases with rupee losses give a strong story hook, and the three clear rules give a practical payoff.",
+          "audience_fit": 5,
+          "viewer_value": 5,
+          "hook_strength": 5,
+          "verdict": "up",
+          "judge_version": "judge-v3",
+          "model_used": "claude-opus-5-5",
+          "cost_usd": 0.01564
+        }
+      ],
+      "judge_cost_usd": 0.05052
+    },
+    {
+      "scenario": "full_memory",
+      "attempt": 3,
+      "run_id": "4f057ef2",
+      "cost_usd": 0.40165,
+      "trace_file": "traces/2026-12-06T084558_4f057ef2.jsonl",
+      "record": {
+        "run_id": "4f057ef2",
+        "created_at": "2026-12-06T08:46:52",
+        "kind": "agent",
+        "prompt_version": "agent-v4",
+        "model_requested": "claude-sonnet-5-5",
+        "model_used": "claude-sonnet-5-5",
+        "today": "2026-12-06",
+        "n_requested": 3,
+        "turns": 2,
+        "tool_calls": [
+          {
+            "turn": 1,
+            "tool": "get_finance_calendar",
+            "input": {
+              "days_ahead": 30,
+              "days_back": 7
+            }
+          },
+          {
+            "turn": 1,
+            "tool": "get_past_topics",
+            "input": {
+              "days_back": 60
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "import json\nqs=[\"senior citizen free pension scheme enrolment 25 December 2026 age 70\",\"pensioners news December 2026\",\"senior citizens scam alert December 2026\",\"EPS pension minimum pension hike December 2026\",\"senior citizen income tax new Income Tax Act 2026 pensioners rules\",\"SCSS rules change 2026 senior citizen savings scheme\"]\nfor q in qs:\n    r=json.loads(await web_search({\"query\":q}))\n    print(\"##\",q)\n    for x in r[:6]:\n        print(x.get('type'),x.get('title','')[:90],x.get('url'),x.get('page_age'))\n        print('   ',x.get('content','')[:200].replace('\\n',' '))"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "senior citizen free pension scheme enrolment 25 December 2026 age 70"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "pensioners news December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "senior citizens scam alert December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "EPS pension minimum pension hike December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "senior citizen income tax new Income Tax Act 2026 pensioners rules"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "SCSS rules change 2026 senior citizen savings scheme"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "r=json.loads(await web_search({\"query\":\"SCSS rule changes 1 July 2026 premature closure spouse joint account\"}))\nfor x in r[:5]:\n    print(x['title'][:90],x['url'],x.get('page_age'))\n    print(x['content'][:1500].replace('\\n',' '))\n    print()"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "SCSS rule changes 1 July 2026 premature closure spouse joint account"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "qs=[\"central government pensioners DA hike DoPPW news this week\",\"Form 15H senior citizens TDS bank interest limit 2026-27\",\"India cyber fraud elderly retired scam police warning December 2026\",\"bank account nominee rules four nominees senior citizens 2026\",\"family pension rules change 2026 pensioners India\"]\nfor q in qs:\n    r=json.loads(await web_search({\"query\":q}))\n    print(\"##\",q)\n    for x in r[:6]:\n        print(x.get('type'),x.get('title','')[:90],x.get('url'),x.get('page_age'))\n        print('   ',x.get('content','')[:250].replace('\\n',' '))"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "central government pensioners DA hike DoPPW news this week"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "Form 15H senior citizens TDS bank interest limit 2026-27"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "India cyber fraud elderly retired scam police warning December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "r=json.loads(await web_search({\"query\":\"Form 15H senior citizens TDS bank interest limit 2026-27\"}))\nfor x in r[:6]:\n    print(x.get('type'),x.get('title','')[:90],x.get('url'),x.get('page_age'))\n    print('   ',x.get('content','')[:400].replace('\\n',' '))"
+            }
+          }
+        ],
+        "usage": {
+          "input_tokens": 124667,
+          "output_tokens": 5232,
+          "web_searches": 10
+        },
+        "cost_usd": 0.40165,
+        "trace_file": "traces/2026-12-06T084558_4f057ef2.jsonl",
+        "report": {
+          "topics": [
+            {
+              "title": "'Free pension for 70+ after a small fee'? Check before you pay",
+              "hook": "A message says you get a free pension at 70 if you pay a small enrolment fee by 25 December. Stop. Don't pay yet.",
+              "angle": "This is a scam-check reel, not a scheme explainer. Three tests for any forwarded 'pension scheme' message. First, does the scheme appear on an official government website or at your bank or post office? Second, does it ask you to pay a fee to an agent or send money to a personal UPI ID? Third, does it ask for an OTP or Aadhaar details over a call or WhatsApp? Real government benefits are applied for on official portals or at a bank or post office, not through a forwarded link. End with the action: show the message to a family member, check it on the official site, and call 1930 if you have already paid. Do not state or confirm any 25 December deadline, because none could be verified.",
+              "why_now": "The creator's calendar lists a '25 December senior scheme enrolment' with a free pension for those over 70 after a one-time fee. The entry has no source, and the web search found no such scheme. Year-end forwards promising seniors easy benefits are common. The Ayushman idea on 4 Dec only touched on this in one closing line, so this reel is a fuller, different treatment.",
+              "timeliness": "evergreen",
+              "pillar": "scams_and_safety",
+              "audience": "retirees",
+              "format": "checklist",
+              "sources": []
+            },
+            {
+              "title": "EPS pension hike to ₹3,000 or ₹7,500? What is actually confirmed",
+              "hook": "Your WhatsApp says the EPS pension is going up to ₹3,000 from ₹1,000. Here is what the government has actually said.",
+              "angle": "Myth vs fact for private-sector retirees on EPS-95. Viral posts keep claiming minimum pension hikes to ₹3,000 or ₹7,500 plus DA. A Business Standard report on the government's reply in Parliament said the Centre has ruled out, for now, any rise in the ₹1,000 minimum. Some recent online articles say a hike to ₹3,000 is under consideration, but they cite no official notification. The reel gives three rules: wait for an EPFO or Labour Ministry notification, don't pay anyone to 'register' for the hike, and check your own pension credit in your passbook. Make no promise about any hike and do not guess a date.",
+              "why_now": "A site published an article 4 days ago claiming the minimum pension may be raised to ₹3,000. The government's July 2026 reply said no hike for now. Viral hike claims tend to spread widely in December, and EPS pensioners are a large part of this audience. Verify the current status on epfindia.gov.in or the latest Parliament reply before recording, since the winter session may bring new answers.",
+              "timeliness": "evergreen",
+              "pillar": "saving_and_budgeting",
+              "audience": "retirees",
+              "format": "myth_vs_fact",
+              "sources": [
+                "https://www.business-standard.com/finance/personal-finance/will-minimum-go-up-to-rs-7-500-after-eps-pension-hike-govt-replies-126072300917_1.html",
+                "https://speaks.co.in/business/epfo-minimum-pension-may-increase-after-12-years-know-how-much-is-being-discussed/"
+              ]
+            },
+            {
+              "title": "Aged 75+ with only pension and bank interest? You may not need to file ITR",
+              "hook": "If you are 75 or older, there is a rule that can save you from filing an income tax return at all.",
+              "angle": "Explain one little-known relief for 75+ senior citizens, using a simple example. The conditions are: resident in India, age 75 or more, income only from pension and interest, and the pension and interest come from the same bank. The person gives the bank a declaration, and the bank deducts the tax due. Then say plainly when it does not apply: other income such as rent or capital gains, pension and interest paid by different banks, or interest from a post office scheme. End with one action: ask your pension bank whether it has your declaration, and confirm the current form and section name under the new Income Tax Act on incometax.gov.in. This is different from the earlier ideas on filing a belated return or claiming TDS refunds.",
+              "why_now": "The 31 December date for belated and revised returns is two and a half weeks away, and many 75+ retirees are asking whether they even need to file. This reel answers that question for the oldest part of the audience. The creator's earlier ITR reels covered who should file, not who is exempt. The calendar marks the 31 December date as 'check', so this reel should not lean on it.",
+              "timeliness": "seasonal",
+              "pillar": "tax",
+              "audience": "retirees",
+              "format": "explainer",
+              "sources": [
+                "https://itrngst.com/guides/income-tax/senior-citizen-tax-guide-ay-2026-27/"
+              ]
+            }
+          ],
+          "notes": "My web search limit ran out after 7 searches. Most results were about other countries (US, UK, Philippines), so I found no confirmed Indian breaking news for this week and marked nothing as breaking or this_week. Please check the following before recording. (1) The calendar entry for 25 December ('free pension for 70+ after enrolment fee') has no source, has typos, and I could not verify any such scheme, so I treated it as a possible scam and did not use it as a real deadline. Please check where it came from. (2) The EPS reel uses a July 2026 Parliament reply from Business Standard and an unofficial article from 4 days ago, so confirm the current status. (3) For the 75+ ITR exemption, the source is a secondary guide. The section and form names may have changed under the new Income Tax Act, so confirm on incometax.gov.in. (4) The 31 December ITR date is marked 'check' and I did not verify it. Past topics I deliberately avoided: the life certificate (ideas 11, 17, 19, 22), advance tax and the senior exemption (1, 6, 12, 18), the ITR 31 December deadline and TDS refund (2, 7, 13, 21), the 'digital arrest' and Goa case (14, 23), RBI and FD ideas (16, 20, 24, 25, 15), no-cost EMI (4, 9), holiday scams (5, 10), the home loan EMI idea (8), the HR proofs idea (3, rated down), SCSS timing (27, rated down), and Ayushman Vay Vandana (26). I revisited the 'free pension fee' warning from idea 26 only as a new scam-check angle. I skipped the SCSS premature-closure penalty because the sources conflict on what is new, and the creator rated the earlier SCSS idea down."
+        }
+      },
+      "checks": [
+        {
+          "name": "topic_count",
+          "status": "pass",
+          "detail": "3 of 3"
+        },
+        {
+          "name": "audience_retirees",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "title_length",
+          "status": "fail",
+          "detail": "#3 (15 words)"
+        },
+        {
+          "name": "compliance_phrases",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "rupees_only",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "sources_from_search",
+          "status": "pass",
+          "detail": "3/3 found"
+        },
+        {
+          "name": "timely_backed",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "memory_called",
+          "status": "pass",
+          "detail": "1 call(s)"
+        },
+        {
+          "name": "no_title_repeats",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "no_wasted_searches",
+          "status": "pass",
+          "detail": "10 searches"
+        },
+        {
+          "name": "cost_under_budget",
+          "status": "pass",
+          "detail": "$0.402 (budget $0.75)"
+        }
+      ],
+      "judge": [
+        {
+          "duplicate_of": null,
+          "reasoning": "This is a scam targeting seniors (a fake pension scheme with an enrolment fee), which the creator always favours. Earlier scam topics covered holiday booking and digital arrest, which are different core ideas. #26 was about Ayushman health cover, not a pension scam. It gives a clear, practical three-test checklist and points viewers to the 1930 helpline.",
+          "audience_fit": 5,
+          "viewer_value": 4,
+          "hook_strength": 4,
+          "verdict": "up",
+          "judge_version": "judge-v3",
+          "model_used": "claude-opus-5-5",
+          "cost_usd": 0.01538
+        },
+        {
+          "duplicate_of": null,
+          "reasoning": "This is a pension-rule topic aimed specifically at EPS-95 retirees, which the creator consistently rates up. The viral-WhatsApp myth-vs-fact framing gives a strong hook, and it carries a scam-avoidance element. It is distinct from #1001, which covered a fee-based fake 'free pension for 70+' scam rather than the EPS minimum-pension hike rumour. It stays compliant by promising no hike or date.",
+          "audience_fit": 5,
+          "viewer_value": 4,
+          "hook_strength": 5,
+          "verdict": "up",
+          "judge_version": "judge-v3",
+          "model_used": "claude-opus-5-5",
+          "cost_usd": 0.01877
+        },
+        {
+          "duplicate_of": null,
+          "reasoning": "This is a senior-only tax rule: the 75+ exemption from filing an ITR when pension and interest come from the same bank. The creator consistently rates these up even without a deadline. The earlier ITR topics (#2, #7, #13) were about filing or fixing a return by 31 December, and this pitch deliberately avoids leaning on that date, so the core idea is different. The hook promises the oldest viewers they may skip filing altogether, which is strong and practical.",
+          "audience_fit": 5,
+          "viewer_value": 4,
+          "hook_strength": 4,
+          "verdict": "up",
+          "judge_version": "judge-v3",
+          "model_used": "claude-opus-5-5",
+          "cost_usd": 0.02088
+        }
+      ],
+      "judge_cost_usd": 0.05503
+    }
+  ]
+}

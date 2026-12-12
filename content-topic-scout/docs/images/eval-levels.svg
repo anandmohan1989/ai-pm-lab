@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="t d">
+  <title id="t">Who checks whom</title>
+  <desc id="d">Three levels. You are the ground truth. You check the LLM judge with calibrate_judge by rating some topics yourself. The judge and the code checks grade every topic the agent produces inside run_evals. The agent finds the topics.</desc>
+  <style>
+    .bg{fill:#ffffff} .ink{fill:#191919} .sub{fill:#666666}
+    .model{fill:#e9f2fc;stroke:#257de0} .code{fill:#e6f7f2;stroke:#00a383} .human{fill:#fdeee6;stroke:#e86a2a} .agent{fill:#f4f4f4;stroke:#a8a8a8}
+    .tag-model{fill:#1f6cc4} .tag-code{fill:#00806a} .tag-human{fill:#c2551c} .tag-agent{fill:#555}
+    .flow{stroke:#9a9a9a;stroke-width:1.6;fill:none} .arrow{fill:#9a9a9a}
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+    .h{font-size:16px;font-weight:600} .s{font-size:12.5px} .tag{font-size:11px;font-weight:600;letter-spacing:.04em} .lbl{font-size:12.5px;font-weight:600}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#191919} .ink{fill:#efefef} .sub{fill:#9c9c9c}
+      .model{fill:#16273b;stroke:#338ced} .code{fill:#10302a;stroke:#00a888} .human{fill:#3a2216;stroke:#e76624} .agent{fill:#262626;stroke:#666}
+      .tag-model{fill:#6aaef5} .tag-code{fill:#3cc9a6} .tag-human{fill:#f0915c} .tag-agent{fill:#bbb}
+      .flow{stroke:#8a8a8a} .arrow{fill:#8a8a8a}
+    }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <rect class="bg" x="0" y="0" width="960" height="430" rx="14"/>
+
+  <rect class="human" x="250" y="28" width="460" height="76" rx="10" stroke-width="1.5"/>
+  <text class="tag tag-human" x="270" y="50">LEVEL 1 · THE TRUTH</text>
+  <text class="h ink" x="270" y="73">You</text>
+  <text class="s sub" x="270" y="92">Your 👍/👎 defines "good". Nobody checks you.</text>
+
+  <rect class="model" x="120" y="166" width="380" height="96" rx="10" stroke-width="1.5"/>
+  <text class="tag tag-model" x="140" y="188">LEVEL 2 · LLM JUDGE (scout/judge.py)</text>
+  <text class="h ink" x="140" y="211">Would the creator make this reel?</text>
+  <text class="s sub" x="140" y="230">Opus 5.5 + your brief + 6 lessons learned from</text>
+  <text class="s sub" x="140" y="247">your ratings. Never sees your rating (no leakage).</text>
+
+  <rect class="code" x="530" y="166" width="310" height="96" rx="10" stroke-width="1.5"/>
+  <text class="tag tag-code" x="550" y="188">LEVEL 2 · CODE CHECKS (scout/checks.py)</text>
+  <text class="h ink" x="550" y="211">Were the rules followed?</text>
+  <text class="s sub" x="550" y="230">11 pass/fail checks: title length, rupees,</text>
+  <text class="s sub" x="550" y="247">banned phrases, sources, repeats, cost…</text>
+
+  <rect class="agent" x="250" y="326" width="460" height="76" rx="10" stroke-width="1.5"/>
+  <text class="tag tag-agent" x="270" y="348">LEVEL 3 · THE AGENT (scout/agent.py)</text>
+  <text class="h ink" x="270" y="371">Finds 3 topic ideas per run</text>
+  <text class="s sub" x="270" y="390">Graded on fixed scenarios with a frozen copy of memory</text>
+
+  <path class="flow" d="M400,104 L340,160" marker-end="url(#a)"/>
+  <text class="lbl tag-human" x="20" y="128">calibrate_judge: you rate a few,</text>
+  <text class="lbl tag-human" x="20" y="146">does the judge agree? (92% balanced)</text>
+  <path class="flow" d="M310,262 L400,320" marker-end="url(#a)"/>
+  <path class="flow" d="M685,262 L590,320" marker-end="url(#a)"/>
+  <text class="lbl tag-model" x="30" y="300">run_evals: every topic</text>
+  <text class="lbl tag-model" x="30" y="318">gets a judge 👍/👎</text>
+  <text class="lbl tag-code" x="730" y="300">run_evals: every run</text>
+  <text class="lbl tag-code" x="730" y="318">gets 11 checks</text>
+</svg>

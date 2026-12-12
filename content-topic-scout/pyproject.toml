@@ -1,0 +1,13 @@
+[project]
+name = "content-topic-scout"
+version = "0.1.0"
+description = "An AI agent that scouts reel topics for an Indian personal-finance creator, with tracing, memory, code checks and a calibrated LLM judge."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.16.0",
+]
+
+# Not an installable package: run the modules from this folder, e.g. `uv run python -m scout.agent`.
+[tool.uv]
+package = false

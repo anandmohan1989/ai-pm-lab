@@ -1,0 +1,82 @@
+[
+  {
+    "date": "2026-11-30",
+    "event": "Pension life certificate window closes (Jeevan Pramaan). Opens 1 Nov, or 1 Oct for pensioners aged 80+",
+    "who": "retirees",
+    "why_it_matters": "Pensioners who miss it can see their pension paused until the certificate is submitted.",
+    "confidence": "fixed",
+    "source": "https://jeevanpramaan.gov.in"
+  },
+  {
+    "date": "2026-12-15",
+    "event": "Advance tax: 3rd installment (75% of the year's tax should be paid by now)",
+    "who": "salaried with other income, self-employed",
+    "why_it_matters": "Interest is charged on shortfalls. Residents aged 60+ with no business income do not have to pay advance tax.",
+    "confidence": "fixed",
+    "source": "https://www.incometax.gov.in"
+  },
+  {
+    "date": "2026-12-31",
+    "event": "Last date for belated and revised income tax returns for the previous financial year",
+    "who": "everyone who files a return",
+    "why_it_matters": "This is the last chance to file late or fix mistakes without a notice. Rules have changed in recent budgets and under the new Income Tax Act.",
+    "confidence": "check",
+    "source": "https://www.incometax.gov.in"
+  },
+  {
+    "date": "2026-12-31",
+    "event": "Small savings interest rates announced for Jan-Mar 2027 (SCSS, PPF, POMIS, NSC, Sukanya)",
+    "who": "retirees, conservative savers",
+    "why_it_matters": "The Senior Citizens Savings Scheme and the Post Office Monthly Income Scheme are core retiree income products.",
+    "confidence": "typical",
+    "source": "https://www.nsiindia.gov.in"
+  },
+  {
+    "date": "2027-02-01",
+    "event": "Union Budget 2027-28",
+    "who": "everyone",
+    "why_it_matters": "Tax slabs, senior citizen limits and TDS thresholds can change.",
+    "confidence": "fixed",
+    "source": "https://www.indiabudget.gov.in"
+  },
+  {
+    "date": "2027-03-15",
+    "event": "Advance tax: 4th and final installment (100% of the year's tax)",
+    "who": "salaried with other income, self-employed",
+    "why_it_matters": "This is the last installment for the year. Residents aged 60+ with no business income are exempt.",
+    "confidence": "fixed",
+    "source": "https://www.incometax.gov.in"
+  },
+  {
+    "date": "2027-03-31",
+    "event": "Financial year ends: last day for old-regime tax-saving investments and minimum PPF/Sukanya deposits",
+    "who": "everyone on the old tax regime, PPF and Sukanya account holders",
+    "why_it_matters": "Accounts that miss the minimum deposit become inactive, and tax-saving deductions are lost for the year.",
+    "confidence": "fixed",
+    "source": "https://www.incometax.gov.in"
+  },
+  {
+    "date": "2027-03-31",
+    "event": "Small savings interest rates announced for Apr-Jun 2027",
+    "who": "retirees, conservative savers",
+    "why_it_matters": "New rates for the Senior Citizens Savings Scheme and the Post Office Monthly Income Scheme take effect on 1 April.",
+    "confidence": "typical",
+    "source": "https://www.nsiindia.gov.in"
+  },
+  {
+    "date": "2027-04-01",
+    "event": "New financial year: submit Form 15H to banks to avoid TDS on FD interest",
+    "who": "retirees with FD income",
+    "why_it_matters": "Without Form 15H, banks deduct TDS once interest crosses the senior citizen threshold, even when no tax is owed.",
+    "confidence": "typical",
+    "source": "https://www.incometax.gov.in"
+  },
+  {
+    "date": "2026-12-25",
+    "event": "Senior Govt shceme enrolment date",
+    "who": "retirees age more than 70",
+    "why_it_matters": "Free pension for retiress more than 70 years after one time scheme enrolment fees",
+    "confidence": "fixed",
+    "source": ""
+  }
+]

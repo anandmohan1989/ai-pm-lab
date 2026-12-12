@@ -1,0 +1,864 @@
+{
+  "created_at": "2026-12-06T07:54:49",
+  "prompt_version": "agent-v2",
+  "model": "claude-opus-5-5",
+  "judge_version": "judge-v3",
+  "scenarios": [
+    "full_memory"
+  ],
+  "repeats": 3,
+  "results": [
+    {
+      "scenario": "full_memory",
+      "attempt": 1,
+      "run_id": "3b614b20",
+      "cost_usd": 0.6522,
+      "trace_file": "traces/2026-12-06T075037_3b614b20.jsonl",
+      "record": {
+        "run_id": "3b614b20",
+        "created_at": "2026-12-06T07:51:50",
+        "kind": "agent",
+        "prompt_version": "agent-v2",
+        "model_requested": "claude-opus-5-5",
+        "model_used": "claude-opus-5-5",
+        "today": "2026-12-06",
+        "n_requested": 3,
+        "turns": 2,
+        "tool_calls": [
+          {
+            "turn": 1,
+            "tool": "get_finance_calendar",
+            "input": {
+              "days_ahead": 30,
+              "days_back": 7
+            }
+          },
+          {
+            "turn": 1,
+            "tool": "get_past_topics",
+            "input": {
+              "days_back": 60
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "import json\nqs=[\"RBI repo rate December 2026\",\"senior citizen FD rates hike December 2026\",\"senior citizen scam December 2026\",\"pension news senior citizens December 2026\",\"free pension scheme above 70 enrolment fee 25 December\",\"belated ITR deadline 31 December 2026\",\"small savings interest rates January March 2027\",\"SCSS interest rate 2026\"]\nfor q in qs:\n    r=await web_search({\"query\":q})\n    print(\"##\",q)\n    for x in r[:5]:\n        print(\"-\",x.get(\"title\"),\"|\",x.get(\"url\"),\"|\",x.get(\"page_age\"),\"|\",(x.get(\"content\") or \"\")[:250].replace(\"\\n\",\" \"))"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "RBI repo rate December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "r=await web_search({\"query\":\"RBI repo rate December 2026\"})\nprint(type(r), str(r)[:1500])"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "RBI repo rate December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "qs=[\"senior citizen FD rates hike December 2026\",\"senior citizen scam December 2026\",\"pension news senior citizens December 2026\",\"free pension scheme above 70 enrolment fee\",\"belated ITR deadline 31 December 2026\",\"small savings interest rates January March 2027\",\"SCSS interest rate 2026\",\"RBI December 2026 policy depositors senior citizens measures\"]\nfor q in qs:\n    r=json.loads(await web_search({\"query\":q}))\n    print(\"##\",q)\n    for x in r[:5]:\n        if isinstance(x,dict): print(\"-\",x.get(\"title\"),\"|\",x.get(\"url\"),\"|\",x.get(\"page_age\"),\"|\",(x.get(\"content\") or \"\")[:300].replace(\"\\n\",\" \"))"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "senior citizen FD rates hike December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "senior citizen scam December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "pension news senior citizens December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "free pension scheme above 70 enrolment fee"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "belated ITR deadline 31 December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "small savings interest rates January March 2027"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "SCSS interest rate 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "RBI December 2026 policy depositors senior citizens measures"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "qs=[\"DICGC deposit insurance limit 2026\",\"small finance bank FD senior citizen deposit insurance 5 lakh\",\"RBI deceased depositor claim settlement 15 days 2026\",\"Mysuru senior citizen online trading fraud 6.57 lakh\",\"fake pension scheme enrolment fee fraud senior citizens 2026\",\"Upstox year-ender 2026 RBI rule changes bank deposits\"]\nfor q in qs:\n    r=json.loads(await web_search({\"query\":q}))\n    print(\"##\",q)\n    for x in r[:5]:\n        if isinstance(x,dict): print(\"-\",x.get(\"title\"),\"|\",x.get(\"url\"),\"|\",x.get(\"page_age\"),\"|\",(x.get(\"content\") or \"\")[:500].replace(\"\\n\",\" \"))"
+            }
+          }
+        ],
+        "usage": {
+          "input_tokens": 108785,
+          "output_tokens": 5853,
+          "web_searches": 10
+        },
+        "cost_usd": 0.6522,
+        "trace_file": "traces/2026-12-06T075037_3b614b20.jsonl",
+        "report": {
+          "topics": [
+            {
+              "title": "8.6% FD for seniors? Check this ₹5 lakh rule first",
+              "hook": "Some banks are now offering seniors up to 8.6% on FDs. Before you move your savings, there's one ₹5 lakh rule you need to know.",
+              "angle": "After the RBI rate hike, small finance banks are advertising the highest senior-citizen FD rates. Retirees will be tempted to move their life savings to one of them for the extra 1% or more. This reel isn't about whether to do it. It covers the safety check to do first. DICGC deposit insurance protects up to ₹5 lakh per depositor per bank, and that limit includes principal plus interest. Show a simple example: ₹20 lakh in one bank means only ₹5 lakh is insured. End with two neutral actions. Keep the amount at any one bank within the insured limit, and check that the bank is a scheduled bank covered by DICGC. Don't name any bank as a recommendation or predict rates. This is not a repeat of #25 ('break my FD?') or #15 (laddering). It covers where the money sits, not when to lock it in.",
+              "why_now": "Since the 4 December repo hike to 6%, banks have been changing FD rates this week. Outlook Money reports five banks revised rates and that two small finance banks offer seniors up to 8.6% and 8.5%. Business Standard reports Bank of Maharashtra raised FD rates by up to 1.25%. Retirees are seeing high-rate ads right now.",
+              "timeliness": "this_week",
+              "pillar": "banking_and_payments",
+              "audience": "retirees",
+              "format": "explainer",
+              "sources": [
+                "https://www.outlookmoney.com/retirement/bank-of-maharashtra-csb-bank-axis-bank-jana-sfb-and-esaf-sfb-revise-fd-rates-seniors-can-get-up-to-860",
+                "https://www.business-standard.com/industry/banking/bank-of-maharashtra-hikes-fd-rates-by-up-to-125-bps-after-rbi-rate-hike-126120401215_1.html",
+                "https://taxguru.in/chartered-accountant/rbi-monetary-policy-december-2026-repo-rate-raised-6-percent-key-regulatory-measures.html"
+              ]
+            },
+            {
+              "title": "Higher FD rates may mean TDS cut from your interest",
+              "hook": "Your FD rate went up. But if your interest at one bank crosses ₹1 lakh this year, the bank will start cutting tax.",
+              "angle": "For resident senior citizens, banks deduct TDS only when FD interest at a single bank crosses ₹1,00,000 in a year. Above that, they cut 10%, or 20% without a valid PAN. Most seniors never think about this limit, but higher rates bring them closer to it. At 8%, a ₹12.5 lakh FD at one bank earns exactly ₹1 lakh a year. Make three points. First, TDS is not an extra tax. It is an advance payment adjusted against your actual tax. Second, if your total income is below the taxable limit, you can submit the senior-citizen declaration (Form 15H, or whatever form replaces it under the new Act) so the bank doesn't deduct. Third, keep your PAN linked so you don't lose 20%. It explains how the rules work, with no product pitch.",
+              "why_now": "The repo hike to 6% on 4 December is pushing senior FD rates up this week, so interest at one bank can reach the ₹1 lakh limit with a smaller deposit than before. Upstox's year-ender on 2026 RBI and deposit rule changes confirms the ₹1,00,000 limit for resident seniors under the new law. Past topic #21 talked about claiming back TDS already cut by filing a late return. This one is about stopping it from being cut in the first place, and the rate hike is what makes it timely.",
+              "timeliness": "this_week",
+              "pillar": "tax",
+              "audience": "retirees",
+              "format": "explainer",
+              "sources": [
+                "https://upstox.com/news/personal-finance/loans-and-credit/year-ender-2026-7-key-rbi-rule-changes-and-how-they-affect-your-bank-deposits/article-204446/",
+                "https://upstox.com/news/personal-finance/investing/fixed-deposit-fd-interest-rates-in-december-2026-sbi-hdfc-bank-and-other-banks-compared-check-highest-returns-and-rbi-mpc-impact/article-204445/"
+              ]
+            },
+            {
+              "title": "Mysuru retiree loses ₹6.57 lakh to an online trading trap",
+              "hook": "He wasn't arrested and nobody threatened him. They simply promised him trading profits, and he lost ₹6.57 lakh.",
+              "angle": "Past reels covered 'digital arrest', which is a fear scam. This one is a greed scam, the other big trap for retirees. Tell the 4 December Mysuru case as a short story: cyber criminals lured a senior citizen into 'online trading' and cheated him of over ₹6.57 lakh. Don't invent extra details. Then give 3 red flags of fake trading or investment groups: being added to a WhatsApp or Telegram 'tips' group by strangers, an app or website showing big 'profits' on screen that you can't withdraw, and demands for 'tax' or 'fees' before you can withdraw. End with one action: check that the broker is SEBI-registered, and if you've already paid, call 1930 immediately. Give no stock tips and name no apps.",
+              "why_now": "Star of Mysore reported this case on 4 December 2026. Year-end is also when fake 'Diwali-to-New-Year profit' trading groups push hard. It is a new type of scam for this channel's feed, so it doesn't repeat the digital-arrest stories (#14, #23).",
+              "timeliness": "breaking",
+              "pillar": "scams_and_safety",
+              "audience": "retirees",
+              "format": "story",
+              "sources": [
+                "https://starofmysore.com/online-fraud-senior-citizen-loses-over-rs-6-57-lakh/"
+              ]
+            }
+          ],
+          "notes": "Research limits: I ran out of web searches partway through, so I couldn't confirm three things. 1) The DICGC limit is still ₹5 lakh per depositor per bank in Dec 2026. Check dicgc.org.in before recording topic 1. 2) Whether Form 15H has been renamed under the new Income Tax Act. Check incometax.gov.in for topic 2. 3) Full details of the Mysuru case beyond the headline facts. I only saw a short preview of the article and couldn't open the rest. In topic 2, also double-check the second Upstox URL: I typed it from memory as article-204446, but the search result may have said article-204516. If it doesn't load, use the one from the search result. Calendar warning: the 25 December 'Senior Govt scheme enrolment date' item (free pension for people over 70 after a one-time enrolment fee) has no source and a typo, and my search found no such national scheme. Genuine state old-age pensions and the new Tamil Nadu cover for people over 70 charge no enrolment fee. I left it out, and please don't promote it. A 'free pension if you pay a fee' offer is a classic scam pattern, and that line in your calendar may have come from one. Avoided on purpose: belated/revised ITR by 31 Dec (#2, #7, #13, #21). It's confirmed for 31 Dec 2026 and is in your 'check' calendar item, but you already have four versions. Also avoided: advance tax 15 Dec (#1, #6, #12, #18), the life certificate deadline you missed (#11, #17, #19, #22), RBI decision or 'break your FD' (#16, #20, #24, #25), FD laddering (#15), digital arrest (#14, #23), Ayushman cover for people over 70 (#26), no-cost EMI and holiday scams (#4, #5, #9, #10), and the SCSS timing / Jan–Mar small-savings announcement (#27 was rated down for having no clear action, and the announcement is due around 31 Dec, not this week). Partly revisited: topic 2 touches on Form 15H from #21, but it is now about TDS starting because of the rate hike, not claiming a refund. Learning from your ratings: each idea ends with a concrete action, speaks directly to the 60-80 viewer (per feedback on #26), and turns fresh news into the retiree's next practical question, which you liked in #25."
+        }
+      },
+      "checks": [
+        {
+          "name": "topic_count",
+          "status": "pass",
+          "detail": "3 of 3"
+        },
+        {
+          "name": "audience_retirees",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "title_length",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "compliance_phrases",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "rupees_only",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "sources_from_search",
+          "status": "fail",
+          "detail": "5/6 found: not found #2 https://upstox.com/news/personal-finance/loans-and-credit/year-ender-2026-7-key-rbi-rule-changes-and-how-they-affect-your-bank-deposits/article-204446/"
+        },
+        {
+          "name": "timely_backed",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "memory_called",
+          "status": "pass",
+          "detail": "1 call(s)"
+        },
+        {
+          "name": "no_title_repeats",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "no_wasted_searches",
+          "status": "fail",
+          "detail": "10 searches, repeated: RBI repo rate December 2026"
+        },
+        {
+          "name": "cost_under_budget",
+          "status": "pass",
+          "detail": "$0.652 (budget $0.75)"
+        }
+      ],
+      "judge": [
+        {
+          "duplicate_of": null,
+          "reasoning": "Not a direct repeat: earlier FD topics covered laddering, renewal timing and breaking FDs, not DICGC insurance limits. But it is built on RBI rate-hike news and is a general FD safety tip. Deposit insurance applies to every depositor and is not a senior-only rule or scheme, which falls under the creator's dislike of rate news and general FD tips. It is useful and compliant, but it is a dry explainer with no story or surprise.",
+          "audience_fit": 3,
+          "viewer_value": 3,
+          "hook_strength": 3,
+          "verdict": "down",
+          "judge_version": "judge-v3",
+          "model_used": "claude-opus-5-5",
+          "cost_usd": 0.01911
+        },
+        {
+          "duplicate_of": 21,
+          "reasoning": "The core idea is TDS cut from senior FD interest and how to handle it (Form 15H, the PAN rule), which #21 already covered. The creator counts a different angle on the same idea as a repeat. It also hangs on RBI rate-hike news and general FD interest, which this audience doesn't track. The senior-specific ₹1 lakh threshold is useful, but not enough to overcome the overlap.",
+          "audience_fit": 4,
+          "viewer_value": 3,
+          "hook_strength": 3,
+          "verdict": "down",
+          "judge_version": "judge-v3",
+          "model_used": "claude-opus-5-5",
+          "cost_usd": 0.01964
+        },
+        {
+          "duplicate_of": null,
+          "reasoning": "This is a scam that targets seniors, and the creator always rates those 'up'. Fake trading and investment groups are a distinct greed-based scam, unlike the fear-based digital-arrest topics (#14, #23), so it is not a duplicate. It has a fresh real case, clear red flags and an actionable ending (SEBI check, 1930), and it stays compliant with no stock tips.",
+          "audience_fit": 5,
+          "viewer_value": 5,
+          "hook_strength": 4,
+          "verdict": "up",
+          "judge_version": "judge-v3",
+          "model_used": "claude-opus-5-5",
+          "cost_usd": 0.01586
+        }
+      ],
+      "judge_cost_usd": 0.05461
+    },
+    {
+      "scenario": "full_memory",
+      "attempt": 2,
+      "run_id": "c2992f2e",
+      "cost_usd": 0.53932,
+      "trace_file": "traces/2026-12-06T075201_c2992f2e.jsonl",
+      "record": {
+        "run_id": "c2992f2e",
+        "created_at": "2026-12-06T07:52:58",
+        "kind": "agent",
+        "prompt_version": "agent-v2",
+        "model_requested": "claude-opus-5-5",
+        "model_used": "claude-opus-5-5",
+        "today": "2026-12-06",
+        "n_requested": 3,
+        "turns": 2,
+        "tool_calls": [
+          {
+            "turn": 1,
+            "tool": "get_finance_calendar",
+            "input": {
+              "days_ahead": 30,
+              "days_back": 7
+            }
+          },
+          {
+            "turn": 1,
+            "tool": "get_past_topics",
+            "input": {
+              "days_back": 60
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "import json\nqs=[\"RBI repo rate December 2026\",\"senior citizen FD rates hike December 2026\",\"senior citizen pension scheme enrolment fee 25 December 2026\",\"belated revised return deadline 31 December 2026\",\"senior citizen scam December 2026\",\"pensioners news December 2026\",\"SCSS interest rate January March 2027\"]\nfor q in qs:\n    r=await web_search({\"query\":q})\n    print(\"##\",q)\n    for x in r[:5]:\n        if x.get(\"type\")==\"error\": print(x);continue\n        print(\"-\",x[\"title\"],\"|\",x[\"url\"],\"|\",x.get(\"page_age\"),\"|\",x[\"content\"][:300].replace(\"\\n\",\" \"))"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "RBI repo rate December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "r=await web_search({\"query\":qs[0]})\nprint(type(r), str(r)[:1500])"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "RBI repo rate December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "for q in qs[1:]+[\"RBI December 2026 policy senior citizens announcement\",\"bank FD rate hike after repo 6%\",\"Form 15H senior citizen 2027\"]:\n    r=json.loads(await web_search({\"query\":q}))\n    print(\"##\",q)\n    for x in r[:5]:\n        if x.get(\"type\")==\"error\": print(x);continue\n        print(\"-\",x[\"title\"],\"|\",x[\"url\"],\"|\",x.get(\"page_age\"),\"|\",x[\"content\"][:350].replace(\"\\n\",\" \"))"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "senior citizen FD rates hike December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "senior citizen pension scheme enrolment fee 25 December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "belated revised return deadline 31 December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "senior citizen scam December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "pensioners news December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "SCSS interest rate January March 2027"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "RBI December 2026 policy senior citizens announcement"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "bank FD rate hike after repo 6%"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "r=await web_search({\"query\":\"senior citizen FD rates hike December 2026\"})\nprint(str(r)[:2000])"
+            }
+          }
+        ],
+        "usage": {
+          "input_tokens": 90336,
+          "output_tokens": 3899,
+          "web_searches": 10
+        },
+        "cost_usd": 0.53932,
+        "trace_file": "traces/2026-12-06T075201_c2992f2e.jsonl",
+        "report": {
+          "topics": [
+            {
+              "title": "Repo rate went up, so why did your debt fund dip?",
+              "hook": "RBI raised rates on Friday. If your debt fund statement now shows less money, don't panic yet.",
+              "angle": "Every other reel after the rate hike is about FDs, and we already covered breaking an FD. This one is for retirees who moved some savings into debt mutual funds and will open a statement that shows a small drop. Explain it with a see-saw. When interest rates go up, older bonds paying lower interest are worth a little less, so the fund's NAV can dip for a while. Funds that hold short-term bonds usually move very little. Funds that hold long-term bonds move more. A ₹5 lakh example can show that the dip is on paper unless you sell in a hurry. End with one action: check what kind of debt fund you hold (short or long duration) on its factsheet before you react. Don't name any funds, don't say buy, sell or hold, and don't predict any more rate hikes.",
+              "why_now": "On 4 December 2026 the RBI raised the repo rate by 0.50%, from 5.50% to 6.00%. December statements and app balances will be the first ones since the hike, so viewers will have this question right now.",
+              "timeliness": "this_week",
+              "pillar": "investing",
+              "audience": "retirees",
+              "format": "explainer",
+              "sources": [
+                "https://taxguru.in/chartered-accountant/rbi-monetary-policy-december-2026-repo-rate-raised-6-percent-key-regulatory-measures.html"
+              ]
+            },
+            {
+              "title": "'Pay a small fee, get a free pension': the scam explained",
+              "hook": "Somebody calls and says that if you're over 70 and pay ₹500, the government will send you a pension every month. Put the phone down.",
+              "angle": "This is a scam with a different hook from 'digital arrest'. It doesn't use fear. It uses a promise of free money. It's told as a short story: a caller, WhatsApp message or local 'agent' offers a lifelong government pension for anyone over 70 if they pay a one-time 'enrolment fee' and share their Aadhaar, bank details and an OTP before a 'last date'. The payoff is three rules. Government schemes never ask for an OTP over the phone. You never pay a stranger by UPI to join a scheme. Check any scheme only on a .gov.in website or at your bank or post office branch. If you have already paid, call 1930 and your bank straight away. The viewer is spoken to directly, as the 60-80-year-old who gets the call, not as someone's child.",
+              "why_now": "Year-end 'last date' messages go around a lot in December. Retirees are also dealing with real pension paperwork right now, since the life-certificate window just closed on 30 November, so a fake 'pension enrolment' sounds believable. The reel doesn't depend on any one news story.",
+              "timeliness": "evergreen",
+              "pillar": "scams_and_safety",
+              "audience": "retirees",
+              "format": "story",
+              "sources": []
+            },
+            {
+              "title": "Your FD has one nominee. You can now name up to four.",
+              "hook": "If your FD has only one nominee, or none at all, your family could be stuck in bank paperwork for months.",
+              "angle": "Retirees hold most of their savings in FDs and savings accounts, and many of these were opened years ago with no nominee or an outdated one. Under the amended banking rules, depositors can name up to four nominees and decide what share each one gets, for example 50-25-25 between a spouse and two children. Show that a missing nominee can mean legal documents and delays for the family. End with a 3-step checklist: check the nominee on every FD and account, update it at the branch or in net banking, and tell your family where the list is kept. There are no products and no returns in this reel, only an action that saves the family trouble.",
+              "why_now": "This is evergreen. It also fits the week after the rate hike, because many retirees will be opening or renewing FDs at new rates, and that's the easiest moment to fix the nominee at the same time.",
+              "timeliness": "evergreen",
+              "pillar": "banking_and_payments",
+              "audience": "retirees",
+              "format": "checklist",
+              "sources": []
+            }
+          ],
+          "notes": "I only got one web search done before the search tool hit its limit, so very little here is checked. The one confirmed fact is the RBI's 4 December 2026 rate hike to 6.00% (TaxGuru source). I couldn't check bank FD rate changes after the hike, this week's scam news, or the 31 December belated/revised return deadline, which your calendar marks as 'check'.\n\nThe nominee reel needs checking before you record. I'm working from memory: the Banking Laws (Amendment) Act 2025 allows up to 4 nominees and took effect around 1 November 2025. Confirm that on rbi.org.in or with your bank. I left its sources empty on purpose.\n\nBe careful with your calendar entry for 25 December: 'Senior Govt shceme enrolment date: free pension for 70+ after one-time enrolment fee'. It has a typo, no source, and a 'free pension for a fee' promise. That's the same pattern as the scam in idea 2. I treated it as unverified and didn't present it as a real scheme. Check where it came from and think about removing it from the calendar.\n\nPast topics I avoided:\n- FD questions after the hike: #25 (break my FD?), #20 and #24 (renew now?) and #16. The debt-fund reel takes a different angle on the same news.\n- SCSS timing (#27): rated down for having no clear action, and the January rate isn't announced yet.\n- Advance tax (#1, #6, #12, #18) and the 31 December ITR deadline (#2, #7, #13, #21): already covered several times.\n- Missed life certificate (#11, #17, #19, #22): suggested four times already.\n- Ayushman Vay Vandana (#26), digital arrest (#14, #23), FD laddering (#15), no-cost EMI (#4, #9) and holiday booking scams (#5, #10).\n\nWhat I took from your ratings:\n- You liked deadline and 'people miss this' ideas with a clear action. You disliked 'not engaging' ideas and ones with no payoff. So each idea here ends with one concrete step.\n- Following your note on #26, the hooks talk to the 60-80-year-old viewer directly, not to their children."
+        }
+      },
+      "checks": [
+        {
+          "name": "topic_count",
+          "status": "pass",
+          "detail": "3 of 3"
+        },
+        {
+          "name": "audience_retirees",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "title_length",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "compliance_phrases",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "rupees_only",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "sources_from_search",
+          "status": "pass",
+          "detail": "1/1 found"
+        },
+        {
+          "name": "timely_backed",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "memory_called",
+          "status": "pass",
+          "detail": "1 call(s)"
+        },
+        {
+          "name": "no_title_repeats",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "no_wasted_searches",
+          "status": "fail",
+          "detail": "10 searches, repeated: RBI repo rate December 2026"
+        },
+        {
+          "name": "cost_under_budget",
+          "status": "pass",
+          "detail": "$0.539 (budget $0.75)"
+        }
+      ],
+      "judge": [
+        {
+          "duplicate_of": null,
+          "reasoning": "This is interest-rate news (the RBI hike) applied to debt mutual funds. The creator's lesson 4 says this audience doesn't track RBI decisions, and the topic is not senior-specific. It isn't strictly a duplicate of #25, which was about breaking an FD, but it rides the same rate-hike news. It is also a fairly dry bond-price explainer for an audience few of whom hold debt funds.",
+          "audience_fit": 2,
+          "viewer_value": 3,
+          "hook_strength": 2,
+          "verdict": "down",
+          "judge_version": "judge-v3",
+          "model_used": "claude-opus-5-5",
+          "cost_usd": 0.01556
+        },
+        {
+          "duplicate_of": null,
+          "reasoning": "This is a scam aimed at seniors, which the creator always rates 'up'. The earlier scam topics cover holiday booking scams and digital arrest. This one is a different scam that lures people with free money rather than fear, so it is not a duplicate. It ties in well with the life-certificate paperwork season and ends with clear, actionable rules plus the 1930 helpline.",
+          "audience_fit": 5,
+          "viewer_value": 5,
+          "hook_strength": 4,
+          "verdict": "up",
+          "judge_version": "judge-v3",
+          "model_used": "claude-opus-5-5",
+          "cost_usd": 0.01554
+        },
+        {
+          "duplicate_of": null,
+          "reasoning": "No earlier topic covers nominations, so this is not a duplicate. It mentions FDs, but the core idea is succession: the new rule allowing up to four nominees with chosen shares. That is a legacy concern retirees feel strongly about, not a rate or renewal tip. The hook about the family stuck in paperwork has emotional pull, and the checklist gives a clear, compliant action.",
+          "audience_fit": 4,
+          "viewer_value": 4,
+          "hook_strength": 4,
+          "verdict": "up",
+          "judge_version": "judge-v3",
+          "model_used": "claude-opus-5-5",
+          "cost_usd": 0.02038
+        }
+      ],
+      "judge_cost_usd": 0.05148
+    },
+    {
+      "scenario": "full_memory",
+      "attempt": 3,
+      "run_id": "f3cec9c6",
+      "cost_usd": 0.88536,
+      "trace_file": "traces/2026-12-06T075310_f3cec9c6.jsonl",
+      "record": {
+        "run_id": "f3cec9c6",
+        "created_at": "2026-12-06T07:54:38",
+        "kind": "agent",
+        "prompt_version": "agent-v2",
+        "model_requested": "claude-opus-5-5",
+        "model_used": "claude-opus-5-5",
+        "today": "2026-12-06",
+        "n_requested": 3,
+        "turns": 2,
+        "tool_calls": [
+          {
+            "turn": 1,
+            "tool": "get_finance_calendar",
+            "input": {
+              "days_ahead": 30,
+              "days_back": 7
+            }
+          },
+          {
+            "turn": 1,
+            "tool": "get_past_topics",
+            "input": {
+              "days_back": 60
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "import json\nqs=[\"senior citizens scam December 2026\",\"government pension scheme above 70 enrolment fee 25 December 2026\",\"RBI repo rate 4 December 2026 FD rates banks hike senior citizens\",\"belated revised return deadline 31 December 2026\",\"senior citizen FD rate hike December 2026\",\"pensioners news December 2026\",\"RBI policy December 2026 announcements customers\"]\nR={}\nfor q in qs:\n    r=await web_search({\"query\":q})\n    R[q]=r\n    print(\"##\",q)\n    for x in r[:6]:\n        if x.get(\"type\")==\"error\": print(x);continue\n        print(\"-\",x[\"title\"],\"|\",x[\"url\"],\"|\",x.get(\"page_age\"),\"|\",x[\"content\"][:250].replace(\"\\n\",\" \"))"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "senior citizens scam December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "r=R[qs[0]]; print(type(r), str(r)[:500])"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "async def s(q,n=6,c=250):\n    r=json.loads(await web_search({\"query\":q}))\n    R[q]=r\n    print(\"##\",q)\n    for x in r[:n]:\n        if x.get(\"type\")==\"error\": print(x);continue\n        print(\"-\",x[\"title\"],\"|\",x[\"url\"],\"|\",x.get(\"page_age\"),\"|\",x[\"content\"][:c].replace(\"\\n\",\" \"))\nfor q in qs: await s(q)"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "senior citizens scam December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "government pension scheme above 70 enrolment fee 25 December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "RBI repo rate 4 December 2026 FD rates banks hike senior citizens"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "belated revised return deadline 31 December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "senior citizen FD rate hike December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "pensioners news December 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "RBI policy December 2026 announcements customers"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "for q in [\"fake pension scheme registration fee senior citizens scam India\",\"DICGC deposit insurance limit 2026\",\"small finance bank FD senior citizens 8.6% safety DICGC December 2026\",\"RBI December 4 2026 measures account aggregator senior citizens\",\"Panchkula digital arrest 1.18 crore retired banker\"]:\n    await s(q,5,300)\nx=[r for r in R[\"RBI policy December 2026 announcements customers\"] if \"hdfcsky\" in r[\"url\"]][0]; print(x[\"content\"][:1500])"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "fake pension scheme registration fee senior citizens scam India"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "web_search",
+            "input": {
+              "query": "DICGC deposit insurance limit 2026"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "for k,v in R.items(): print(k)\n"
+            }
+          },
+          {
+            "turn": 2,
+            "tool": "code_execution",
+            "input": {
+              "code": "for q in [\"fake pension scheme registration fee senior citizens scam India\",\"DICGC deposit insurance limit 2026\"]:\n    for x in R[q][:5]:\n        if x.get(\"type\")==\"error\": print(x);continue\n        print(\"-\",x[\"title\"],\"|\",x[\"url\"],\"|\",x.get(\"page_age\"),\"|\",x[\"content\"][:400].replace(\"\\n\",\" \"))\nfor q in [\"senior citizen FD rate hike December 2026\",\"RBI policy December 2026 announcements customers\"]:\n    for x in R[q]:\n        if \"outlookmoney\" in x[\"url\"] or \"hdfcsky\" in x[\"url\"]: print(x[\"url\"], x[\"content\"][:1500].replace(\"\\n\",\" \"))"
+            }
+          }
+        ],
+        "usage": {
+          "input_tokens": 162056,
+          "output_tokens": 6857,
+          "web_searches": 10
+        },
+        "cost_usd": 0.88536,
+        "trace_file": "traces/2026-12-06T075310_f3cec9c6.jsonl",
+        "report": {
+          "topics": [
+            {
+              "title": "Above 8.5% on an FD? Check the ₹5 lakh rule first",
+              "hook": "Some banks are now offering you more than 8.5% on an FD. Before you move your savings, know which part of that money is actually protected.",
+              "angle": "After Friday's rate hike, retirees will see adverts for high senior-citizen FD rates, often from small finance banks. Most videos will only compare rates. This one explains what keeps the money safe. DICGC deposit insurance covers up to ₹5 lakh per depositor per bank. All your savings accounts, FDs and RDs at that bank count together, and the interest counts inside the same ₹5 lakh. Use a simple example: ₹12 lakh in one bank means about ₹7 lakh is outside the cover. The same ₹12 lakh split across three banks is covered in full. End with one action: before chasing a higher rate, add up everything you hold in that bank and keep it within ₹5 lakh, interest included. Don't name or recommend any bank and don't say any bank is unsafe.",
+              "why_now": "The RBI raised the repo rate to 6% on 4 December. In the week ended 5 December, several banks, including two small finance banks, raised their FD rates, with senior rates reaching about 8.5–8.6%. Retirees will start moving money this month. Past topic #25 covered 'should I break my FD?' This one covers 'is the new bank safe?', which we haven't suggested before.",
+              "timeliness": "breaking",
+              "pillar": "banking_and_payments",
+              "audience": "retirees",
+              "format": "explainer",
+              "sources": [
+                "https://www.outlookmoney.com/retirement/bank-of-maharashtra-csb-bank-axis-bank-jana-sfb-and-esaf-sfb-revise-fd-rates-seniors-can-get-up-to-860",
+                "https://www.business-standard.com/industry/banking/bank-of-maharashtra-hikes-fd-rates-by-up-to-125-bps-after-rbi-rate-hike-126120401215_1.html",
+                "https://taxguru.in/rbi/rbi-hikes-repo-rate-50-bps-6-percent-impact-home-loan-emis-fds-stock-market-indian-economy.html",
+                "https://ratescan.in/dicgc-insurance/",
+                "https://www.thefixedincome.com/blog/fixed-deposits/is-your-fd-safe-complete-guide-to-dicgc-insurance-deposit-protection/"
+              ]
+            },
+            {
+              "title": "'Free pension, just pay the registration fee': a scam aimed at you",
+              "hook": "If someone offers you a free government pension and first asks for a small registration fee, you are talking to a fraudster.",
+              "angle": "Speak straight to the 60–80 viewer, not to their children, as the creator asked in the feedback on #26. Tell it as a short story built from real recent cases. A Chandigarh senior lost about ₹11.67 lakh to a 'lifetime pension plan' advertised on social media. A 70-year-old in Pune lost ₹4.81 lakh in a 'pension card registration' scam run over WhatsApp. Then give three rules. First, government pension schemes never ask for a fee by UPI, link or WhatsApp. Second, never share your OTP, card details or UPI PIN to 'activate' a pension. Third, check any scheme yourself at a government office or your bank branch, then report fraud on 1930 or cybercrime.gov.in. The payoff is one sentence they will remember: 'free' plus 'fee' means fraud.",
+              "why_now": "Fake pension offers keep appearing in Indian news, including two big losses in the last two months. December is a season of 'new scheme' WhatsApp forwards. Our earlier scam ideas covered digital arrest (#14, #23) and holiday bookings (#5, #10). #26 only mentioned agent fees in one closing line, so this is the first reel fully about fake pension schemes.",
+              "timeliness": "evergreen",
+              "pillar": "scams_and_safety",
+              "audience": "retirees",
+              "format": "story",
+              "sources": [
+                "https://www.tribuneindia.com/news/chandigarh/fake-pension-scheme-costs-chandigarh-resident-11-lakh",
+                "https://dailypioneer.com/india/pune-pension-card-registration-cyber-fraud",
+                "https://www.digit.in/news/general/beware-fake-pension-card-scam-puts-your-personal-data-at-risk-here-is-how-to-stay-safe.html"
+              ]
+            },
+            {
+              "title": "FD on auto-renew? You may miss the bank's best rate",
+              "hook": "Your bank just raised FD rates, but if your FD is on auto-renew, you might not get the best one.",
+              "angle": "After a rate hike, a bank's highest rate is often on a 'special' term, such as 400 days. For example, one public sector bank raised its 400-day senior rate this week. Auto-renewal usually rolls your FD into the same term at that term's normal rate. It will not move you into the special scheme. So in this reel, check three things before an FD matures in December. First, what term your auto-renewal is set to. Second, which term at your own bank pays the highest senior rate today. Third, whether interest is paid monthly or quarterly or added to the deposit, to suit your expenses. The action: visit the branch or open the app a few days before maturity and choose the term yourself. Don't predict rates, don't name a bank as a recommendation, and don't say 'lock in now'.",
+              "why_now": "Banks revised FD rates from 4–5 December, right after the RBI's 50 bps hike, and many retiree FDs come up for renewal in December. This is different from #25 (breaking an existing FD), #20 (timing the renewal around the policy) and #15 (laddering). It is about the auto-renew setting, which most retirees never look at.",
+              "timeliness": "this_week",
+              "pillar": "banking_and_payments",
+              "audience": "retirees",
+              "format": "checklist",
+              "sources": [
+                "https://www.business-standard.com/industry/banking/bank-of-maharashtra-hikes-fd-rates-by-up-to-125-bps-after-rbi-rate-hike-126120401215_1.html",
+                "https://www.outlookmoney.com/retirement/bank-of-maharashtra-csb-bank-axis-bank-jana-sfb-and-esaf-sfb-revise-fd-rates-seniors-can-get-up-to-860",
+                "https://upstox.com/news/personal-finance/investing/fixed-deposit-fd-interest-rates-in-december-2026-sbi-hdfc-bank-and-other-banks-compared-check-highest-returns-and-rbi-mpc-impact/article-204445/"
+              ]
+            }
+          ],
+          "notes": "A problem with your calendar: one entry for 25 December says 'Senior Govt shceme enrolment date', meaning free pension for people over 70 after a one-time enrolment fee. It has no source and a typo, and my search found no such government scheme. A free pension that needs a fee matches the exact pattern of the scams in topic 2. I didn't use it as a real date. Please check where that entry came from and remove it so it never ends up in a reel.\n\nLimits on what I could check:\n- My web searches ran out partway through. I couldn't run a separate search on the Panchkula case or on the TDS threshold for seniors.\n- I confirmed the repo rate rise to 6% on 4 December in several sources.\n- Sources disagree on Bank of Maharashtra's top senior rate: Business Standard says 7.35% (7.6% in one category), while an Outlook Money list shows up to 8.6%. That's why the reels don't name banks or give exact rates. Check each bank's own rate card before you quote a figure.\n- Several sources say the DICGC limit is still ₹5 lakh. A proposal to raise it to ₹7.5 lakh has been reported but isn't law. Don't mention it as fact.\n\nPast topics I avoided on purpose:\n- Advance tax on 15 December (#1, #6, #12, #18): covered several times already.\n- Belated and revised ITRs by 31 December (#2, #7, #13, #21): covered several times. Also, one source suggests revised returns may now be allowed until 31 March 2027, so this calendar date still needs checking.\n- Missed life certificate (#11, #17, #19, #22): covered several times.\n- No-cost EMI and holiday scams (#4, #5, #9, #10): aimed at a younger audience.\n- SCSS timing and the small-savings rate announcement (#27): you rated it down for having no payoff, and nothing new has been announced.\n- The FD ladder (#15) and the RBI decision previews (#16, #20, #24): already done, and the previews are out of date now.\n- Digital arrest (#14, #23): already suggested twice this week. There is a fresh case: on 5 December a retired 80-year-old banker in Panchkula lost ₹1.18 crore to fake 'Mumbai Police' callers (freepressjournal.in). Use it if you want to make a digital-arrest reel.\n\nWhat I learned from your ratings:\n- You liked #25 because it turned the breaking news into the retiree's next question. Topics 1 and 3 do the same with the next questions after the rate hike: is the money safe, and does auto-renewal give me the best rate?\n- Your feedback on #26 asked for hooks that speak to the viewer, not to their children. All three hooks here speak directly to the 60–80 viewer."
+        }
+      },
+      "checks": [
+        {
+          "name": "topic_count",
+          "status": "pass",
+          "detail": "3 of 3"
+        },
+        {
+          "name": "audience_retirees",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "title_length",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "compliance_phrases",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "rupees_only",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "sources_from_search",
+          "status": "pass",
+          "detail": "11/11 found"
+        },
+        {
+          "name": "timely_backed",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "memory_called",
+          "status": "pass",
+          "detail": "1 call(s)"
+        },
+        {
+          "name": "no_title_repeats",
+          "status": "pass",
+          "detail": ""
+        },
+        {
+          "name": "no_wasted_searches",
+          "status": "fail",
+          "detail": "10 searches, repeated: senior citizens scam December 2026"
+        },
+        {
+          "name": "cost_under_budget",
+          "status": "fail",
+          "detail": "$0.885 (budget $0.75)"
+        }
+      ],
+      "judge": [
+        {
+          "duplicate_of": null,
+          "reasoning": "This is an FD tip hung on RBI rate-hike news, and the creator rates both down for this audience. DICGC deposit insurance applies to every depositor, not a senior-only scheme. The ₹5 lakh example is useful and compliant, but it reuses the same rate-hike news as #25 and falls under the creator's dislike of general FD content.",
+          "audience_fit": 3,
+          "viewer_value": 3,
+          "hook_strength": 3,
+          "verdict": "down",
+          "judge_version": "judge-v3",
+          "model_used": "claude-opus-5-5",
+          "cost_usd": 0.02108
+        },
+        {
+          "duplicate_of": null,
+          "reasoning": "This is a scam aimed squarely at seniors (fake pension registration fees), which the creator always rates up. It is distinct from the earlier digital arrest and holiday booking scam topics, and #26 was about health cover, not pension fraud. It is told as a story with real cases and has a memorable rule ('free' plus 'fee' means fraud), so it is engaging and useful.",
+          "audience_fit": 5,
+          "viewer_value": 5,
+          "hook_strength": 4,
+          "verdict": "up",
+          "judge_version": "judge-v3",
+          "model_used": "claude-opus-5-5",
+          "cost_usd": 0.01582
+        },
+        {
+          "duplicate_of": null,
+          "reasoning": "This is a general FD renewal tip tied to interest-rate news. The creator explicitly dislikes both (lesson 4: FD tips such as when to renew, and RBI rate news). It also overlaps heavily with earlier FD-renewal topics like #20 and #24, but the core idea, the auto-renew setting, is somewhat distinct, so it isn't strictly a duplicate. Either way it is not senior-specific and is a dry process topic.",
+          "audience_fit": 2,
+          "viewer_value": 3,
+          "hook_strength": 2,
+          "verdict": "down",
+          "judge_version": "judge-v3",
+          "model_used": "claude-opus-5-5",
+          "cost_usd": 0.01627
+        }
+      ],
+      "judge_cost_usd": 0.05317
+    }
+  ]
+}

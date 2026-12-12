@@ -1,0 +1,104 @@
+{
+  "judge_version": "judge-v3",
+  "learn_max_id": 18,
+  "from_id": 28,
+  "judge_system": "You review reel topic ideas for an Indian personal-finance creator before they\ndecide which to make. Predict the creator's rating: 'up' (worth making) or 'down' (not).\n\nThe creator's brief:\n- Short-form videos (Instagram Reels, YouTube Shorts), 30-60 seconds.\n- Audience: Indians aged 60-80, mostly retirees, in tier 1 and tier 2 cities. They know what a\n  SIP and an EMI are, but not the details. Rupees, lakh and crore.\n- A good topic is ONE specific idea, with a clear payoff (the viewer learns, avoids or saves\n  something), timely when possible, and compliant (no stock or fund tips, no guaranteed returns).\n\nHow to judge:\n1. Duplicates: compare with the EARLIER topics listed. If one is the same core idea, even in\n   different words or from a different angle on the same news, it is a duplicate: verdict 'down'.\n   Only earlier topics count; the first time an idea appears it is not a duplicate.\n2. Score audience fit, viewer value and hook strength from 1 to 5.\n3. Verdict 'up' only if it is not a duplicate and this creator would genuinely want to make it.\n   Be strict: most suggested ideas are not worth a reel.\n\nWhat this creator likes and dislikes (learned from their past ratings; these override\nyour own assumptions about what retirees want):\n1. Up: things made specially for senior citizens. Pension rules, senior-citizen tax rules,\n   and schemes only seniors can use (like SCSS) are informative for this audience even\n   without a deadline or a clear action.\n2. Up: scams targeting seniors are always worth a reel. Seniors get scammed because of\n   digital-literacy gaps. Say 'up' even if the suggested framing needs adapting to older viewers.\n3. Down: topics for working people. Salaried tax (advance tax for salaried people, fixing or\n   filing an ITR, old vs new regime), loans and EMIs, credit cards and no-cost EMI: retirees\n   mostly don't use these and aren't very tech savvy.\n4. Down: interest-rate news and general FD tips. This audience doesn't actively track RBI\n   decisions, and FDs are a common instrument for everyone, not senior-specific (FD ladders,\n   when to renew). This does NOT cover senior-only schemes: see lesson 1.\n5. Duplicates: if an earlier topic covered the same core idea or the same deadline, it is a\n   repeat ('down'), even if it was aimed at a different audience, worded differently, or\n   took a different angle.\n6. Down: not engaging. Dry process topics with no story or surprise.",
+  "rows": [
+    {
+      "topic": {
+        "id": 28,
+        "run_id": "c6cee44e",
+        "suggested_on": "2026-12-05",
+        "prompt_version": "agent-v2",
+        "title": "'Huge profit' trading ad cost a Mysuru senior ₹6.57 lakh",
+        "hook": "He clicked an ad promising big trading profits. Weeks later ₹6.57 lakh was gone, and so were the 'company' people.",
+        "angle": "Your two liked scam reels were about digital arrest, where fear is the trap. This one is about greed, a different trap. Tell this week's real Mysuru case as a short story. A retired man saw an online trading ad and said he wanted to know more. People claiming to be from a company called him, promised large profits, and sent him a link. He paid them in parts on different dates through PhonePe. He never got any profit or his money back, and he only realised it was a fraud when they stopped answering. Pull out 3 rules seniors can remember: (1) anyone who promises big or guaranteed profits is lying, because real investments never promise that; (2) never send money through a link or to a person's UPI ID to 'invest'. Real investments go through your own bank account or a registered broker in your own name; (3) if the 'company' asks for more money before you can withdraw, stop and call 1930. Don't name any app or platform as safe.",
+        "why_now": "Star of Mysore reported it on 4 December 2026, so it's this week's news. You haven't covered a fake investment or trading scam in the last 60 days. Your past scam topics were holiday booking and digital arrest.",
+        "timeliness": "this_week",
+        "pillar": "scams_and_safety",
+        "audience": "retirees",
+        "format": "story",
+        "sources": "[\"https://starofmysore.com/online-fraud-senior-citizen-loses-over-rs-6-57-lakh/\"]",
+        "verdict": "up",
+        "reason": "scam but a new example is helpful",
+        "yours": "up",
+        "split": "fresh"
+      },
+      "judge": {
+        "duplicate_of": null,
+        "reasoning": "This is a senior-targeted scam, an investment or trading fraud built on greed, which is different from the earlier digital arrest and holiday booking scams, so it is not a duplicate. Scams targeting seniors are always worth a reel for this creator. It uses a real, recent local case told as a story, with three clear rules and the 1930 helpline. It is also compliant, since it names no platforms and promises no returns.",
+        "audience_fit": 5,
+        "viewer_value": 5,
+        "hook_strength": 5,
+        "verdict": "up",
+        "judge_version": "judge-v3",
+        "model_used": "claude-opus-5-5",
+        "cost_usd": 0.01576
+      }
+    },
+    {
+      "topic": {
+        "id": 29,
+        "run_id": "c6cee44e",
+        "suggested_on": "2026-12-05",
+        "prompt_version": "agent-v2",
+        "title": "'Your pension is stopped, download this app': the scam pensioners face now",
+        "hook": "If a message says your pension is blocked and asks you to download an app to fix it, don't touch it. Here's why.",
+        "angle": "This isn't another 'how to submit your life certificate' reel. It shows the scam that rides on life-certificate season. Karnal police warned this week that fraudsters are posing as bank officials or government staff during the life-certificate process. In a recent Ahmedabad case, a senior citizen lost ₹2.4 lakh after scammers posing as Bank of Baroda staff sent a fake 'pension verification' APK file on WhatsApp. Explain simply that an APK is an app file sent outside the Play Store, and once installed it can read your OTPs. Give 3 rules: banks never send apps on WhatsApp; no official asks for an OTP, PIN or fee to 'restart' a pension; check only by visiting your pension-paying bank branch or calling the number printed in your passbook. End with: if you installed something, switch off the phone's internet, call your bank, then call 1930.",
+        "why_now": "The Tribune carried the Karnal police warning a day ago, while pensioners are still submitting life certificates after the 30 November deadline. What's new: earlier life-certificate topics (rated 'up' on 3 Dec) covered the process. This one covers the active scam, which fits your 'up' reasons about seniors being scammed.",
+        "timeliness": "this_week",
+        "pillar": "scams_and_safety",
+        "audience": "retirees",
+        "format": "checklist",
+        "sources": "[\"https://www.tribuneindia.com/news/haryana/beware-of-fraudsters-during-life-certificate-submission-sp-to-elderly\", \"https://the420.in/ahmedabad-senior-citizen-2-4-lakh-fake-pension-card-apk-scam/\"]",
+        "verdict": "up",
+        "reason": "new example",
+        "yours": "up",
+        "split": "fresh"
+      },
+      "judge": {
+        "duplicate_of": null,
+        "reasoning": "This is a senior-targeted scam, the fake pension-verification APK on WhatsApp, which the creator always rates up. Earlier life-certificate topics (#11, #17, #19, #22) covered the process, and the earlier scam topics covered digital arrest and trading ads, so the core idea is new. It is timely, includes a real case, and gives clear protective rules plus the 1930 helpline.",
+        "audience_fit": 5,
+        "viewer_value": 5,
+        "hook_strength": 5,
+        "verdict": "up",
+        "judge_version": "judge-v3",
+        "model_used": "claude-opus-5-5",
+        "cost_usd": 0.01597
+      }
+    },
+    {
+      "topic": {
+        "id": 30,
+        "run_id": "c6cee44e",
+        "suggested_on": "2026-12-05",
+        "prompt_version": "agent-v2",
+        "title": "EPS pension now ₹3,000? What's actually decided so far",
+        "hook": "Got a WhatsApp forward saying your EPS pension has gone up to ₹3,000? Check this before you believe it.",
+        "angle": "A myth vs fact reel for retirees from private jobs who get EPS-95 pension through EPFO. Myth: the minimum pension has already gone up. Fact: reports say the government is considering raising the minimum from ₹1,000 to ₹3,000, but no decision came out of the EPFO meeting on 19 November 2026, so the minimum is still ₹1,000. The payoff: don't plan your budget on a rumour, and know that any real change will come from EPFO or a government announcement, not a forward. Add a safety line: there's no 'registration fee' to get a pension increase, so ignore anyone who asks for money or your OTP to 'activate' a higher pension. Don't predict whether or when it will go up.",
+        "why_now": "The topic is back in the news this week. One report on 2 December says a ₹3,000 minimum is being considered, and another from yesterday says nothing was decided at the 19 November meeting. Conflicting headlines like these tend to turn into misleading WhatsApp forwards for pensioners. It's new for this channel: no past topic covered EPS.",
+        "timeliness": "this_week",
+        "pillar": "markets_and_economy",
+        "audience": "retirees",
+        "format": "myth_vs_fact",
+        "sources": "[\"https://www.timesbull.com/eps-95-pension-minimum-pension-remains-rs-1000-with-da/\", \"https://speaks.co.in/business/epfo-minimum-pension-may-increase-after-12-years-know-how-much-is-being-discussed/\"]",
+        "verdict": "up",
+        "reason": "new topic and compeltely relevant",
+        "yours": "up",
+        "split": "fresh"
+      },
+      "judge": {
+        "duplicate_of": null,
+        "reasoning": "This is the first EPS-95 pension topic, so it is not a duplicate. Earlier pension topics were about life certificates and an app-download scam. It is a senior-specific pension rule, it is timely given the conflicting news this week, and it adds a scam-safety line, so it fits the creator's preferences on both pension rules and scams. The myth-vs-fact WhatsApp-forward hook will land well with retirees on EPS.",
+        "audience_fit": 5,
+        "viewer_value": 4,
+        "hook_strength": 5,
+        "verdict": "up",
+        "judge_version": "judge-v3",
+        "model_used": "claude-opus-5-5",
+        "cost_usd": 0.01615
+      }
+    }
+  ]
+}

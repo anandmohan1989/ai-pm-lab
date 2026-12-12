@@ -1,0 +1,14 @@
+# Applies to every project in the lab; each project adds its own .gitignore on top.
+
+# Secrets: API keys live in your shell or a local .env, never in git
+.env
+
+# Python environments and caches
+.venv/
+.venv-*/
+__pycache__/
+*.py[oc]
+.pytest_cache/
+
+# macOS
+.DS_Store

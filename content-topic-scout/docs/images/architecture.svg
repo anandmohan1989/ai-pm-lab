@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-labelledby="t d">
+  <title id="t">How Content Topic Scout works</title>
+  <desc id="d">You start the agent. Claude runs a tool loop: the finance calendar and the memory are your own Python code, web search runs on Anthropic's servers. It returns three structured topic ideas, saved to memory and to a run file, while a tracer records every model call. You rate topics, and the ratings flow back into memory for the next run.</desc>
+  <style>
+    .bg{fill:#ffffff} .ink{fill:#191919} .sub{fill:#666666} .line{stroke:#c8c8c8} .arrow{fill:#9a9a9a}
+    .model{fill:#e9f2fc;stroke:#257de0} .code{fill:#e6f7f2;stroke:#00a383} .human{fill:#fdeee6;stroke:#e86a2a} .store{fill:#f4f4f4;stroke:#a8a8a8}
+    .tag-model{fill:#1f6cc4} .tag-code{fill:#00806a} .tag-human{fill:#c2551c}
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+    .h{font-size:15px;font-weight:600} .s{font-size:12.5px} .xs{font-size:11.5px} .tag{font-size:11px;font-weight:600;letter-spacing:.04em}
+    .flow{stroke:#9a9a9a;stroke-width:1.6;fill:none} .loop{stroke:#e86a2a;stroke-width:1.6;fill:none;stroke-dasharray:5 4}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#191919} .ink{fill:#efefef} .sub{fill:#9c9c9c} .line{stroke:#444} .arrow{fill:#8a8a8a}
+      .model{fill:#16273b;stroke:#338ced} .code{fill:#10302a;stroke:#00a888} .human{fill:#3a2216;stroke:#e76624} .store{fill:#262626;stroke:#666}
+      .tag-model{fill:#6aaef5} .tag-code{fill:#3cc9a6} .tag-human{fill:#f0915c}
+      .flow{stroke:#8a8a8a} .loop{stroke:#e76624}
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#e86a2a" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="960" height="520" rx="14"/>
+
+  <!-- You -->
+  <rect class="human" x="28" y="66" width="170" height="92" rx="10" stroke-width="1.5"/>
+  <text class="tag tag-human" x="44" y="88">YOU</text>
+  <text class="h ink" x="44" y="110">The creator</text>
+  <text class="s sub" x="44" y="130">uv run python -m</text>
+  <text class="s sub" x="44" y="147">scout.agent --n 3</text>
+
+  <!-- Agent loop -->
+  <rect class="model" x="262" y="40" width="330" height="236" rx="12" stroke-width="1.5"/>
+  <text class="tag tag-model" x="282" y="64">AGENT LOOP · scout/agent.py</text>
+  <text class="h ink" x="282" y="90">Claude (Sonnet 5.5)</text>
+  <text class="s sub" x="282" y="112">System prompt: audience 60–80, retirees,</text>
+  <text class="s sub" x="282" y="129">senior-only focus, compliance rules</text>
+  <line class="line" x1="282" y1="146" x2="572" y2="146"/>
+  <text class="s ink" x="282" y="168">1. Model asks for a tool</text>
+  <text class="s ink" x="282" y="188">2. Your code runs it, sends the result back</text>
+  <text class="s ink" x="282" y="208">3. Repeat until done (max 10 turns)</text>
+  <text class="s ink" x="282" y="228">4. Answer in a fixed shape (Pydantic</text>
+  <text class="s ink" x="300" y="245">ScoutReport: title, hook, angle, why now…)</text>
+
+  <!-- Tools -->
+  <rect class="model" x="660" y="40" width="272" height="70" rx="10" stroke-width="1.5"/>
+  <text class="tag tag-model" x="676" y="60">ANTHROPIC SERVER</text>
+  <text class="h ink" x="676" y="80">web_search + code_execution</text>
+  <text class="xs sub" x="676" y="98">this week's news · max 10 searches per run</text>
+
+  <rect class="code" x="660" y="124" width="272" height="66" rx="10" stroke-width="1.5"/>
+  <text class="tag tag-code" x="676" y="144">YOUR CODE</text>
+  <text class="h ink" x="676" y="164">get_finance_calendar</text>
+  <text class="xs sub" x="676" y="181">deadlines from data/finance_calendar.json</text>
+
+  <rect class="code" x="660" y="204" width="272" height="72" rx="10" stroke-width="1.5"/>
+  <text class="tag tag-code" x="676" y="224">YOUR CODE · MEMORY</text>
+  <text class="h ink" x="676" y="244">get_past_topics</text>
+  <text class="xs sub" x="676" y="262">last 60 days of topics + your ratings</text>
+
+  <path class="flow" d="M198,112 L256,112" marker-end="url(#a)"/>
+  <path class="flow" d="M592,75 L654,75" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path class="flow" d="M592,157 L654,157" marker-end="url(#a)" marker-start="url(#a)"/>
+  <path class="flow" d="M592,240 L654,240" marker-end="url(#a)" marker-start="url(#a)"/>
+
+  <!-- Outputs -->
+  <rect class="store" x="262" y="330" width="200" height="74" rx="10" stroke-width="1.3"/>
+  <text class="h ink" x="278" y="355">3 topic ideas</text>
+  <text class="xs sub" x="278" y="374">printed + saved to runs/*.json</text>
+  <text class="xs sub" x="278" y="391">cost, tokens, searches</text>
+
+  <rect class="store" x="490" y="330" width="200" height="74" rx="10" stroke-width="1.3"/>
+  <text class="h ink" x="506" y="355">Trace</text>
+  <text class="xs sub" x="506" y="374">traces/*.jsonl: every model call,</text>
+  <text class="xs sub" x="506" y="391">search query and result (Step 3)</text>
+
+  <rect class="store" x="718" y="330" width="214" height="74" rx="10" stroke-width="1.3"/>
+  <text class="h ink" x="734" y="355">Memory (SQLite)</text>
+  <text class="xs sub" x="734" y="374">data/memory.db: topics +</text>
+  <text class="xs sub" x="734" y="391">latest rating per topic (Step 4)</text>
+
+  <path class="flow" d="M362,276 L362,324" marker-end="url(#a)"/>
+  <path class="flow" d="M560,276 L590,324" marker-end="url(#a)"/>
+  <path class="flow" d="M362,404 C362,436 800,436 812,410" marker-end="url(#a)"/>
+  <path class="flow" d="M825,330 L825,282" marker-end="url(#a)"/>
+
+  <!-- Feedback loop -->
+  <rect class="human" x="28" y="330" width="200" height="74" rx="10" stroke-width="1.5"/>
+  <text class="tag tag-human" x="44" y="352">YOU</text>
+  <text class="h ink" x="44" y="373">Rate 👍 / 👎 / 🎬 made</text>
+  <text class="xs sub" x="44" y="391">uv run python -m scout.feedback</text>
+  <path class="loop" d="M128,404 C128,480 760,490 820,408" marker-end="url(#ao)"/>
+  <text class="xs tag-human" x="300" y="478">your ratings teach the next run what you like and what to avoid</text>
+  <path class="flow" d="M113,158 L113,324" marker-end="url(#a)"/>
+  <text class="xs sub" x="120" y="246">read the topics</text>
+</svg>

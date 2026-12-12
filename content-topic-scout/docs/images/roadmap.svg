@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" width="960" height="260" role="img" aria-labelledby="t d">
+  <title id="t">Eight steps, each built on the last</title>
+  <desc id="d">Step 0 setup, 1 baseline, 2 agent loop, 3 tracing, 4 memory, 5 code-check evals, 6 LLM judge, 7 iterate on quality and cost.</desc>
+  <style>
+    .bg{fill:#ffffff} .ink{fill:#191919} .sub{fill:#666666}
+    .build{fill:#e9f2fc;stroke:#257de0} .measure{fill:#e6f7f2;stroke:#00a383} .improve{fill:#fdeee6;stroke:#e86a2a}
+    .n-build{fill:#1f6cc4} .n-measure{fill:#00806a} .n-improve{fill:#c2551c}
+    .flow{stroke:#b0b0b0;stroke-width:1.6}
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+    .n{font-size:12px;font-weight:700;letter-spacing:.04em} .h{font-size:14.5px;font-weight:600} .s{font-size:11.5px} .leg{font-size:12px;font-weight:600}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#191919} .ink{fill:#efefef} .sub{fill:#9c9c9c}
+      .build{fill:#16273b;stroke:#338ced} .measure{fill:#10302a;stroke:#00a888} .improve{fill:#3a2216;stroke:#e76624}
+      .n-build{fill:#6aaef5} .n-measure{fill:#3cc9a6} .n-improve{fill:#f0915c} .flow{stroke:#555}
+    }
+  </style>
+  <rect class="bg" x="0" y="0" width="960" height="260" rx="14"/>
+  <text class="leg n-build" x="30" y="30">■ build the agent</text>
+  <text class="leg n-measure" x="175" y="30">■ measure it</text>
+  <text class="leg n-improve" x="290" y="30">■ improve it</text>
+
+  <line class="flow" x1="232" y1="92" x2="250" y2="92"/><line class="flow" x1="462" y1="92" x2="480" y2="92"/><line class="flow" x1="692" y1="92" x2="710" y2="92"/>
+  <line class="flow" x1="232" y1="198" x2="250" y2="198"/><line class="flow" x1="462" y1="198" x2="480" y2="198"/><line class="flow" x1="692" y1="198" x2="710" y2="198"/>
+  <path class="flow" d="M826,128 C826,150 116,140 116,160" fill="none"/>
+
+  <rect class="build" x="20" y="50" width="212" height="84" rx="10" stroke-width="1.4"/>
+  <text class="n n-build" x="36" y="72">STEP 0</text><text class="h ink" x="36" y="94">Setup</text>
+  <text class="s sub" x="36" y="114">uv, API key, first call (hello.py)</text>
+
+  <rect class="build" x="250" y="50" width="212" height="84" rx="10" stroke-width="1.4"/>
+  <text class="n n-build" x="266" y="72">STEP 1</text><text class="h ink" x="266" y="94">Baseline</text>
+  <text class="s sub" x="266" y="114">one call, structured output</text>
+
+  <rect class="build" x="480" y="50" width="212" height="84" rx="10" stroke-width="1.4"/>
+  <text class="n n-build" x="496" y="72">STEP 2</text><text class="h ink" x="496" y="94">Agent loop</text>
+  <text class="s sub" x="496" y="114">web search + calendar tool</text>
+
+  <rect class="build" x="710" y="50" width="230" height="84" rx="10" stroke-width="1.4"/>
+  <text class="n n-build" x="726" y="72">STEP 3</text><text class="h ink" x="726" y="94">Tracing</text>
+  <text class="s sub" x="726" y="114">every call in a JSONL timeline</text>
+
+  <rect class="build" x="20" y="156" width="212" height="84" rx="10" stroke-width="1.4"/>
+  <text class="n n-build" x="36" y="178">STEP 4</text><text class="h ink" x="36" y="200">Memory</text>
+  <text class="s sub" x="36" y="220">SQLite topics + your ratings</text>
+
+  <rect class="measure" x="250" y="156" width="212" height="84" rx="10" stroke-width="1.4"/>
+  <text class="n n-measure" x="266" y="178">STEP 5</text><text class="h ink" x="266" y="200">Evals v1: code checks</text>
+  <text class="s sub" x="266" y="220">11 rules, fixed scenarios</text>
+
+  <rect class="measure" x="480" y="156" width="212" height="84" rx="10" stroke-width="1.4"/>
+  <text class="n n-measure" x="496" y="178">STEP 6</text><text class="h ink" x="496" y="200">Evals v2: LLM judge</text>
+  <text class="s sub" x="496" y="220">calibrated on your ratings</text>
+
+  <rect class="improve" x="710" y="156" width="230" height="84" rx="10" stroke-width="1.4"/>
+  <text class="n n-improve" x="726" y="178">STEP 7</text><text class="h ink" x="726" y="200">Iterate</text>
+  <text class="s sub" x="726" y="220">one change at a time, measured</text>
+</svg>
