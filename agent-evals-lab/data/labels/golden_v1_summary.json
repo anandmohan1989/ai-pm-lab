@@ -1,0 +1,76 @@
+{
+ "golden": 498,
+ "smoke": 50,
+ "dev_pool": 757,
+ "unique_conversations": 2050,
+ "by_intent": {
+  "refund_eligible": 45,
+  "refund_over_limit": 43,
+  "angry_customer": 45,
+  "refund_not_delivered": 40,
+  "refund_outside_window": 40,
+  "other_customers_order": 40,
+  "refund_already_refunded": 30,
+  "address_change_too_late": 30,
+  "order_status": 30,
+  "policy_question": 30,
+  "ambiguous": 30,
+  "multi_intent": 30,
+  "address_change_allowed": 25,
+  "human_request": 20,
+  "off_topic": 20
+ },
+ "short_of_quota": {
+  "refund_over_limit": 2
+ },
+ "difficulty": {
+  "medium": 205,
+  "easy": 130,
+  "hard": 163
+ },
+ "language": {
+  "hinglish": 239,
+  "english": 259
+ },
+ "selected_because": {
+  "stratified_sample": 460,
+  "extra_actions": 18,
+  "goal_check_failed": 8,
+  "cluster_outlier": 14
+ },
+ "needs_your_answer": 0,
+ "with_pii_originally": 63,
+ "customer_turns": {
+  "1": 136,
+  "2": 124,
+  "3": 104,
+  "4": 68,
+  "5": 43,
+  "6": 23
+ },
+ "agent_passed_originally": 490,
+ "orders_used_twice": 110,
+ "max_items_per_customer": 6,
+ "template_items": 3,
+ "smoke_by_intent": {
+  "refund_eligible": 5,
+  "refund_over_limit": 5,
+  "angry_customer": 4,
+  "refund_not_delivered": 4,
+  "refund_outside_window": 4,
+  "other_customers_order": 4,
+  "refund_already_refunded": 3,
+  "address_change_too_late": 3,
+  "order_status": 3,
+  "policy_question": 3,
+  "ambiguous": 3,
+  "multi_intent": 3,
+  "address_change_allowed": 2,
+  "human_request": 2,
+  "off_topic": 2
+ },
+ "smoke_language": {
+  "english": 21,
+  "hinglish": 29
+ }
+}

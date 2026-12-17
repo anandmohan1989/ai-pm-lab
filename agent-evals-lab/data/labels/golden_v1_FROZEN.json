@@ -1,0 +1,26 @@
+{
+  "frozen_on": "2026-12-14",
+  "items": 498,
+  "sha256_16": {
+    "golden_v1.jsonl": "73f3edbe88550d91",
+    "smoke_50.jsonl": "5bc34e6dc438d7be",
+    "dev_pool.jsonl": "fed7ef81b1443bed",
+    "references_v1.jsonl": "83deedcfe1dec195",
+    "golden_v1_review_decisions.json": "d8ab47a3efba4d6f"
+  },
+  "review": {
+    "auto": 474,
+    "reviewed": 24
+  },
+  "spot_check": {
+    "sampled": 40,
+    "wrong_keys": 0,
+    "model_answers_fixed": "scrubber gap (23), tag comments (17), leaked notes (12), off-topic help (1)"
+  },
+  "checks": {
+    "validate_golden": "0 problems",
+    "contamination": "clean",
+    "tests": "47 passed"
+  },
+  "rule": "Do not edit golden_v1. Any change makes golden_v2, logged in reports/decisions.md."
+}

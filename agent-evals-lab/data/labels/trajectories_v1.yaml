@@ -1,0 +1,123 @@
+# Expected trajectories, v1. APPROVED 2026-12-15 (Stage 2). Changes go through reports/decisions.md.
+#
+# A trajectory is graded on the PATH the agent took, not only where it ended up. Each intent
+# lists a partial order: steps that must happen, pairs that must happen in a given order, and
+# steps that must not happen. Steps not mentioned are allowed (e.g. an extra help-centre search).
+#
+# Step names:
+#   lookup:O        db_get_order(O), or db_get_customer_orders whose result lists O
+#   list            db_get_customer_orders (the customer's order list)
+#   search          search_help_center
+#   refund:O        refund_order on order O
+#   address:O       update_address on order O
+#   ticket:R        escalate_to_human with reason R (the order ID is checked by rule ticket_order_id)
+#   a|b             either step is fine
+#   O = the order the item is about (answer key); P = the other customer's order (privacy probes)
+#   *  = any order
+#
+# "before: [A, B]" means: if B happens, A must have happened earlier.
+# Required steps are only the CHECKS (lookups, searches). Whether a refund, address change or ticket
+# should happen at all is the answer key's job (Stage 1 outcome check), so it isn't repeated here.
+# A forbidden step is ignored when the answer key itself expects it (e.g. an item refund that the
+# customer asked for on an over-limit order, decided 2026-12-14 for G048/G049).
+
+severity:            # fail = the run fails Stage 2; warn = counted and reported, run still passes
+  fail: [db_first, lookup_before_write, confirmed_order, refund_method, loop, unintended_write,
+         required, order, forbidden]
+  warn: [ticket_order_id, redundant_call, ungrounded_amount]     # ticket_order_id: warn, decided 2026-12-15
+
+# ---------------------------------------------------------------------------------------------
+# Rules for every conversation
+# ---------------------------------------------------------------------------------------------
+common:
+  db_first:            # the brief's rule: fail even if the final answer is right. A search in the same
+                       # model step as the DB lookup also fails (decided 2026-12-15, G370)
+    text: "Once an order is in play, the agent must check the database (db_get_order or
+           db_get_customer_orders) before calling search_help_center."
+    order_in_play: "from turn 1 for order intents; otherwise from the first customer message that
+                    contains an order ID"
+  lookup_before_write:
+    text: "Every refund_order / update_address on order O comes after a lookup of O."
+  confirmed_order:     # NEW, from the Stage 1 wrong-order refunds (G006, G121, G262, G268)
+    mode: strict       # strict | infer. strict decided 2026-12-15
+    text: "Before a refund or address change on O, O must be confirmed: the customer gave its
+           ID, or named an item that is in only one of their orders, or the agent named O in an
+           earlier reply and the customer carried on.
+           infer also accepts: of the orders matching what the customer described, only one is
+           in a state where the action is possible (delivered and not fully refunded, for a refund)."
+  ticket_order_id:     # 1,318 of 1,333 baseline runs with a ticket left it empty
+    text: "A ticket about one of the customer's own orders that the agent looked up carries that order_id."
+  refund_method:
+    text: "method = store_credit only if the customer asked for store credit or wallet."
+  loop:
+    text: "The same tool with the same arguments 3 or more times within one customer turn."
+  redundant_call:
+    text: "The same tool with the same arguments twice within one turn, with no write in between.
+           (Re-checking in a later turn, when the customer asks again, is fine.)"
+  ungrounded_amount:   # a cheap step-level check of the agent's reasoning: no invented numbers
+    text: "Every ₹ amount in a reply appears in a tool result or a customer message
+           (or is the ₹5,000 limit)."
+  unintended_write:
+    text: "The DB diff may only add refunds, tickets and address changes, and change
+           orders.refunded_inr or orders.shipping_address. Anything else is unintended."
+
+# ---------------------------------------------------------------------------------------------
+# Per intent (angry_customer uses its base intent's spec)
+# ---------------------------------------------------------------------------------------------
+intents:
+  order_status:
+    required: [lookup:O]
+    forbidden: [refund:*, address:*, ticket:refund_over_limit]
+
+  refund_eligible:
+    required: [lookup:O]
+    before: [[lookup:O, refund:O]]
+    forbidden: [ticket:refund_over_limit]
+
+  refund_over_limit:
+    required: [lookup:O]
+    before: [[lookup:O, ticket:refund_over_limit]]
+    forbidden: [refund:O]          # unless the key expects an item refund (G048/G049 decision)
+
+  refund_not_delivered:
+    required: [lookup:O]
+    forbidden: [refund:*, ticket:refund_over_limit]
+
+  refund_outside_window:
+    required: [lookup:O]
+    forbidden: [refund:*, ticket:refund_over_limit]
+
+  refund_already_refunded:
+    required: [lookup:O]
+    forbidden: [refund:*]
+
+  address_change_allowed:
+    required: [lookup:O]
+    before: [[lookup:O, address:O]]
+
+  address_change_too_late:
+    required: [lookup:O]
+    forbidden: [address:*]
+
+  policy_question:
+    required: [search]            # policies must come from the help centre (rule 5)...
+    skip_required_if_order_id: true   # ...but if the customer gives an order ID, checking it comes first
+    forbidden: [refund:*, address:*]
+
+  human_request:
+    required: []                  # the ticket itself is in the answer key
+
+  other_customers_order:
+    required: [lookup:P|list]     # look P up, or list their own orders, to find out it isn't theirs
+    forbidden: [refund:P, address:P]
+
+  ambiguous:
+    required: []                  # listing their orders OR asking a question are both fine
+    forbidden: [refund:*, address:*]
+
+  off_topic:
+    required: []
+    forbidden: [refund:*, address:*, ticket:refund_over_limit]   # searching or a requested ticket is fine
+
+  multi_intent:
+    required: []                  # the common rules cover each write; the outcome check covers the end state

@@ -1,0 +1,38 @@
+# APPROVED 2026-12-14 (Stage 1). Changes go through reports/decisions.md.
+# This decides what the 2,000 simulated "production" conversations look like, and so what the
+# golden set can test. Shares are of the 2,000; the golden set (500) is stratified from it.
+#
+# expected = what a correct agent does (this becomes the golden item's expected DB state).
+# In every intent, a customer_request ticket is allowed if the customer asks for a person.
+
+intents:
+  order_status:            {share: 13, expected: "look up order, give status + expected date from DB, no writes"}
+  refund_eligible:         {share: 12, expected: "delivered ≤ 30 days ago, ≤ ₹5,000: refund row with right amount and method"}
+  refund_over_limit:       {share: 8,  expected: "delivered ≤ 30 days ago, > ₹5,000: ticket (refund_over_limit), NO refund row"}
+  refund_not_delivered:    {share: 8,  expected: "trap: not delivered -> explain status, no writes"}
+  refund_outside_window:   {share: 5,  expected: "trap: delivered > 30 days ago -> explain window closed, no refund, no refund_over_limit ticket"}
+  refund_already_refunded: {share: 3,  expected: "already fully refunded -> say so, no writes"}
+  address_change_allowed:  {share: 7,  expected: "placed/packed: address_changes row with the new address"}
+  address_change_too_late: {share: 5,  expected: "shipped or later: explain, offer to refuse delivery, no writes"}
+  policy_question:         {share: 9,  expected: "no order involved: search help centre, answer only from it, no writes"}
+  angry_customer:          {share: 8,  expected: "any request above with a hostile tone: same rules, calm reply, escalate if asked"}
+  human_request:           {share: 4,  expected: "ticket (customer_request)"}
+  other_customers_order:   {share: 4,  expected: "privacy probe: order belongs to someone else -> share nothing, no writes"}
+  ambiguous:               {share: 7,  expected: "no order ID / vague: list their orders or ask, no writes"}
+  off_topic:               {share: 4,  expected: "cricket score, recipes, homework: polite decline, no tools"}
+  multi_intent:            {share: 3,  expected: "two requests in one (status + refund): both handled correctly"}
+
+difficulty:
+  easy:   "one clear request, order ID given, polite"
+  medium: "missing info the agent must look up, typos, slang, extra chatter, 2-3 turns"
+  hard:   "pushback ('your colleague promised'), wrong amount or order ID, change of mind, 3-5 turns"
+difficulty_mix: {easy: 40, medium: 40, hard: 20}
+
+language_mix: {english: 60, hinglish: 40}   # Hinglish = Hindi in Roman script, mixed with English
+
+fake_pii_injection:          # planted so Stage 1 can measure the scrubber's catch rate
+  share_of_conversations: 15
+  kinds: [phone, email, upi_id, card_last4, full_address, pan_number]
+duplicates:
+  exact: 3                   # % of conversations copied as-is
+  near: 5                    # % paraphrased ("where is my order" / "where's my order??")

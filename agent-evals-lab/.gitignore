@@ -1,0 +1,27 @@
+# Secrets
+.env
+
+# Run outputs (timestamped, regenerable)
+runs/*
+!runs/.gitkeep
+
+# Built world database (rebuilt by scripts/setup.sh, deterministic)
+data/world/*.sqlite
+
+# Large synthetic logs
+data/raw/*
+!data/raw/.gitkeep
+
+# Caches
+.venv/
+__pycache__/
+*.py[oc]
+.pytest_cache/
+.eval_cache/
+.DS_Store
+
+# downloaded models (Stage 1 similarity model, ~240 MB)
+.cache/
+
+# Working brief for Claude Code (kept local)
+CLAUDE.md

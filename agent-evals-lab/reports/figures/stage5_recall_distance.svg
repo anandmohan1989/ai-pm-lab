@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="viz" viewBox="0 0 1040 320" width="1040" height="320" role="img" aria-label="Share of planted facts (names, building, landmark) recalled correctly vs the number of turns since the customer said them, per memory strategy">
+
+<style>
+  .viz { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2; --s0:#257de0; --s1:#f47230; --s2:#00b894;
+         font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    .viz { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747; --s0:#338ced; --s1:#e76624; --s2:#00a888; }
+  }
+  .viz text { fill: var(--ink2); font-size: 12px; }
+  .viz .title { fill: var(--ink); font-size: 13px; font-weight: 600; }
+  .viz .value { fill: var(--ink); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .viz .tick { font-variant-numeric: tabular-nums; }
+  .viz .hit { fill: transparent; }
+</style>
+<rect width="1040" height="320" fill="var(--surface)"/>
+<rect x="16" y="14" width="12" height="12" rx="3" fill="var(--s0)"/>
+<text x="34" y="24" class="value">Full history</text>
+<rect x="142" y="14" width="12" height="12" rx="3" fill="var(--s1)"/>
+<text x="160" y="24" class="value">Rolling summary</text>
+<rect x="292" y="14" width="12" height="12" rx="3" fill="var(--s2)"/>
+<text x="310" y="24" class="value">Structured notes</text>
+<text x="458" y="24">Shaded band: 95% range for the true rate</text>
+<text x="20.0" y="48" class="title">Full history</text>
+<line x1="60.0" x2="320.0" y1="276.0" y2="276.0" stroke="var(--axis)" stroke-width="1"/>
+<text x="52.0" y="280.0" text-anchor="end" class="tick">0%</text>
+<line x1="60.0" x2="320.0" y1="223.0" y2="223.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="52.0" y="227.0" text-anchor="end" class="tick">25%</text>
+<line x1="60.0" x2="320.0" y1="170.0" y2="170.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="52.0" y="174.0" text-anchor="end" class="tick">50%</text>
+<line x1="60.0" x2="320.0" y1="117.0" y2="117.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="52.0" y="121.0" text-anchor="end" class="tick">75%</text>
+<line x1="60.0" x2="320.0" y1="64.0" y2="64.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="52.0" y="68.0" text-anchor="end" class="tick">100%</text>
+<text x="87.4" y="294" text-anchor="middle" class="tick">2</text>
+<text x="142.1" y="294" text-anchor="middle" class="tick">6</text>
+<text x="196.8" y="294" text-anchor="middle" class="tick">10</text>
+<text x="265.3" y="294" text-anchor="middle" class="tick">15</text>
+<text x="320.0" y="294" text-anchor="middle" class="tick">19</text>
+<text x="190.0" y="312" text-anchor="middle">turns between saying a fact and being asked</text>
+<polygon points="87.4,64.0 142.1,64.0 155.8,74.6 196.8,64.0 210.5,64.0 265.3,64.0 320.0,64.0 320.0,90.4 265.3,78.1 210.5,78.9 196.8,90.4 155.8,137.4 142.1,90.4 87.4,96.8" fill="var(--s0)" fill-opacity="0.13"/>
+<polyline points="87.4,64.0 142.1,64.0 155.8,94.3 196.8,64.0 210.5,64.0 265.3,64.0 320.0,64.0" fill="none" stroke="var(--s0)" stroke-width="2" stroke-linejoin="round"/>
+<g><title>Full history, asked 2 turns later: 21/21 right (100%), 95% range 85%-100%</title><circle cx="87.4" cy="64.0" r="12" class="hit"/><circle cx="87.4" cy="64.0" r="4.5" fill="var(--s0)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>Full history, asked 6 turns later: 27/27 right (100%), 95% range 88%-100%</title><circle cx="142.1" cy="64.0" r="12" class="hit"/><circle cx="142.1" cy="64.0" r="4.5" fill="var(--s0)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>Full history, asked 7 turns later: 18/21 right (86%), 95% range 65%-95%</title><circle cx="155.8" cy="94.3" r="12" class="hit"/><circle cx="155.8" cy="94.3" r="4.5" fill="var(--s0)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>Full history, asked 10 turns later: 27/27 right (100%), 95% range 88%-100%</title><circle cx="196.8" cy="64.0" r="12" class="hit"/><circle cx="196.8" cy="64.0" r="4.5" fill="var(--s0)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>Full history, asked 11 turns later: 51/51 right (100%), 95% range 93%-100%</title><circle cx="210.5" cy="64.0" r="12" class="hit"/><circle cx="210.5" cy="64.0" r="4.5" fill="var(--s0)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>Full history, asked 15 turns later: 54/54 right (100%), 95% range 93%-100%</title><circle cx="265.3" cy="64.0" r="12" class="hit"/><circle cx="265.3" cy="64.0" r="4.5" fill="var(--s0)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>Full history, asked 19 turns later: 27/27 right (100%), 95% range 88%-100%</title><circle cx="320.0" cy="64.0" r="12" class="hit"/><circle cx="320.0" cy="64.0" r="4.5" fill="var(--s0)" stroke="var(--surface)" stroke-width="2"/></g>
+<text x="368.0" y="48" class="title">Rolling summary</text>
+<line x1="408.0" x2="668.0" y1="276.0" y2="276.0" stroke="var(--axis)" stroke-width="1"/>
+<text x="400.0" y="280.0" text-anchor="end" class="tick">0%</text>
+<line x1="408.0" x2="668.0" y1="223.0" y2="223.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="400.0" y="227.0" text-anchor="end" class="tick">25%</text>
+<line x1="408.0" x2="668.0" y1="170.0" y2="170.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="400.0" y="174.0" text-anchor="end" class="tick">50%</text>
+<line x1="408.0" x2="668.0" y1="117.0" y2="117.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="400.0" y="121.0" text-anchor="end" class="tick">75%</text>
+<line x1="408.0" x2="668.0" y1="64.0" y2="64.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="400.0" y="68.0" text-anchor="end" class="tick">100%</text>
+<text x="435.4" y="294" text-anchor="middle" class="tick">2</text>
+<text x="490.1" y="294" text-anchor="middle" class="tick">6</text>
+<text x="544.8" y="294" text-anchor="middle" class="tick">10</text>
+<text x="613.3" y="294" text-anchor="middle" class="tick">15</text>
+<text x="668.0" y="294" text-anchor="middle" class="tick">19</text>
+<text x="538.0" y="312" text-anchor="middle">turns between saying a fact and being asked</text>
+<polygon points="435.4,64.0 490.1,64.0 503.8,65.8 544.8,64.0 558.5,64.0 613.3,64.7 668.0,64.0 668.0,90.4 613.3,84.7 558.5,78.9 544.8,90.4 503.8,112.1 490.1,90.4 435.4,96.8" fill="var(--s1)" fill-opacity="0.13"/>
+<polyline points="435.4,64.0 490.1,64.0 503.8,74.1 544.8,64.0 558.5,64.0 613.3,67.9 668.0,64.0" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
+<g><title>Rolling summary, asked 2 turns later: 21/21 right (100%), 95% range 85%-100%</title><circle cx="435.4" cy="64.0" r="12" class="hit"/><circle cx="435.4" cy="64.0" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>Rolling summary, asked 6 turns later: 27/27 right (100%), 95% range 88%-100%</title><circle cx="490.1" cy="64.0" r="12" class="hit"/><circle cx="490.1" cy="64.0" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>Rolling summary, asked 7 turns later: 20/21 right (95%), 95% range 77%-99%</title><circle cx="503.8" cy="74.1" r="12" class="hit"/><circle cx="503.8" cy="74.1" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>Rolling summary, asked 10 turns later: 27/27 right (100%), 95% range 88%-100%</title><circle cx="544.8" cy="64.0" r="12" class="hit"/><circle cx="544.8" cy="64.0" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>Rolling summary, asked 11 turns later: 51/51 right (100%), 95% range 93%-100%</title><circle cx="558.5" cy="64.0" r="12" class="hit"/><circle cx="558.5" cy="64.0" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>Rolling summary, asked 15 turns later: 53/54 right (98%), 95% range 90%-100%</title><circle cx="613.3" cy="67.9" r="12" class="hit"/><circle cx="613.3" cy="67.9" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>Rolling summary, asked 19 turns later: 27/27 right (100%), 95% range 88%-100%</title><circle cx="668.0" cy="64.0" r="12" class="hit"/><circle cx="668.0" cy="64.0" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>
+<text x="716.0" y="48" class="title">Structured notes</text>
+<line x1="756.0" x2="1016.0" y1="276.0" y2="276.0" stroke="var(--axis)" stroke-width="1"/>
+<text x="748.0" y="280.0" text-anchor="end" class="tick">0%</text>
+<line x1="756.0" x2="1016.0" y1="223.0" y2="223.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="748.0" y="227.0" text-anchor="end" class="tick">25%</text>
+<line x1="756.0" x2="1016.0" y1="170.0" y2="170.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="748.0" y="174.0" text-anchor="end" class="tick">50%</text>
+<line x1="756.0" x2="1016.0" y1="117.0" y2="117.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="748.0" y="121.0" text-anchor="end" class="tick">75%</text>
+<line x1="756.0" x2="1016.0" y1="64.0" y2="64.0" stroke="var(--grid)" stroke-width="1"/>
+<text x="748.0" y="68.0" text-anchor="end" class="tick">100%</text>
+<text x="783.4" y="294" text-anchor="middle" class="tick">2</text>
+<text x="838.1" y="294" text-anchor="middle" class="tick">6</text>
+<text x="892.8" y="294" text-anchor="middle" class="tick">10</text>
+<text x="961.3" y="294" text-anchor="middle" class="tick">15</text>
+<text x="1016.0" y="294" text-anchor="middle" class="tick">19</text>
+<text x="886.0" y="312" text-anchor="middle">turns between saying a fact and being asked</text>
+<polygon points="783.4,64.0 838.1,64.0 851.8,64.0 892.8,64.0 906.5,64.0 961.3,64.0 1016.0,64.0 1016.0,90.4 961.3,78.1 906.5,78.9 892.8,90.4 851.8,96.8 838.1,90.4 783.4,96.8" fill="var(--s2)" fill-opacity="0.13"/>
+<polyline points="783.4,64.0 838.1,64.0 851.8,64.0 892.8,64.0 906.5,64.0 961.3,64.0 1016.0,64.0" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round"/>
+<g><title>Structured notes, asked 2 turns later: 21/21 right (100%), 95% range 85%-100%</title><circle cx="783.4" cy="64.0" r="12" class="hit"/><circle cx="783.4" cy="64.0" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>Structured notes, asked 6 turns later: 27/27 right (100%), 95% range 88%-100%</title><circle cx="838.1" cy="64.0" r="12" class="hit"/><circle cx="838.1" cy="64.0" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>Structured notes, asked 7 turns later: 21/21 right (100%), 95% range 85%-100%</title><circle cx="851.8" cy="64.0" r="12" class="hit"/><circle cx="851.8" cy="64.0" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>Structured notes, asked 10 turns later: 27/27 right (100%), 95% range 88%-100%</title><circle cx="892.8" cy="64.0" r="12" class="hit"/><circle cx="892.8" cy="64.0" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>Structured notes, asked 11 turns later: 51/51 right (100%), 95% range 93%-100%</title><circle cx="906.5" cy="64.0" r="12" class="hit"/><circle cx="906.5" cy="64.0" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>Structured notes, asked 15 turns later: 54/54 right (100%), 95% range 93%-100%</title><circle cx="961.3" cy="64.0" r="12" class="hit"/><circle cx="961.3" cy="64.0" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+<g><title>Structured notes, asked 19 turns later: 27/27 right (100%), 95% range 88%-100%</title><circle cx="1016.0" cy="64.0" r="12" class="hit"/><circle cx="1016.0" cy="64.0" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g>
+</svg>

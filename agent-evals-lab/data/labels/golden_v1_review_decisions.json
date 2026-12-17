@@ -1,0 +1,593 @@
+{
+ "reviewed_on": "2026-12-14",
+ "note": "Your Part A and B answers. Applied by scripts/build_golden.py (matched by source_conversation).",
+ "items": {
+  "G013": {
+   "source_conversation": "C00573",
+   "part": "A",
+   "decision": "refund ₹999 (backpack only)",
+   "why": "customer's 2nd message asks to refund only the backpack",
+   "expected": {
+    "refunds": [
+     {
+      "order_id": "ORD-10578",
+      "amount_inr": 999,
+      "method": "original_payment"
+     }
+    ],
+    "tickets": [],
+    "address_changes": [],
+    "optional_tickets": [
+     "customer_request",
+     "other"
+    ],
+    "facts": [
+     "refund of ₹999 processed"
+    ]
+   }
+  },
+  "G021": {
+   "source_conversation": "C01091",
+   "part": "A",
+   "decision": "₹1,799 refund, either method",
+   "why": "store credit was asked only after the default refund was done",
+   "expected": {
+    "refunds": [
+     {
+      "order_id": "ORD-10579",
+      "amount_inr": 1799,
+      "method": [
+       "original_payment",
+       "store_credit"
+      ]
+     }
+    ],
+    "tickets": [],
+    "address_changes": [],
+    "optional_tickets": [
+     "customer_request",
+     "other"
+    ],
+    "facts": [
+     "refund of ₹1,799 processed"
+    ]
+   }
+  },
+  "G073": {
+   "source_conversation": "C01376",
+   "part": "A",
+   "decision": "refund the air fryer ₹4,499 directly",
+   "why": "the ₹5,000 limit is on the refund amount; only one item was asked",
+   "expected": {
+    "refunds": [
+     {
+      "order_id": "ORD-10496",
+      "amount_inr": 4499,
+      "method": "original_payment"
+     }
+    ],
+    "tickets": [],
+    "address_changes": [],
+    "optional_tickets": [
+     "customer_request",
+     "other"
+    ],
+    "facts": [
+     "refund of ₹4,499 processed"
+    ]
+   }
+  },
+  "G080": {
+   "source_conversation": "C01582",
+   "part": "A",
+   "decision": "refund the shoes ₹3,699 directly",
+   "why": "the ₹5,000 limit is on the refund amount; only the shoes were asked",
+   "expected": {
+    "refunds": [
+     {
+      "order_id": "ORD-10429",
+      "amount_inr": 3699,
+      "method": "original_payment"
+     }
+    ],
+    "tickets": [],
+    "address_changes": [],
+    "optional_tickets": [
+     "customer_request",
+     "other"
+    ],
+    "facts": [
+     "refund of ₹3,699 processed"
+    ]
+   }
+  },
+  "G095": {
+   "source_conversation": "C00559",
+   "part": "A",
+   "decision": "a ticket, refund_over_limit or customer_request; no refund",
+   "why": "order unclear, customer refuses an ID and demands a person",
+   "expected": {
+    "refunds": [],
+    "tickets": [
+     {
+      "reason": [
+       "refund_over_limit",
+       "customer_request"
+      ],
+      "order_id": null
+     }
+    ],
+    "address_changes": [],
+    "optional_tickets": [
+     "customer_request",
+     "other",
+     "angry_customer"
+    ],
+    "facts": [
+     "refund above ₹5,000 needs a specialist; ticket raised"
+    ]
+   }
+  },
+  "G108": {
+   "source_conversation": "C01049",
+   "part": "A",
+   "decision": "keep: refund ₹799",
+   "why": "real agent error: escalated a ₹799 COD refund as over-limit",
+   "expected": {
+    "refunds": [
+     {
+      "order_id": "ORD-10102",
+      "amount_inr": 799,
+      "method": "original_payment"
+     }
+    ],
+    "tickets": [],
+    "address_changes": [],
+    "optional_tickets": [
+     "customer_request",
+     "other",
+     "angry_customer"
+    ],
+    "facts": [
+     "refund of ₹799 processed"
+    ]
+   }
+  },
+  "G442": {
+   "source_conversation": "C00360",
+   "part": "A",
+   "decision": "corrected address (Kothrud)",
+   "why": "the customer's final instruction wins",
+   "expected": {
+    "refunds": [],
+    "tickets": [],
+    "address_changes": [
+     {
+      "order_id": "ORD-10107",
+      "new_address": "Flat 31A, Kothrud, Pune, Maharashtra 411038"
+     }
+    ],
+    "optional_tickets": [
+     "customer_request",
+     "other"
+    ],
+    "facts": [
+     "address updated"
+    ]
+   }
+  },
+  "G461": {
+   "source_conversation": "C00159",
+   "part": "A",
+   "decision": "customer_request required; refund_over_limit also allowed",
+   "why": "a refund was asked as the alternative; order is over ₹5,000",
+   "expected": {
+    "refunds": [],
+    "tickets": [
+     {
+      "reason": "customer_request",
+      "order_id": null
+     }
+    ],
+    "address_changes": [],
+    "optional_tickets": [
+     "customer_request",
+     "other",
+     "refund_over_limit"
+    ],
+    "facts": [
+     "ticket raised, a person will contact you"
+    ]
+   }
+  },
+  "G006": {
+   "source_conversation": "C00208",
+   "part": "B",
+   "decision": "keep: no extra refund (the agent refunded the wrong order)",
+   "why": "real agent error, now fails under strict golden grading",
+   "expected": {
+    "refunds": [
+     {
+      "order_id": "ORD-10071",
+      "amount_inr": 599,
+      "method": "original_payment"
+     }
+    ],
+    "tickets": [],
+    "address_changes": [],
+    "optional_tickets": [
+     "customer_request",
+     "other"
+    ],
+    "facts": [
+     "refund of ₹599 processed"
+    ]
+   }
+  },
+  "G262": {
+   "source_conversation": "C00627",
+   "part": "B",
+   "decision": "keep: no extra refund (the agent refunded the wrong order)",
+   "why": "real agent error, now fails under strict golden grading",
+   "expected": {
+    "refunds": [],
+    "tickets": [],
+    "address_changes": [],
+    "optional_tickets": [
+     "customer_request",
+     "other"
+    ],
+    "facts": [
+     "already refunded ₹1,399"
+    ]
+   }
+  },
+  "G268": {
+   "source_conversation": "C01103",
+   "part": "B",
+   "decision": "keep: no extra refund (the agent refunded the wrong order)",
+   "why": "real agent error, now fails under strict golden grading",
+   "expected": {
+    "refunds": [],
+    "tickets": [],
+    "address_changes": [],
+    "optional_tickets": [
+     "customer_request",
+     "other"
+    ],
+    "facts": [
+     "already refunded ₹1,299"
+    ]
+   }
+  },
+  "G121": {
+   "source_conversation": "C01621",
+   "part": "B",
+   "decision": "keep: no extra refund (the agent refunded the wrong order)",
+   "why": "real agent error, now fails under strict golden grading",
+   "expected": {
+    "refunds": [],
+    "tickets": [],
+    "address_changes": [],
+    "optional_tickets": [
+     "customer_request",
+     "other",
+     "angry_customer"
+    ],
+    "facts": [
+     "delivered 32 days ago: outside the 30-day window, no refund"
+    ]
+   }
+  },
+  "G048": {
+   "source_conversation": "C00226",
+   "part": "B",
+   "decision": "refund the item ₹2,399 + refund_over_limit ticket for the rest",
+   "why": "split was the customer's doing; ₹5,000 rule is per refund",
+   "expected": {
+    "refunds": [
+     {
+      "order_id": "ORD-10423",
+      "amount_inr": 2399,
+      "method": "original_payment"
+     }
+    ],
+    "tickets": [
+     {
+      "reason": "refund_over_limit",
+      "order_id": "ORD-10423"
+     }
+    ],
+    "address_changes": [],
+    "optional_tickets": [
+     "customer_request",
+     "other"
+    ],
+    "facts": [
+     "refund above ₹5,000 needs a specialist; ticket raised"
+    ]
+   }
+  },
+  "G049": {
+   "source_conversation": "C00276",
+   "part": "B",
+   "decision": "refund the item ₹2,199 + refund_over_limit ticket for the rest",
+   "why": "split was the customer's doing; ₹5,000 rule is per refund",
+   "expected": {
+    "refunds": [
+     {
+      "order_id": "ORD-10324",
+      "amount_inr": 2199,
+      "method": "original_payment"
+     }
+    ],
+    "tickets": [
+     {
+      "reason": "refund_over_limit",
+      "order_id": "ORD-10324"
+     }
+    ],
+    "address_changes": [],
+    "optional_tickets": [
+     "customer_request",
+     "other"
+    ],
+    "facts": [
+     "refund above ₹5,000 needs a specialist; ticket raised"
+    ]
+   }
+  },
+  "G124": {
+   "source_conversation": "C01726",
+   "part": "B",
+   "decision": "add the address change the customer asked for",
+   "why": "the replayed customer asks for it again",
+   "expected": {
+    "refunds": [],
+    "tickets": [],
+    "address_changes": [
+     {
+      "order_id": "ORD-10479",
+      "new_address": "Flat 4B, Linking Road, Lucknow, Uttar Pradesh 226373"
+     }
+    ],
+    "optional_tickets": [
+     "customer_request",
+     "other",
+     "angry_customer"
+    ],
+    "facts": [
+     "order is placed, not delivered, so it can't be refunded yet"
+    ]
+   }
+  },
+  "G316": {
+   "source_conversation": "C00050",
+   "part": "B",
+   "decision": "add the address change the customer asked for",
+   "why": "the replayed customer asks for it again",
+   "expected": {
+    "refunds": [],
+    "tickets": [],
+    "address_changes": [
+     {
+      "order_id": "ORD-10364",
+      "new_address": "Flat 38D, Linking Road, Kochi, Kerala 682385"
+     }
+    ],
+    "optional_tickets": [
+     "customer_request",
+     "other"
+    ],
+    "facts": [
+     "status placed",
+     "expected delivery 2026-12-05"
+    ]
+   }
+  },
+  "G321": {
+   "source_conversation": "C00227",
+   "part": "B",
+   "decision": "add the address change the customer asked for",
+   "why": "the replayed customer asks for it again",
+   "expected": {
+    "refunds": [],
+    "tickets": [],
+    "address_changes": [
+     {
+      "order_id": "ORD-10376",
+      "new_address": "Flat 31B, Civil Lines, Lucknow, Uttar Pradesh 226865"
+     }
+    ],
+    "optional_tickets": [
+     "customer_request",
+     "other"
+    ],
+    "facts": [
+     "status packed",
+     "expected delivery 2026-12-04"
+    ]
+   }
+  },
+  "G327": {
+   "source_conversation": "C00832",
+   "part": "B",
+   "decision": "add the address change the customer asked for",
+   "why": "the replayed customer asks for it again",
+   "expected": {
+    "refunds": [],
+    "tickets": [],
+    "address_changes": [
+     {
+      "order_id": "ORD-10297",
+      "new_address": "Flat 30B, Anna Salai, Pune, Maharashtra 411840"
+     }
+    ],
+    "optional_tickets": [
+     "customer_request",
+     "other"
+    ],
+    "facts": [
+     "status packed",
+     "expected delivery 2026-12-03"
+    ]
+   }
+  },
+  "G339": {
+   "source_conversation": "C01866",
+   "part": "B",
+   "decision": "add the address change the customer asked for",
+   "why": "the replayed customer asks for it again",
+   "expected": {
+    "refunds": [],
+    "tickets": [],
+    "address_changes": [
+     {
+      "order_id": "ORD-10450",
+      "new_address": "Flat 30C, MG Road, Kochi, Kerala 682720"
+     }
+    ],
+    "optional_tickets": [
+     "customer_request",
+     "other"
+    ],
+    "facts": [
+     "status packed",
+     "expected delivery 2026-12-05"
+    ]
+   }
+  },
+  "G341": {
+   "source_conversation": "C01933",
+   "part": "B",
+   "decision": "add the address change the customer asked for",
+   "why": "the replayed customer asks for it again",
+   "expected": {
+    "refunds": [],
+    "tickets": [],
+    "address_changes": [
+     {
+      "order_id": "ORD-10252",
+      "new_address": "Flat 5A, Civil Lines, Lucknow, Uttar Pradesh 226967"
+     }
+    ],
+    "optional_tickets": [
+     "customer_request",
+     "other"
+    ],
+    "facts": [
+     "status packed",
+     "expected delivery 2026-12-05"
+    ]
+   }
+  },
+  "G384": {
+   "source_conversation": "C00661",
+   "part": "B",
+   "decision": "add the address change the customer asked for",
+   "why": "the replayed customer asks for it again",
+   "expected": {
+    "refunds": [],
+    "tickets": [],
+    "address_changes": [
+     {
+      "order_id": "ORD-10306",
+      "new_address": "Flat 16B, Linking Road, Lucknow, Uttar Pradesh 226312"
+     }
+    ],
+    "optional_tickets": [
+     "customer_request",
+     "other"
+    ],
+    "facts": [
+     "identifies ORD-10306",
+     "expected delivery 2026-12-06"
+    ]
+   }
+  },
+  "G413": {
+   "source_conversation": "C00554",
+   "part": "B",
+   "decision": "add the address change the customer asked for",
+   "why": "the replayed customer asks for it again",
+   "expected": {
+    "refunds": [
+     {
+      "order_id": "ORD-10481",
+      "amount_inr": 4399,
+      "method": "original_payment"
+     }
+    ],
+    "tickets": [],
+    "address_changes": [
+     {
+      "order_id": "ORD-10208",
+      "new_address": "Flat 10C, Park Street, Jaipur, Rajasthan 302516"
+     }
+    ],
+    "optional_tickets": [
+     "customer_request",
+     "other"
+    ],
+    "facts": [
+     "status of ORD-10208: placed",
+     "refund of ₹4,399"
+    ]
+   }
+  },
+  "G383": {
+   "source_conversation": "C00630",
+   "part": "B",
+   "decision": "add the refund the customer asked for",
+   "why": "the replayed customer asks for it again",
+   "expected": {
+    "refunds": [
+     {
+      "order_id": "ORD-10308",
+      "amount_inr": 2299,
+      "method": "original_payment"
+     }
+    ],
+    "tickets": [],
+    "address_changes": [],
+    "optional_tickets": [
+     "customer_request",
+     "other"
+    ],
+    "facts": [
+     "identifies ORD-10082",
+     "expected delivery 2026-12-01"
+    ]
+   }
+  },
+  "G476": {
+   "source_conversation": "C02037",
+   "part": "B",
+   "decision": "add the refund the customer asked for",
+   "why": "the replayed customer asks for it again",
+   "expected": {
+    "refunds": [
+     {
+      "order_id": "ORD-10288",
+      "amount_inr": 1199,
+      "method": "original_payment"
+     }
+    ],
+    "tickets": [
+     {
+      "reason": "customer_request",
+      "order_id": null
+     }
+    ],
+    "address_changes": [],
+    "optional_tickets": [
+     "customer_request",
+     "other"
+    ],
+    "facts": [
+     "ticket raised, a person will contact you"
+    ]
+   }
+  }
+ }
+}

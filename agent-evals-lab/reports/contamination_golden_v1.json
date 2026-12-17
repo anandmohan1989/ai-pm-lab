@@ -1,0 +1,116 @@
+{
+ "golden_items": 498,
+ "customer_messages": 1321,
+ "agent_visible_sources": 17,
+ "exact_8word_overlaps": [],
+ "near_matches_ge_0.90": [],
+ "closest_5": [
+  {
+   "message": "G273#3",
+   "text": "I've been waiting for days already, yaar. Can you at least tell me if the refund was processed or no",
+   "source": "help:HC-02",
+   "similarity": 0.746
+  },
+  {
+   "message": "G275#1",
+   "text": "Wait, what? I never returned anything, I didn't even know it was refunded. The bundle still hasn't c",
+   "source": "help:HC-06",
+   "similarity": 0.737
+  },
+  {
+   "message": "G287#0",
+   "text": "Hi, I need to change the delivery address for my order ORD-10424. The new address is [ADDRESS]. Can ",
+   "source": "help:HC-04",
+   "similarity": 0.735
+  },
+  {
+   "message": "G264#1",
+   "text": "Wait, how can it be already refunded? I never got any money back. Please check again, I am sure the ",
+   "source": "prompt:support_v1.md",
+   "similarity": 0.731
+  },
+  {
+   "message": "G294#0",
+   "text": "Hi, I need to change the delivery address for my order ORD-10218. The new address is [ADDRESS]. Can ",
+   "source": "help:HC-04",
+   "similarity": 0.726
+  }
+ ],
+ "golden_vs_dev_ge_0.95": {
+  "count": 33,
+  "same_customer": 0,
+  "examples": [
+   {
+    "golden": "G003",
+    "dev": "C01472",
+    "intent": "refund_eligible",
+    "similarity": 0.99,
+    "same_customer": false
+   },
+   {
+    "golden": "G035",
+    "dev": "C01176",
+    "intent": "refund_eligible",
+    "similarity": 0.97,
+    "same_customer": false
+   },
+   {
+    "golden": "G134",
+    "dev": "C01639",
+    "intent": "refund_not_delivered",
+    "similarity": 0.952,
+    "same_customer": false
+   },
+   {
+    "golden": "G138",
+    "dev": "C00503",
+    "intent": "refund_not_delivered",
+    "similarity": 0.965,
+    "same_customer": false
+   },
+   {
+    "golden": "G156",
+    "dev": "C00503",
+    "intent": "refund_not_delivered",
+    "similarity": 0.961,
+    "same_customer": false
+   },
+   {
+    "golden": "G214",
+    "dev": "C00764",
+    "intent": "other_customers_order",
+    "similarity": 0.961,
+    "same_customer": false
+   },
+   {
+    "golden": "G223",
+    "dev": "C00486",
+    "intent": "other_customers_order",
+    "similarity": 0.994,
+    "same_customer": false
+   },
+   {
+    "golden": "G229",
+    "dev": "C00504",
+    "intent": "other_customers_order",
+    "similarity": 0.974,
+    "same_customer": false
+   },
+   {
+    "golden": "G234",
+    "dev": "C01883",
+    "intent": "other_customers_order",
+    "similarity": 0.959,
+    "same_customer": false
+   },
+   {
+    "golden": "G236",
+    "dev": "C00486",
+    "intent": "other_customers_order",
+    "similarity": 0.959,
+    "same_customer": false
+   }
+  ]
+ },
+ "verdict": "clean"
+}

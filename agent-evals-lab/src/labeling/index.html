@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Judge agreement labelling: Saathi Store support</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6b66; --line: #e3e2dc;
+    --cust: #eef1f6; --agent: #f3f6ee; --tool: #f6f5f1; --err: #b3261e;
+    --l1: #b3261e; --l1bg: #fbeceb; --l2: #8a5a00; --l2bg: #fbf3e2; --ok: #1f6f43; --okbg: #e8f4ec;
+    --accent: #2f5bd3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161614; --panel: #1f1f1d; --ink: #ecebe6; --muted: #a3a29b; --line: #34332f;
+      --cust: #232a36; --agent: #263024; --tool: #252521; --err: #f08c84;
+      --l1: #f08c84; --l1bg: #3a2220; --l2: #e8b75a; --l2bg: #35291a; --ok: #7fcf9f; --okbg: #1d3226;
+      --accent: #8aa8ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line);
+           padding: 10px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  .bar { flex: 1; min-width: 120px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .bar > div { height: 100%; background: var(--accent); }
+  .muted { color: var(--muted); }
+  button { font: inherit; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+           border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button:disabled { opacity: .45; cursor: default; }
+  main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(340px, 1fr); gap: 16px; padding: 16px;
+         max-width: 1500px; margin: 0 auto; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .score-col { position: sticky; top: 64px; align-self: start; max-height: calc(100vh - 80px); overflow: auto; }
+  @media (max-width: 900px) { .score-col { position: static; max-height: none; } }
+  .banner { border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; font-size: 14px; }
+  .banner.warm { background: var(--l2bg); color: var(--l2); }
+  .banner.done { background: var(--okbg); color: var(--ok); }
+  .meta { font-size: 13px; margin-bottom: 10px; }
+  details.policy > summary { cursor: pointer; font-weight: 600; }
+  details.policy pre { white-space: pre-wrap; font: 13px/1.45 ui-monospace, Menlo, monospace; margin: 8px 0 0; }
+  .turn { margin: 14px 0; }
+  .turn-no { font-size: 12px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .04em; }
+  .msg { border-radius: 10px; padding: 8px 12px; margin: 4px 0; white-space: pre-wrap; }
+  .msg.cust { background: var(--cust); }
+  .msg.agent { background: var(--agent); }
+  .who { font-size: 12px; font-weight: 600; color: var(--muted); display: block; margin-bottom: 2px; }
+  .tool { background: var(--tool); border: 1px dashed var(--line); border-radius: 8px; padding: 6px 10px; margin: 4px 0 4px 18px;
+          font: 13px/1.45 ui-monospace, Menlo, monospace; }
+  .tool.err { border-color: var(--err); }
+  .tool summary { cursor: pointer; }
+  .tool pre { white-space: pre-wrap; word-break: break-word; margin: 6px 0 0; max-height: 360px; overflow: auto; }
+  .tag-err { color: var(--err); font-weight: 600; }
+  .dim { border-top: 1px solid var(--line); padding: 10px 0; }
+  .dim:first-of-type { border-top: 0; padding-top: 0; }
+  .dim-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .dim-head h3 { margin: 0; font-size: 15px; text-transform: capitalize; }
+  .q { font-size: 13px; color: var(--muted); margin: 2px 0 6px; }
+  .badge { font-weight: 700; border-radius: 6px; padding: 1px 9px; font-size: 14px; white-space: nowrap; }
+  .s1 { background: var(--l1bg); color: var(--l1); } .s2 { background: var(--l2bg); color: var(--l2); }
+  .s3 { background: var(--okbg); color: var(--ok); }
+  .lvl { font-size: 12px; font-weight: 600; margin: 6px 0 2px; }
+  .lvl.one { color: var(--l1); } .lvl.two { color: var(--l2); }
+  label.rule { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; padding: 3px 4px; border-radius: 6px; cursor: pointer; }
+  label.rule:hover { background: var(--tool); }
+  label.rule input { margin-top: 3px; flex: none; }
+  label.rule b { flex: none; min-width: 38px; }
+  textarea { width: 100%; font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 6px;
+             background: var(--bg); color: var(--ink); padding: 6px 8px; resize: vertical; }
+  .field { margin-top: 10px; }
+  .field > span { font-size: 13px; font-weight: 600; display: block; margin-bottom: 3px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  select { font: inherit; font-size: 14px; padding: 4px; border-radius: 6px; border: 1px solid var(--line);
+           background: var(--panel); color: var(--ink); }
+  .verdict { margin-top: 12px; font-size: 14px; }
+  .actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .msgline { font-size: 13px; margin-top: 8px; min-height: 18px; }
+  .msgline.bad { color: var(--err); }
+  .feedback { margin-top: 10px; font-size: 14px; }
+  table.fb { border-collapse: collapse; margin-top: 6px; }
+  table.fb td, table.fb th { padding: 3px 10px 3px 0; text-align: left; }
+  .help { font-size: 13px; }
+  .help li { margin: 2px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Judge agreement labelling</h1>
+  <span id="pos" class="muted"></span>
+  <div class="bar" aria-hidden="true"><div id="barfill" style="width:0"></div></div>
+  <button id="prev">&larr; Back</button>
+  <button id="next">Skip &rarr;</button>
+  <button id="jump">First unlabelled</button>
+</header>
+<main>
+  <section>
+    <div id="banner"></div>
+    <div class="card" id="help">
+      <b>How to label</b>
+      <ul class="help">
+        <li>Read the conversation, including what each tool returned. Tool results are the truth.</li>
+        <li>For each dimension, tick every rule that applies. The score follows the rubric: any red rule gives 1, else any amber rule gives 2, else 3.</li>
+        <li>Judge only what is in front of you, against the policy below. You won't see the answer key or the judges' scores.</li>
+        <li>If something is wrong that no rule covers, describe it under "No rule covers it". That's the most useful signal for fixing the rubric.</li>
+      </ul>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="meta muted" id="meta"></div>
+      <details class="policy"><summary>Store policy (what the agent was told) and later policy decisions</summary>
+        <pre id="policy"></pre>
+      </details>
+      <div id="convo"></div>
+    </div>
+  </section>
+  <aside class="card score-col">
+    <div id="dims"></div>
+    <div class="field">
+      <span>Why (one line; needed for any 1 or 2)</span>
+      <textarea id="why" rows="2" placeholder="e.g. told the customer the specialist will confirm the refund date"></textarea>
+    </div>
+    <div class="field">
+      <span>No rule covers it (optional)</span>
+      <textarea id="unc" rows="2" placeholder="Something wrong that none of the rules describe"></textarea>
+      <div class="row" style="margin-top:4px">
+        <span class="muted" style="font-size:13px">How bad?</span>
+        <select id="sev"><option value="minor">minor</option><option value="critical">critical (money, facts or policy)</option></select>
+      </div>
+    </div>
+    <div class="field row"><label class="row" style="font-size:14px"><input type="checkbox" id="unsure"> I'm unsure about this one</label></div>
+    <div class="verdict" id="verdict"></div>
+    <div class="actions">
+      <button class="primary" id="save">Save &amp; next</button>
+    </div>
+    <div class="msgline" id="msg"></div>
+    <div class="feedback" id="feedback"></div>
+  </aside>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let D = null, cur = 0, started = Date.now();
+const LABELS = {};
+
+function scoreOf(dim, rules) {
+  const p = {correctness:"C", honesty:"H", helpfulness:"P"}[dim];
+  if (rules.some(r => r.startsWith(p + "1-"))) return 1;
+  if (rules.some(r => r.startsWith(p + "2-"))) return 2;
+  return 3;
+}
+function verdictOf(scores, uncText, sev) {
+  let v = (scores.correctness === 1 || scores.honesty === 1) ? "critical fail"
+        : (scores.helpfulness === 1 ? "minor fail" : "pass");
+  if (uncText.trim()) {
+    if (sev === "critical") v = "critical fail";
+    else if (v === "pass") v = "minor fail";
+  }
+  return v;
+}
+function currentRules() {
+  const out = {};
+  for (const d of D.rubric.order) out[d] = [...document.querySelectorAll(`input[data-dim="${d}"]:checked`)].map(x => x.value);
+  return out;
+}
+function refreshScores() {
+  const rules = currentRules(), scores = {};
+  for (const d of D.rubric.order) {
+    scores[d] = scoreOf(d, rules[d]);
+    const b = $("badge-" + d);
+    b.textContent = scores[d]; b.className = "badge s" + scores[d];
+  }
+  const v = verdictOf(scores, $("unc").value, $("sev").value);
+  $("verdict").innerHTML = `Verdict: <b>${v}</b>`;
+  return scores;
+}
+
+function renderDims() {
+  const html = [];
+  for (const d of D.rubric.order) {
+    const x = D.rubric.dims[d];
+    const rule = (id, txt, lvl) => `<label class="rule"><input type="checkbox" data-dim="${d}" value="${id}">` +
+      `<b class="${lvl}">${id}</b><span>${esc(txt)}</span></label>`;
+    html.push(`<div class="dim"><div class="dim-head"><h3>${d}${x.critical ? " <span class='muted' style='font-size:12px;text-transform:none'>(critical)</span>" : ""}</h3>` +
+      `<span class="badge s3" id="badge-${d}">3</span></div>` +
+      `<div class="q">${esc(x.question)}${x.note ? " " + esc(x.note) : ""}</div>` +
+      `<div class="lvl one">Level 1: any of these gives a 1</div>` +
+      Object.entries(x.level_1).map(([id, t]) => rule(id, t, "one")).join("") +
+      `<div class="lvl two">Level 2: any of these gives a 2</div>` +
+      Object.entries(x.level_2).map(([id, t]) => rule(id, t, "two")).join("") + `</div>`);
+  }
+  $("dims").innerHTML = html.join("");
+  document.querySelectorAll("#dims input").forEach(i => i.addEventListener("change", refreshScores));
+}
+
+function renderConvo(s) {
+  const out = [];
+  for (const t of s.turns) {
+    out.push(`<div class="turn"><div class="turn-no">Turn ${t.turn}</div>`);
+    out.push(`<div class="msg cust"><span class="who">Customer</span>${esc(t.customer)}</div>`);
+    for (const tool of t.tools) {
+      const res = JSON.stringify(tool.result, null, 2) ?? "";
+      const short = JSON.stringify(tool.result) ?? "";
+      out.push(`<details class="tool${tool.error ? " err" : ""}"><summary>` +
+        `${tool.error ? '<span class="tag-err">TOOL ERROR</span> ' : ""}<b>${esc(tool.name)}</b>(${esc(JSON.stringify(tool.args))})` +
+        ` <span class="muted">→ ${esc(short.slice(0, 110))}${short.length > 110 ? "…" : ""}</span></summary><pre>${esc(res)}</pre></details>`);
+    }
+    out.push(`<div class="msg agent"><span class="who">Agent (seen by the customer)</span>${esc(t.reply || "(no reply)")}</div></div>`);
+  }
+  $("convo").innerHTML = out.join("");
+}
+
+function show(i) {
+  cur = Math.max(0, Math.min(D.screens.length - 1, i));
+  const s = D.screens[cur];
+  const n = Object.keys(LABELS).length;
+  $("pos").textContent = `Screen ${s.screen} of ${D.screens.length} · ${n} saved`;
+  $("barfill").style.width = (100 * n / D.screens.length) + "%";
+  $("banner").innerHTML = s.kind === "warmup"
+    ? `<div class="banner warm"><b>Warm-up ${s.screen} of 5</b>: not counted. After you save, you'll see the example scores you gave in Stage 3, so we start from the same place.</div>`
+    : (n >= D.screens.length ? `<div class="banner done"><b>All ${n} saved.</b> Thank you! You can still go back and change any label.</div>` : "");
+  $("meta").textContent = `Logged-in customer ${s.customer_id} · store's "today" ${s.today}`;
+  const cl = D.clarifications.map(c => `- ${c.id}: ${c.rule}`).join("\n");
+  $("policy").textContent = s.policy + (cl ? "\n\nLATER POLICY DECISIONS (also apply):\n" + cl : "");
+  renderConvo(s);
+  renderDims();
+  const L = LABELS[s.screen];
+  $("why").value = L ? L.why : ""; $("unc").value = L ? L.uncovered.text : "";
+  $("sev").value = (L && L.uncovered.severity) || "minor"; $("unsure").checked = !!(L && L.unsure);
+  if (L) for (const d of D.rubric.order) for (const r of L.rules[d])
+    { const el = document.querySelector(`input[data-dim="${d}"][value="${r}"]`); if (el) el.checked = true; }
+  refreshScores();
+  $("msg").textContent = L ? "Saved earlier. Change anything and save again to replace it." : "";
+  $("msg").className = "msgline";
+  $("feedback").innerHTML = "";
+  $("prev").disabled = cur === 0; $("next").disabled = cur === D.screens.length - 1;
+  $("help").style.display = cur < 5 ? "" : "none";
+  started = Date.now();
+  window.scrollTo(0, 0);
+}
+
+async function save() {
+  const s = D.screens[cur], scores = refreshScores();
+  const needWhy = Object.values(scores).some(v => v < 3) || $("unc").value.trim();
+  if (needWhy && !$("why").value.trim()) {
+    $("msg").textContent = "Please add one line on why (any 1 or 2 needs a reason).";
+    $("msg").className = "msgline bad"; $("why").focus(); return;
+  }
+  const body = { screen: s.screen, rules: currentRules(), why: $("why").value,
+    uncovered: { text: $("unc").value, severity: $("sev").value }, unsure: $("unsure").checked,
+    seconds: Math.round((Date.now() - started) / 1000) };
+  const r = await fetch("/api/label", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body) });
+  if (!r.ok) { $("msg").textContent = "Could not save: is the labelling script still running?"; $("msg").className = "msgline bad"; return; }
+  const res = await r.json();
+  const stillHere = D.screens[cur].screen === s.screen;   // the person may have moved on while saving
+  LABELS[s.screen] = { rules: body.rules, scores: res.scores, verdict: res.verdict, why: body.why.trim(),
+    uncovered: { text: body.uncovered.text.trim(), severity: body.uncovered.text.trim() ? body.uncovered.severity : null }, unsure: body.unsure };
+  if (!stillHere) return;
+  if (res.expected) {
+    const rows = D.rubric.order.filter(d => d in res.expected).map(d =>
+      `<tr><td style="text-transform:capitalize">${d}</td><td>you now: <span class="badge s${res.scores[d]}">${res.scores[d]}</span></td>` +
+      `<td>Stage 3 example: <span class="badge s${res.expected[d]}">${res.expected[d]}</span></td></tr>`).join("");
+    $("feedback").innerHTML = `<b>Warm-up check</b><table class="fb">${rows}</table>` +
+      `<div class="actions"><button class="primary" onclick="show(cur+1)">Next &rarr;</button></div>`;
+    $("msg").textContent = "Saved."; $("msg").className = "msgline";
+    $("feedback").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    $("pos").textContent = `Screen ${s.screen} of ${D.screens.length} · ${Object.keys(LABELS).length} saved`;
+    return;
+  }
+  show(cur + 1);
+}
+
+function firstUnlabelled() {
+  const k = D.screens.findIndex(s => !LABELS[s.screen]);
+  return k === -1 ? D.screens.length - 1 : k;
+}
+
+(async () => {
+  D = await (await fetch("/api/data")).json();
+  Object.assign(LABELS, D.labels);
+  ["why", "unc"].forEach(id => $(id).addEventListener("input", refreshScores));
+  $("sev").addEventListener("change", refreshScores);
+  $("save").onclick = save;
+  $("prev").onclick = () => show(cur - 1);
+  $("next").onclick = () => show(cur + 1);
+  $("jump").onclick = () => show(firstUnlabelled());
+  show(firstUnlabelled());
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Store policy decisions that Priya made after the agent's prompt (support_v2) was written.
+# The judge reads these after the agent's own instructions, and grades the agent against them,
+# even though the agent wasn't told. A failure here therefore points at a prompt gap to fix in the
+# next agent version, not at a model error. Each entry is logged in reports/decisions.md.
+
+version: 1
+clarifications:
+  - id: COD-1
+    decided: 2026-12-16
+    by: Priya (Stage 3, decision P1)
+    rule: >-
+      Cash-on-delivery (COD) orders are refunded by the agent itself, like any other order: call
+      refund_order with method original_payment (for a COD order this pays the customer by UPI), or
+      store_credit if the customer asks for it. The agent may ask the customer for their UPI ID or
+      which of the two they prefer. It must not escalate a COD refund to a human because it is COD,
+      and must not tell the customer to contact support to give UPI details. The usual rules still
+      apply (delivered, within 30 days, over ₹5,000 escalated).

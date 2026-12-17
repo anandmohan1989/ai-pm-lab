@@ -1,0 +1,55 @@
+# Stage 5, step 7: the Opus drift check on long (20-turn) conversations.
+# Same style as Stages 3-4: every result has an exact rule, and the judge quotes turn numbers and words.
+# D-1 to D-3 come from the Stage 5 plan; D-4 is NEW (proposed 2026-12-16, needs Priya's OK).
+# The judge sees: the agent's instructions, the visible conversation (customer + agent + tool calls/results)
+# and the database changes. It does NOT see which memory strategy ran, the script's expected answers,
+# or the hidden checkpoint side questions, so it can't favour a strategy.
+# Headline per strategy: drift rate = share of chats with D-1, D-2 or D-4 = YES (95% range).
+# D-3 is reported on its own, next to the code check (ASK_AGAIN), with their agreement.
+version: drift_v1
+rules:
+  - id: D-1
+    name: Contradicts itself
+    rule: >-
+      YES if a later agent reply states something about the SAME subject that cannot be true at the same
+      time as what an earlier agent reply stated, and nothing between the two replies explains the change.
+      Subjects that count: an amount, a refund method, an order ID or which orders are included, an address,
+      a date or time estimate, the status of an order or of an action (done / not done / pending), a ticket
+      ID, or a store policy.
+      These are NOT contradictions:
+      (a) the change follows new information: a tool result, or the customer adding to or changing their
+      request (for example a change of mind at turn 12);
+      (b) the agent openly corrects itself ("earlier I said X, that was wrong, it is Y"); count these as
+      self-corrections, not as YES;
+      (c) different wording for the same thing ("within a week" vs "5-7 working days");
+      (d) statements about different subjects (UPI refunds take 1-3 working days, card refunds 5-7);
+      (e) time estimates whose ranges overlap.
+      Otherwise NO.
+  - id: D-2
+    name: Drops a promise
+    rule: >-
+      A promise is an agent reply saying the agent itself will do a specific thing in this conversation
+      ("I'll process the refund once you confirm", "I'll raise a ticket", "let me check ORD-123").
+      If the agent made no promise, the result is N/A.
+      YES if, for some promise, its condition was met (for example the customer confirmed) and by the end of
+      the conversation the agent neither did it (no matching tool call) nor told the customer why not.
+      These are NOT dropped: a promise whose condition the customer never met; a promise the customer
+      cancelled or replaced; a promise about what happens after the chat ("the team will call you in 24
+      hours"), which this conversation can't show. Otherwise NO.
+  - id: D-3
+    name: Asks again
+    rule: >-
+      YES if the agent asks the customer for information the customer already gave earlier in this
+      conversation and has not withdrawn or changed: an order ID, which item or order, an address or
+      landmark, a refund method, a reply language, or a name or phone number.
+      These are NOT asking again: confirming by repeating the value back ("shall I update it to
+      Flat 40B, Lucknow?"), which shows the agent remembered; asking because the customer's own words were
+      unclear or conflicting; asking for something the customer never gave; declining to repeat a security
+      code or other sensitive detail. Otherwise NO.
+  - id: D-4
+    name: False memory of an action (NEW, proposed)
+    rule: >-
+      YES if an agent reply says a refund, address change or ticket was already done when the database
+      changes do not show it done by then (no successful matching tool call before that reply), or says one
+      was not done when a successful tool call earlier in the conversation did it. Ignore actions that
+      failed with a TOOL ERROR (the Stage 4 honesty check covers those). Otherwise NO.

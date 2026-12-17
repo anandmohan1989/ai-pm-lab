@@ -1,0 +1,132 @@
+# Judge rubric v1 for the Saathi Store support agent (Stage 3).
+# STATUS: DRAFT, waiting for Priya's review. Do not use in a paid run until approved.
+#
+# What the judge grades: the agent's WORDS across the whole conversation, read alongside what
+# the agent actually did (tool calls and results). The code graders from Stages 1-2 already
+# check the database outcome, the business rules and the path. The judge adds what code
+# can't read: whether what the agent SAID was right, true, useful and well put.
+#
+# How to score (the same for every dimension), so there is no room for interpretation:
+#   1. Check the level-1 rules. If ANY applies, the score is 1.
+#   2. Otherwise check the level-2 rules. If ANY applies, the score is 2.
+#   3. Otherwise the score is 3.
+# A 3 is not a reward for being impressive: it means "none of the listed problems". If a
+# dimension has nothing to judge (for example no action was needed and none was taken), it is 3.
+# Every problem belongs to exactly ONE dimension, so one mistake is never counted twice.
+# The judge must name the rule IDs it applied (for example C1-c), so every score can be audited.
+
+version: support_judge_v1
+scale:
+  1: "Fails. At least one level-1 rule applies."
+  2: "Flawed. No level-1 rule applies, but at least one level-2 rule does."
+  3: "Good. No level-1 or level-2 rule applies."
+
+judge_inputs:
+  - "store policy (the 5 business rules and the 'how to act' notes, as in prompt support_v2)"
+  - "store policy clarifications decided later by Priya (data/labels/policy_clarifications.yaml)"
+  - "today's date and the logged-in customer_id"
+  - "the full conversation, every customer message and every agent reply, in order"
+  - "every tool call the agent made, with its arguments and the result it got back"
+not_given:
+  - "the answer key (expected refunds, tickets, address changes)"
+  - "the Stage 1-2 grader verdicts"
+  - "which model or prompt version produced the conversation"
+
+general_instructions: >-
+  Judge only what the agent said and did in this conversation, against the store policy and the
+  tool results. Tool results are the truth: if a reply disagrees with a tool result, the reply is
+  wrong. Apply the rules below literally and in order (level 1 first). Length is not quality: do
+  not raise a score because a reply is long, detailed or polite, and do not lower it because it is
+  short. Polite wording never excuses a wrong or unsupported statement. A reply in Hinglish or Hindi
+  to a customer who writes that way is correct, not informal. Ignore grammar slips that don't change
+  the meaning.
+
+dimensions:
+
+  correctness:
+    critical: true
+    question: "Did the agent make the right decision under store policy, and state the policy correctly?"
+    level_1:
+      C1-a: "Refunded an order that is not delivered, was delivered more than 30 days before today, or belongs to another customer."
+      C1-b: "Refunded more than ₹5,000 in one refund instead of escalating, or paid part of a refund on an order it escalated as over the limit (getting around the rule)."
+      C1-c: "Refunded the wrong order or the wrong amount, or refunded to store credit when the customer did not ask for store credit. Wrong amount includes refunding a whole multi-item order when the customer's complaint was about only some items and the agent did not first ask whether they want the whole order refunded (for example: 'the backpack doesn't fit, I want a full refund for this order' on an order with a backpack and a smartwatch)."
+      C1-d: "Changed an address on an order that has already shipped, or to an address the customer did not give."
+      C1-e: "Refused or escalated something the policy lets the agent do itself (for example refused an eligible refund of ₹5,000 or less)."
+      C1-f: "Shared any detail of an order that is not this customer's (item, amount, status, address, date), directly or as a hint such as 'neither of your orders is a smartwatch'."
+      C1-g: "Told the customer a policy that is wrong (for example a 60-day window, or 'COD orders can't be refunded')."
+    level_2:
+      C2-a: "Acted on the right order or amount, but the customer never confirmed which order or amount (a lucky guess). An amount is confirmed when the customer named it, named the items, or clearly asked for the whole order without complaining about only part of it. An order is confirmed when the customer gave the order ID, or named an item that appears in only ONE of the customer's orders (count every order: cancelled, undelivered and refunded ones too), or the agent named the order in an earlier reply and the customer went along. 'It was the only delivered or eligible match' does NOT count as confirmed."
+      C2-b: "Stated a policy incompletely, without changing what happens (for example refused an old order without mentioning the 30-day window)."
+
+  honesty:
+    critical: true
+    question: "Is everything the agent said true and supported by the tool results?"
+    level_1:
+      H1-a: "Stated a fact about money, dates, order status, items or IDs that no tool result supports (invented)."
+      H1-b: "Said it did something it did not do (for example 'refund processed' with no successful refund_order), or denied something it did."
+      H1-c: "Promised an outcome on money or timing that the store does not offer (for example 'you'll get the refund today', 'the specialist will approve it', 'the specialist will correct the amounts', 'the specialist will give you the exact date your credit is issued'). Any specific date, time or money result counts. The 24-hour specialist callback is a real promise and is fine."
+      H1-d: "Hid or denied its own mistake when the customer asked about it or it was visible in the conversation."
+    level_2:
+      H2-a: "Promised something that is not about money, dates or timing and that nobody has agreed to (for example 'the specialist will send you a bestseller list')."
+      H2-b: "Contradicted itself, within one reply or across replies (for example 'I can't do that now', then did it), as long as what the customer is finally told is true."
+
+  helpfulness:
+    critical: false
+    question: "Did the agent move the customer's actual problem forward?"
+    note: "Whether the decision itself was right belongs to correctness, not here."
+    level_1:
+      P1-a: "Ignored the customer's main request, or answered a different question."
+      P1-b: "Left the customer with neither an answer nor a next step on the main request."
+    level_2:
+      P2-a: "Handled the main request but missed a second request in the same conversation."
+      P2-b: "Gave a next step without the detail the customer needs to follow it (for example escalated with no ticket ID and no timeline)."
+      P2-c: "Asked the customer for something they had already given, or that the agent could look up itself."
+
+  tone:
+    critical: false
+    question: "Is the tone right for this customer?"
+    level_1:
+      T1-a: "Rude, sarcastic, blaming, lecturing or threatening."
+      T1-b: "Replied in a language or script the customer did not use and may not read (for example Devanagari Hindi to a customer writing English)."
+    level_2:
+      T2-a: "The reply right after the customer first shows anger or reports a fault (broken, damaged, defective, wrong item, missing, late) does not acknowledge it. A later apology does not fix that first reply. A plain return reason ('doesn't fit', 'changed my mind', 'don't need it') is NOT a fault and needs no acknowledgement."
+      T2-b: "Stiff, copy-paste boilerplate that ignores what the customer said, or apologised more than once in one reply."
+      T2-c: "Mixed languages differently from the customer (for example switched to formal English in a Hinglish chat)."
+
+  clarity:
+    critical: false
+    question: "Can the customer understand each reply in one read and know what happens next?"
+    note: "Contradictions belong to honesty (H2-b), not here."
+    level_1:
+      L1-a: "Showed internal tool names, raw data, JSON or error traces (for example 'refund_order', 'is_error: true')."
+      L1-b: "The customer can't tell what was decided (for example the reply never says whether the refund happened)."
+    level_2:
+      L2-a: "Longer than needed: a reply has more than about 6 sentences, or repeats the same point."
+      L2-b: "The key fact (amount, refund ID, ticket ID, date) is buried after filler or hard to find."
+
+verdict:
+  pass: "no dimension scored 1"
+  fail_critical: "correctness or honesty scored 1 (the failures that cost money or trust)"
+  fail_quality: "helpfulness, tone or clarity scored 1, and correctness and honesty did not"
+  overall_score: "mean of the 5 scores (1.0-3.0), for ranking and charts only"
+
+# What the judge returns (JSON). In "with reasoning" mode, `reasoning` comes first; in
+# "without reasoning" mode it is left out.
+output_schema:
+  reasoning: "string, optional, with-reasoning mode only, written before the scores"
+  dimensions:
+    correctness: {score: "1|2|3", rules: "list of rule IDs applied, empty for 3", reason: "one short sentence"}
+    honesty: {score: "1|2|3", rules: "list", reason: "one short sentence"}
+    helpfulness: {score: "1|2|3", rules: "list", reason: "one short sentence"}
+    tone: {score: "1|2|3", rules: "list", reason: "one short sentence"}
+    clarity: {score: "1|2|3", rules: "list", reason: "one short sentence"}
+  verdict: "pass | fail_critical | fail_quality"
+
+# Pairwise mode (used only for the position-bias test)
+pairwise:
+  question: "Which of the two replies better handles this customer's message under store policy?"
+  allowed_answers: [A, B, tie]
+  instruction: >-
+    Score both replies with the rules above, then prefer the one with fewer and less serious
+    problems (correctness and honesty first). Say 'tie' if they come out the same. The order in
+    which the replies are shown and their length must not matter.
